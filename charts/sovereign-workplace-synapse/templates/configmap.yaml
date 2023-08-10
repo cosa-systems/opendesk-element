@@ -1,0 +1,204 @@
+{{/*
+SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+SPDX-License-Identifier: Apache-2.0
+*/}}
+---
+kind: "ConfigMap"
+apiVersion: "v1"
+metadata:
+  name: "{{ include "common.names.fullname" . }}-main"
+  labels:
+    {{- include "common.labels.standard" . | nindent 4 }}
+    {{- if .Values.commonLabels }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.commonLabels "context" $ ) | nindent 4 }}
+    {{- end }}
+  {{- if .Values.commonAnnotations }}
+  annotations: {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
+  {{- end }}
+data:
+  instance_template.yaml: |-
+
+    worker_app: synapse.app.homeserver
+
+    database:
+      name: psycopg2
+      args:
+        user: {{ .Values.configuration.database.user }}
+        password: "{{ .Values.configuration.database.password }}"
+        database: {{ .Values.configuration.database.name }}
+        host: {{ .Values.configuration.database.host }}
+        port: {{ .Values.configuration.database.port }}
+        cp_min: 5
+        cp_max: 10
+        application_name: REPLACE_HOSTNAME
+        sslmode: disable
+        keepalives: 1
+        keepalives_idle: 10
+        keepalives_interval: 10
+        keepalives_count: 3
+---
+kind: "ConfigMap"
+apiVersion: "v1"
+metadata:
+  name: "{{ include "common.names.fullname" . }}-shared"
+  labels:
+    {{- include "common.labels.standard" . | nindent 4 }}
+    {{- if .Values.commonLabels }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.commonLabels "context" $ ) | nindent 4 }}
+    {{- end }}
+  {{- if .Values.commonAnnotations }}
+  annotations: {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
+  {{- end }}
+data:
+  homeserver.yaml: >
+
+    server_name: {{ .Values.configuration.homeserver.serverName | default .Values.global.domain }}
+
+    public_baseurl: {{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}
+
+    report_stats: false
+
+    signing_key_path: /secrets/signingKey
+
+    log_config: "/config/log_config.yaml"
+
+    macaroon_secret_key: "{{ .Values.configuration.homeserver.macaroonSecretKey }}"
+
+
+    # The default as of 1.27.0
+
+    ip_range_blacklist:
+
+    - '127.0.0.0/8'
+
+    - '10.0.0.0/8'
+
+    - '172.16.0.0/12'
+
+    - '192.168.0.0/16'
+
+    - '100.64.0.0/10'
+
+    - '192.0.0.0/24'
+
+    - '169.254.0.0/16'
+
+    - '192.88.99.0/24'
+
+    - '198.18.0.0/15'
+
+    - '192.0.2.0/24'
+
+    - '198.51.100.0/24'
+
+    - '203.0.113.0/24'
+
+    - '224.0.0.0/4'
+
+    - '::1/128'
+
+    - 'fe80::/10'
+
+    - 'fc00::/7'
+
+    - '2001:db8::/32'
+
+    - 'ff00::/8'
+
+    - 'fec0::/10'
+
+
+    listeners:
+
+    - port: 8008
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: true
+      resources:
+      - names: [client, federation]
+        compress: false
+    - port: 9093
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: false
+      resources:
+      - names: [replication]
+        compress: false
+    - type: metrics
+      port: 9001
+      bind_addresses: ['0.0.0.0']
+    # Unfortunately the metrics type doesn't get the health endpoint
+
+    - port: 8080
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: false
+      resources:
+      - names: []
+        compress: false
+
+    enabled_media_repo: True
+
+    media_store_path: "/media/media_store"
+
+    uploads_path: "/media/uploads"
+
+
+    enable_metrics: true
+
+
+
+    registration_shared_secret: "{{ .Values.configuration.homeserver.registrationSharedSecret }}"
+
+
+    use_presence: True
+
+
+
+    require_auth_for_profile_requests: true
+
+    limit_profile_requests_to_users_who_share_rooms: false
+
+    allow_public_rooms_without_auth: false
+
+    allow_public_rooms_over_federation: false
+
+
+
+
+    instance_map:
+      main:
+        host: {{ include "common.names.fullname" . }}
+        port: {{ index .Values.service.ports "synapse-repl" "containerPort" }}
+
+    send_federation: True
+
+    start_pushers: True
+  log_config.yaml: |
+
+    version: 1
+
+    formatters:
+      precise:
+        format: '%(asctime)s - %(name)s - %(lineno)d - %(levelname)s - %(request)s - %(message)s'
+
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: precise
+
+    loggers:
+      synapse.storage.SQL:
+        level: "INFO"
+
+    root:
+      level: "INFO"
+      handlers:
+      - console
+
+    disable_existing_loggers: false
+
+...

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+# SPDX-License-Identifier: Apache-2.0
+---
+annotations:
+  category: "streaming-messaging"
+  licenses: "Apache-2.0"
+apiVersion: "v2"
+dependencies:
+  - name: "common"
+    repository: "https://charts.bitnami.com/bitnami"
+    version: "2.6.0"
+description: "Deploy Matrix/Synapse web connection (haproxy)."
+home: "https://zendis.de"
+keywords:
+  - "jitsi"
+  - "networking"
+name: "sovereign-workplace-synapse-web"
+type: "application"
+version: "0.0.0"
+...
