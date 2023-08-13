@@ -39,6 +39,7 @@ helm install my-release sovereign-workplace-element/sovereign-workplace-well-kno
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
 | fullnameOverride | string | `""` | Provide a name to substitute for the full names of resources. |
 | global.domain | string | `"example.com"` | The Top-Level-Domain (TLD) name which is used in f.e. in Ingress component. |
+| global.hosts.jitsi | string | `"jitsi"` | Subdomain for jitsi, results in "https://{{ jitsi }}.{{ domain }}". |
 | global.hosts.synapse | string | `"synapse"` | Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}". |
 | global.imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | global.registry | string | `"docker.io"` | Container registry address. |
@@ -78,9 +79,9 @@ helm install my-release sovereign-workplace-element/sovereign-workplace-well-kno
 | readinessProbe.successThreshold | int | `1` | Number of successful executions after failed ones until container is marked healthy. |
 | readinessProbe.timeoutSeconds | int | `5` | Timeout for command return. |
 | replicaCount | int | `2` | Set the amount of replicas of deployment. |
-| resources.limits.cpu | int | `2` | The max amount of CPUs to consume. |
+| resources.limits.cpu | int | `1` | The max amount of CPUs to consume. |
 | resources.limits.memory | string | `"200Mi"` | The max amount of RAM to consume. |
-| resources.requests.cpu | int | `1` | The amount of CPUs which has to be available on the scheduled node. |
+| resources.requests.cpu | string | `"100Mi"` | The amount of CPUs which has to be available on the scheduled node. |
 | resources.requests.memory | string | `"100Mi"` | The amount of RAM which has to be available on the scheduled node. |
 | service.annotations | object | `{}` | Additional custom annotations |
 | service.enabled | bool | `true` | Enable kubernetes service creation. |
@@ -174,7 +175,10 @@ cosign verify --key cosign.pub --insecure-ignore-tlog <image>
 ```
 
 ## License
-This project uses the following license: Apache-2.0
+This project uses the following license:
+
+- Apache-2.0
+- GNU Affero General Public License (configuration of NGINX in ConfigMap)
 
 ## Copyright
 Copyright (C) 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"

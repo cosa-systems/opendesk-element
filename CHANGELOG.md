@@ -1,3 +1,12 @@
+# [1.1.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.0.0...v1.1.0) (2023-08-13)
+
+
+### Features
+
+* **sovereign-workplace-element:** Add Jitsi configuration ([02f4f49](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/02f4f495007bffe76aae9ad1070ab6e794364931))
+* **sovereign-workplace-synapse:** Add OIDC and TURN configuration ([0b71d36](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/0b71d360216f7929df59fbfe76f8e4ce50f1b297))
+* **sovereign-workplace-well-known:** Add Jitsi configuration ([47a0b7c](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/47a0b7c10ab2eb6ff3666b51b5d016509aa1598b))
+
 # 1.0.0 (2023-08-10)
 
 

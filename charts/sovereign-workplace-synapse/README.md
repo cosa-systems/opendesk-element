@@ -35,9 +35,20 @@ helm install my-release sovereign-workplace-element/sovereign-workplace-synapse
 | configuration.database.user | string | `"matrix_user"` | External database user. |
 | configuration.homeserver.baseUrl | string | `""` | URL of synapse deployment. As default the url of synapse will be used. |
 | configuration.homeserver.macaroonSecretKey | string | `""` | Macaroon Secret Key. Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html |
+| configuration.homeserver.oidc.clientId | string | `"matrix"` | OAUTH2 client id to use. |
+| configuration.homeserver.oidc.clientSecret | string | `""` | OAUTH2 client secret to use. |
+| configuration.homeserver.oidc.enabled | bool | `true` | Enable keycloak OIDC client. |
+| configuration.homeserver.oidc.issuer | string | `""` | The OIDC issuer. Used to validate tokens and (if discovery is enabled) to discover the provider's endpoints. |
+| configuration.homeserver.oidc.scopes | list | `["openid","profile","email"]` | List of scopes to request. This should normally include the "openid" scope. |
 | configuration.homeserver.registrationSharedSecret | string | `""` | Registration Shared Secret. Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html |
 | configuration.homeserver.serverName | string | `""` | Name of synapse server. As default the name of synapse will be used. |
 | configuration.homeserver.signingKey | string | `""` | Signing Key. Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html |
+| configuration.homeserver.turn.allowGuests | bool | `true` | Whether guests should be allowed to use the TURN server. This defaults to true, otherwise VoIP will be unreliable for guests |
+| configuration.homeserver.turn.credentials | object | `{"password":"","username":""}` | The Username and password if the TURN server needs them and does not use a token. |
+| configuration.homeserver.turn.enabled | bool | `true` | Enable custom turn server. |
+| configuration.homeserver.turn.servers | list | `[{"port":3478,"server":"turn.matrix.org","transport":"udp"},{"port":3478,"server":"turn.matrix.org","transport":"tcp"}]` | The public URIs of the TURN server to give to clients |
+| configuration.homeserver.turn.sharedSecret | string | `""` | The shared secret used to compute passwords for the TURN server. |
+| configuration.homeserver.turn.userLifetime | string | `"1h"` | How long generated TURN credentials last. |
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |
 | containerSecurityContext.capabilities | object | `{"drop":["ALL"]}` | Additional capabilities. |
 | containerSecurityContext.enabled | bool | `true` | Enable security context. |
@@ -47,6 +58,7 @@ helm install my-release sovereign-workplace-element/sovereign-workplace-synapse
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
 | fullnameOverride | string | `""` | Provide a name to substitute for the full names of resources. |
 | global.domain | string | `"example.com"` | The Top-Level-Domain (TLD) name which is used in f.e. in Ingress component. |
+| global.hosts.element | string | `"element"` | Subdomain for element, results in "https://{{ element }}.{{ domain }}". |
 | global.hosts.synapse | string | `"synapse"` | Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}". |
 | global.imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | global.registry | string | `"docker.io"` | Container registry address. |
