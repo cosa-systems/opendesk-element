@@ -49,7 +49,10 @@ cosign verify --key cosign.pub --insecure-ignore-tlog <image>
 ```
 
 ## License
-This project uses the following license: Apache-2.0
+This project uses the following license:
+
+- Apache-2.0
+- GNU Affero General Public License (configuration of NGINX in ConfigMap)
 
 
 ## Copyright
