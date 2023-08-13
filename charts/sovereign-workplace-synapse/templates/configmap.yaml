@@ -173,7 +173,7 @@ data:
     {{- if .Values.configuration.homeserver.turn.enabled }}
     turn_uris:
       {{- range .Values.configuration.homeserver.turn.servers }}
-      - {{ printf "turn:%s:%d?transport=%s" .server .port .transport }}
+      - {{ printf "turn:%s:%v?transport=%s" .server .port .transport }}
       {{- end }}
     {{- if .Values.configuration.homeserver.turn.sharedSecret }}
     turn_shared_secret: {{ .Values.configuration.homeserver.turn.sharedSecret }}
