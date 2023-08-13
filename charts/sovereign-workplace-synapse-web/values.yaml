@@ -50,7 +50,7 @@ containerSecurityContext:
   # -- Additional capabilities.
   capabilities:
     drop:
-      - ALL
+      - "ALL"
 
   # -- Enable security context.
   enabled: true
