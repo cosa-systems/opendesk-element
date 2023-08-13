@@ -13,6 +13,8 @@ global:
     element: "element"
     # -- Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}".
     synapse: "synapse"
+    # -- Subdomain for jitsi, results in "https://{{ jitsi }}.{{ domain }}".
+    jitsi: "jitsi"
 
   # -- Container registry address.
   registry: "docker.io"
@@ -58,7 +60,7 @@ containerSecurityContext:
   # -- Additional capabilities.
   capabilities:
     drop:
-      - ALL
+      - "ALL"
 
   # -- Enable security context.
   enabled: true

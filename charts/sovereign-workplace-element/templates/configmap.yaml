@@ -24,6 +24,14 @@ data:
                 "server_name": "{{ .Values.configuration.homeserver.serverName | default .Values.global.domain }}"
             }
         },
+        "sso_immediate_redirect": true,
+        "piwik": false,
+        "jitsi": {
+            "preferred_domain": "{{ .Values.global.hosts.jitsi }}.{{ .Values.global.domain }}"
+        },
+        "jitsi_widget": {
+            "skip_built_in_welcome_screen": true
+        },
         {{- with .Values.configuration.additionalConfiguration }}
         {{ toJson . | nindent 8 }}
         {{- end }}
