@@ -1,3 +1,10 @@
+## [1.1.1](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.1.0...v1.1.1) (2023-08-13)
+
+
+### Bug Fixes
+
+* **sovereign-workplace-well-known:** Remove https in jitsi domain ([7d696cd](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/7d696cd8398246abb369a9725ffb7d26742d0e5b))
+
 # [1.1.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.0.0...v1.1.0) (2023-08-13)
 
 
