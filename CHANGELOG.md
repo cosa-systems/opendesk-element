@@ -1,3 +1,10 @@
+## [1.1.2](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.1.1...v1.1.2) (2023-08-13)
+
+
+### Bug Fixes
+
+* **sovereign-workplace-synapse:** Fix port in turn uri ([a4ae308](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/a4ae3088d73195524d02b3bb7aa50a1cb1584308))
+
 ## [1.1.1](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.1.0...v1.1.1) (2023-08-13)
 
 
