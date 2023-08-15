@@ -21,6 +21,11 @@ data:
         "m.homeserver": {
             "base_url": "{{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}"
         },
+        {{- if .Values.configuration.e2ee.forceDisable }}
+        "io.element.e2ee": {
+          "force_disable": true
+        },
+        {{- end }}
         "im.vector.riot.jitsi": {
           "preferredDomain": "{{ printf "%s.%s" .Values.global.hosts.jitsi .Values.global.domain }}"
         }
