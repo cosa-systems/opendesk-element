@@ -65,7 +65,7 @@ data:
             "fallbackICEServerAllowed": false
         },
         {{- with .Values.configuration.additionalConfiguration }}
-        {{ toJson . | nindent 8 }}
+        {{- toJson . | trimPrefix "{" | trimSuffix "}" | nindent 8 }},
         {{- end }}
         "dummy_end": "placeholder"
     }
