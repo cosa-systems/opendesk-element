@@ -20,17 +20,49 @@ data:
     {
         "default_server_config": {
             "m.homeserver": {
-                "base_url": "{{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}",
-                "server_name": "{{ .Values.configuration.homeserver.serverName | default .Values.global.domain }}"
+                "base_url": "{{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}"
             }
         },
-        "sso_immediate_redirect": true,
-        "piwik": false,
+        "sso_redirect_options": {
+            "on_welcome_page": true
+        },
         "jitsi": {
             "preferred_domain": "{{ .Values.global.hosts.jitsi }}.{{ .Values.global.domain }}"
         },
         "jitsi_widget": {
             "skip_built_in_welcome_screen": true
+        },
+        {{- if .Values.ingress.tls.enabled }}
+        "permalink_prefix": "https://{{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.element .Values.global.domain) }}",
+        {{- else }}
+        "permalink_prefix": "http://{{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.element .Values.global.domain) }}",
+        {{- end }}
+        "disable_custom_urls": true,
+        "integrations_ui_url": "",
+        "integrations_rest_url": "",
+        "integrations_widgets_urls": [],
+        "features": {
+            "feature_video_rooms": false
+        },
+        "enable_presence_by_hs_url": {
+            "https://matrix.org": false,
+            "https://matrix-client.matrix.org": false
+        },
+        "setting_defaults": {
+            "UIFeature.feedback": false,
+            "UIFeature.advancedSettings": false,
+            "UIFeature.shareQrCode": false,
+            "UIFeature.shareSocial": false,
+            "UIFeature.identityServer": false,
+            "UIFeature.thirdPartyId": false,
+            "UIFeature.registration": false,
+            "UIFeature.passwordReset": false,
+            "UIFeature.deactivate": false,
+            "UIFeature.advancedEncryption": false,
+            "UIFeature.roomHistorySettings": false,
+            "MessageComposerInput.showStickersButton": false,
+            "breadcrumbs": false,
+            "fallbackICEServerAllowed": false
         },
         {{- with .Values.configuration.additionalConfiguration }}
         {{ toJson . | nindent 8 }}
