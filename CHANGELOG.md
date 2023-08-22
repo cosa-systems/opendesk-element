@@ -1,3 +1,10 @@
+# [1.2.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.1.2...v1.2.0) (2023-08-22)
+
+
+### Features
+
+* **sovereign-workplace-well-known:** Add the option to disable the end to end encryption settings in Element ([3d45f06](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/3d45f06efcf6f6dcdd5855e6b92f8b0e9e8f30b7))
+
 ## [1.1.2](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.1.1...v1.1.2) (2023-08-13)
 
 

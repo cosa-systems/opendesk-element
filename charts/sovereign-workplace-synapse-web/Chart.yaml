@@ -16,5 +16,5 @@ keywords:
   - "networking"
 name: "sovereign-workplace-synapse-web"
 type: "application"
-version: "1.1.2"
+version: "1.2.0"
 ...

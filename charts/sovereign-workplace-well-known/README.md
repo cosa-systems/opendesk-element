@@ -28,6 +28,7 @@ helm install my-release sovereign-workplace-element/sovereign-workplace-well-kno
 | affinity | object | `{}` | Affinity for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity Note: podAffinityPreset, podAntiAffinityPreset, and  nodeAffinityPreset will be ignored when it's set |
 | commonAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | commonLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
+| configuration.e2ee.forceDisable | bool | `false` | Disable all encryption settings in Element so users can't configure encrypted rooms. |
 | configuration.homeserver.baseUrl | string | `""` | URL of matrix deployment. |
 | configuration.homeserver.serverName | string | `""` | Name of matrix server. |
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |
