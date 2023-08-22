@@ -23,7 +23,7 @@ data:
         },
         {{- if .Values.configuration.e2ee.forceDisable }}
         "io.element.e2ee": {
-          "force_disable": true
+          "force_disable": {{ .Values.configuration.e2ee.forceDisable }}
         },
         {{- end }}
         "im.vector.riot.jitsi": {

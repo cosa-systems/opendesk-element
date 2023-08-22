@@ -45,10 +45,10 @@ configuration:
 
     # -- Name of matrix server.
     serverName: ""
-  
+
   # Settings for the end to end encryption that are provided to Element.
   e2ee:
-    # -- Disable all encryption settings in Element so users can't configure encrypted rooms. 
+    # -- Disable all encryption settings in Element so users can't configure encrypted rooms.
     forceDisable: false
 
 # Security Context.
