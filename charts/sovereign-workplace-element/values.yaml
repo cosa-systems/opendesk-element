@@ -325,6 +325,17 @@ startupProbe:
 # Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
 terminationGracePeriodSeconds: 30
 
+# Theming related settings.
+theme:
+  # Text settings.
+  texts: {}
+
+  # Color settings.
+  colors: {}
+
+  # Color settings.
+  imagery: {}
+
 # -- Tolerations for pod assignment
 # Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/
 tolerations: []

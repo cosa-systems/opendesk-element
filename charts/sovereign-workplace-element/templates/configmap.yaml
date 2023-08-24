@@ -64,11 +64,27 @@ data:
             "breadcrumbs": false,
             "fallbackICEServerAllowed": false
         },
+        {{- if .Values.theme.texts.productName }}
+        "brand": "{{ .Values.theme.texts.productName }} Collaboration",
+        {{- end }}
+        {{- if .Values.theme.imagery.logoHeaderSvg }}
+        "branding": {
+            "auth_header_logo_url": "data:image/svg+xml;base64,{{ .Values.theme.imagery.logoHeaderSvg | b64enc }}",
+            "welcome_background_url": "data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+        },
+        {{- end }}
         {{- with .Values.configuration.additionalConfiguration }}
         {{- toJson . | trimPrefix "{" | trimSuffix "}" | nindent 8 }},
         {{- end }}
         "dummy_end": "placeholder"
     }
+  custom-theme.css: |-
+    {{- if .Values.theme.colors.primary }}
+    .cpd-theme-light.cpd-theme-light.cpd-theme-light.cpd-theme-light,
+    .cpd-theme-dark.cpd-theme-dark.cpd-theme-dark.cpd-theme-dark {
+      --cpd-color-text-action-accent: {{ .Values.theme.colors.primary }};
+    }
+    {{- end }}
 ---
 kind: "ConfigMap"
 apiVersion: "v1"
