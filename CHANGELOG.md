@@ -1,3 +1,16 @@
+# [1.3.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.2.0...v1.3.0) (2023-08-29)
+
+
+### Bug Fixes
+
+* **sovereign-workplace-element:** Correctly apply the additional configuration ([33b4bc2](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/33b4bc20dfc41a674ea1bf1813d18b987cfc2f43))
+
+
+### Features
+
+* **sovereign-workplace-element:** Add more Element configurations ([51b3090](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/51b3090516c84493ab8ff938c5247fe23b43a41e))
+* **sovereign-workplace-element:** Add theme support ([29415b0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/29415b09e1154a51b9ab78c1de3d2a58f009a8b2))
+
 # [1.2.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.1.2...v1.2.0) (2023-08-22)
 
 

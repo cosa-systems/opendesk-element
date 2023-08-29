@@ -102,6 +102,9 @@ helm install my-release sovereign-workplace-element/sovereign-workplace-element
 | startupProbe.successThreshold | int | `1` | Number of successful executions after failed ones until container is marked healthy. |
 | startupProbe.timeoutSeconds | int | `1` | Timeout for command return. |
 | terminationGracePeriodSeconds | int | `30` | In seconds, time the given to the pod needs to terminate gracefully. Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods |
+| theme.colors | object | `{}` |  |
+| theme.imagery | object | `{}` |  |
+| theme.texts | object | `{}` |  |
 | tolerations | list | `[]` | Tolerations for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/ |
 | topologySpreadConstraints | list | `[]` | Topology spread constraints rely on node labels to identify the topology domain(s) that each Node is in Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/  topologySpreadConstraints:   - maxSkew: 1     topologyKey: failure-domain.beta.kubernetes.io/zone     whenUnsatisfiable: DoNotSchedule |
 | updateStrategy.rollingUpdate.maxSurge | int | `2` | Specifies the maximum number of Pods that can be created over the desired number of Pods. |
