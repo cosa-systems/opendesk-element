@@ -1,3 +1,10 @@
+## [2.0.1](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.0.0...v2.0.1) (2023-09-11)
+
+
+### Bug Fixes
+
+* Fix user and fs ids in podSecurityContext ([bea9ddc](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/bea9ddca27eaf43fb9857a4b79c517f7f09c949c))
+
 # [2.0.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.3.0...v2.0.0) (2023-09-11)
 
 

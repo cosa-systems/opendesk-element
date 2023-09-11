@@ -8,11 +8,18 @@ Deploy Well-Known for Matrix.
 
 ## Installing the Chart
 
-To install the chart with the release name `my-release`:
+To install the chart with the release name `my-release`, you have two options:
 
+### Install via Repository
 ```console
 helm repo add sovereign-workplace-element https://gitlab.souvap-univention.de/api/v4/projects/148/packages/helm/stable
-helm install my-release sovereign-workplace-element/opendesk-well-known
+helm install my-release --version 2.0.1 sovereign-workplace-element/opendesk-well-known
+```
+
+### Install via OCI Registry
+```console
+helm repo add sovereign-workplace-element oci://registry.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element
+helm install my-release --version 2.0.1 sovereign-workplace-element/opendesk-well-known
 ```
 
 ## Requirements
@@ -76,8 +83,7 @@ helm install my-release sovereign-workplace-element/opendesk-well-known
 | podAnnotations | object | `{}` | Pod Annotations. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/ |
 | podLabels | object | `{}` | Pod Labels. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/ |
 | podSecurityContext.enabled | bool | `true` | Enable security context. |
-| podSecurityContext.fsGroup | int | `10001` | If specified, all processes of the container are also part of the supplementary group |
-| podSecurityContext.runAsUser | int | `10001` | Process user id |
+| podSecurityContext.fsGroup | int | `101` | If specified, all processes of the container are also part of the supplementary group |
 | readinessProbe.enabled | bool | `true` | Enables kubernetes ReadinessProbe. |
 | readinessProbe.failureThreshold | int | `3` | Number of failed executions until container is terminated. |
 | readinessProbe.initialDelaySeconds | int | `20` | Delay after container start until ReadinessProbe is executed. |
@@ -181,10 +187,7 @@ cosign verify --key cosign.pub --insecure-ignore-tlog <image>
 ```
 
 ## License
-This project uses the following license:
-
-- Apache-2.0
-- GNU Affero General Public License (configuration of NGINX in ConfigMap)
+This project uses the following license: Apache-2.0
 
 ## Copyright
 Copyright (C) 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"

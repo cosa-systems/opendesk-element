@@ -8,11 +8,18 @@ Deploy Matrix/Synapse.
 
 ## Installing the Chart
 
-To install the chart with the release name `my-release`:
+To install the chart with the release name `my-release`, you have two options:
 
+### Install via Repository
 ```console
 helm repo add sovereign-workplace-element https://gitlab.souvap-univention.de/api/v4/projects/148/packages/helm/stable
-helm install my-release sovereign-workplace-element/opendesk-synapse
+helm install my-release --version 2.0.1 sovereign-workplace-element/opendesk-synapse
+```
+
+### Install via OCI Registry
+```console
+helm repo add sovereign-workplace-element oci://registry.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element
+helm install my-release --version 2.0.1 sovereign-workplace-element/opendesk-synapse
 ```
 
 ## Requirements
@@ -94,7 +101,6 @@ helm install my-release sovereign-workplace-element/opendesk-synapse
 | podLabels | object | `{}` | Pod Labels. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/ |
 | podSecurityContext.enabled | bool | `true` | Enable security context. |
 | podSecurityContext.fsGroup | int | `10991` | If specified, all processes of the container are also part of the supplementary group |
-| podSecurityContext.runAsUser | int | `10991` | Process user id |
 | readinessProbe.enabled | bool | `true` | Enables kubernetes ReadinessProbe. |
 | readinessProbe.failureThreshold | int | `8` | Number of failed executions until container is terminated. |
 | readinessProbe.initialDelaySeconds | int | `1` | Delay after container start until ReadinessProbe is executed. |
