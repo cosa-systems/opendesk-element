@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 SPDX-License-Identifier: Apache-2.0
 -->
-# sovereign-workplace-well-known
+# opendesk-well-known
 
 Deploy Well-Known for Matrix.
 
@@ -12,7 +12,7 @@ To install the chart with the release name `my-release`:
 
 ```console
 helm repo add sovereign-workplace-element https://gitlab.souvap-univention.de/api/v4/projects/148/packages/helm/stable
-helm install my-release sovereign-workplace-element/sovereign-workplace-well-known
+helm install my-release sovereign-workplace-element/opendesk-well-known
 ```
 
 ## Requirements
@@ -34,7 +34,12 @@ helm install my-release sovereign-workplace-element/sovereign-workplace-well-kno
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |
 | containerSecurityContext.capabilities | object | `{"drop":["ALL"]}` | Additional capabilities. |
 | containerSecurityContext.enabled | bool | `true` | Enable security context. |
+| containerSecurityContext.privileged | bool | `false` | Run container in privileged mode. |
 | containerSecurityContext.readOnlyRootFilesystem | bool | `true` | Mounts the container's root filesystem as read-only. |
+| containerSecurityContext.runAsGroup | int | `101` | Process group id. |
+| containerSecurityContext.runAsNonRoot | bool | `true` | Run container as user. |
+| containerSecurityContext.runAsUser | int | `101` | Process user id. |
+| containerSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` | Disallow custom Seccomp profile by setting it to RuntimeDefault. |
 | extraEnvVars | list | `[]` | Array with extra environment variables to add to containers.  extraEnvVars:   - name: FOO     value: "bar"  |
 | extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts. |
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |

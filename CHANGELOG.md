@@ -1,3 +1,15 @@
+# [2.0.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.3.0...v2.0.0) (2023-09-11)
+
+
+### Bug Fixes
+
+* Improve default containerSecurityContext ([7d45947](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/7d45947a8cb4359323076693e07cafbc4a940622))
+
+
+### BREAKING CHANGES
+
+* Rename sovereign-workplace-* to opendesk-*
+
 # [1.3.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v1.2.0...v1.3.0) (2023-08-29)
 
 
