@@ -219,11 +219,8 @@ podSecurityContext:
   # -- Enable security context.
   enabled: true
 
-  # -- Process user id
-  runAsUser: 10004
-
   # -- If specified, all processes of the container are also part of the supplementary group
-  fsGroup: 10004
+  fsGroup: 101
 
 #  Configure extra options for containers probes.
 readinessProbe:

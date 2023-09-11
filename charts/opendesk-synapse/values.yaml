@@ -296,9 +296,6 @@ podSecurityContext:
   # -- Enable security context.
   enabled: true
 
-  # -- Process user id
-  runAsUser: 10991
-
   # -- If specified, all processes of the container are also part of the supplementary group
   fsGroup: 10991
 
