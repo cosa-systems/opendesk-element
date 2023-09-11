@@ -9,12 +9,12 @@ dependencies:
   - name: "common"
     repository: "https://charts.bitnami.com/bitnami"
     version: "2.6.0"
-description: "Deploy Well-Known for Matrix."
+description: "Deploy Matrix/Synapse web connection (haproxy)."
 home: "https://zendis.de"
 keywords:
   - "jitsi"
   - "networking"
-name: "sovereign-workplace-well-known"
+name: "opendesk-synapse-web"
 type: "application"
 version: "1.3.0"
 ...

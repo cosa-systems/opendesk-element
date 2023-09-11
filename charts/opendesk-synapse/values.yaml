@@ -139,8 +139,25 @@ containerSecurityContext:
   # -- Enable security context.
   enabled: true
 
+  # -- Run container in privileged mode.
+  privileged: false
+
   # -- Mounts the container's root filesystem as read-only.
   readOnlyRootFilesystem: true
+
+  # -- Process group id.
+  #runAsGroup: 101
+
+  # -- Run container as user.
+  runAsNonRoot: true
+
+  # -- Process user id.
+  runAsUser: 10991
+
+  # Set Seccomp profile.
+  seccompProfile:
+    # -- Disallow custom Seccomp profile by setting it to RuntimeDefault.
+    type: "RuntimeDefault"
 
 # -- Array with extra environment variables to add to containers.
 #

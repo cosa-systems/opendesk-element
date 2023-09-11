@@ -9,6 +9,8 @@ global:
 
   # Define the Subdomain for components used in f.e. in Ingress component.
   hosts:
+    # -- Subdomain for element, results in "https://{{ element }}.{{ domain }}".
+    element: "element"
     # -- Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}".
     synapse: "synapse"
     # -- Subdomain for jitsi, results in "https://{{ jitsi }}.{{ domain }}".
@@ -36,20 +38,18 @@ commonAnnotations: {}
 # -- Additional custom labels to add to all deployed objects.
 commonLabels: {}
 
-# Well Known specific configuration
+# Element specific configuration
 configuration:
+  # -- Additional configuration to place into config.json
+  additionalConfiguration: {}
+
   # Settings regarding homeserver for connection.
   homeserver:
-    # -- URL of matrix deployment.
+    # -- URL of matrix deployment. As default the url of synapse will be used.
     baseUrl: ""
 
-    # -- Name of matrix server.
+    # -- Name of matrix server. As default the name of synapse will be used.
     serverName: ""
-
-  # Settings for the end to end encryption that are provided to Element.
-  e2ee:
-    # -- Disable all encryption settings in Element so users can't configure encrypted rooms.
-    forceDisable: false
 
 # Security Context.
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
@@ -65,8 +65,25 @@ containerSecurityContext:
   # -- Enable security context.
   enabled: true
 
+  # -- Run container in privileged mode.
+  privileged: false
+
   # -- Mounts the container's root filesystem as read-only.
   readOnlyRootFilesystem: true
+
+  # -- Process group id.
+  runAsGroup: 101
+
+  # -- Run container as user.
+  runAsNonRoot: true
+
+  # -- Process user id.
+  runAsUser: 101
+
+  # Set Seccomp profile.
+  seccompProfile:
+    # -- Disallow custom Seccomp profile by setting it to RuntimeDefault.
+    type: "RuntimeDefault"
 
 # -- Array with extra environment variables to add to containers.
 #
@@ -91,7 +108,7 @@ image:
   registry: ""
 
   # -- Container repository string.
-  repository: "library/nginx"
+  repository: "vectorim/element-web"
 
   # -- Define an ImagePullPolicy.
   #
@@ -108,7 +125,7 @@ image:
   imagePullPolicy: "IfNotPresent"
 
   # -- Define image tag.
-  tag: "1.23"
+  tag: "v1.11.35"
 
 # -- Credentials to fetch images from private registry
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
@@ -130,7 +147,7 @@ ingress:
   host: ""
 
   # -- Define the Ingress path.
-  path: "/.well-known/matrix"
+  path: "/"
 
   # -- Each path in an Ingress is required to have a corresponding path type. Paths that do not include an explicit
   # pathType will fail validation. There are three supported path types:
@@ -186,13 +203,13 @@ livenessProbe:
   # -- Number of failed executions until container is terminated.
   failureThreshold: 3
   # -- Delay after container start until LivenessProbe is executed.
-  initialDelaySeconds: 10
+  initialDelaySeconds: 1
   # -- Time between probe executions.
   periodSeconds: 10
   # -- Number of successful executions after failed ones until container is marked healthy.
   successThreshold: 1
   # -- Timeout for command return.
-  timeoutSeconds: 5
+  timeoutSeconds: 1
 
 # Database persistence settings.
 persistence:
@@ -216,25 +233,25 @@ podSecurityContext:
   enabled: true
 
   # -- Process user id
-  runAsUser: 10001
+  runAsUser: 10004
 
   # -- If specified, all processes of the container are also part of the supplementary group
-  fsGroup: 10001
+  fsGroup: 10004
 
 #  Configure extra options for containers probes.
 readinessProbe:
   # -- Enables kubernetes ReadinessProbe.
   enabled: true
   # -- Delay after container start until ReadinessProbe is executed.
-  initialDelaySeconds: 20
+  initialDelaySeconds: 1
   # -- Number of failed executions until container is terminated.
   failureThreshold: 3
   # -- Time between probe executions.
-  periodSeconds: 10
+  periodSeconds: 3
   # -- Number of successful executions after failed ones until container is marked healthy.
   successThreshold: 1
   # -- Timeout for command return.
-  timeoutSeconds: 5
+  timeoutSeconds: 1
 
 # -- Set the amount of replicas of deployment.
 replicaCount: 2
@@ -251,9 +268,9 @@ resources:
     memory: "200Mi"
   requests:
     # -- The amount of CPUs which has to be available on the scheduled node.
-    cpu: "100Mi"
+    cpu: "100m"
     # -- The amount of RAM which has to be available on the scheduled node.
-    memory: "100Mi"
+    memory: "50Mi"
 
 # Define and create Kubernetes Service.
 #
@@ -282,7 +299,7 @@ service:
   # You can set the port value to an arbitrary value, it will map the container port by name.
   #
   ports:
-    well-known:
+    element:
       # -- Accessible port.
       port: 8080
       # -- Internal port.
@@ -306,9 +323,35 @@ serviceAccount:
   # -- Additional custom labels for the ServiceAccount.
   labels: {}
 
+#  Configure extra options for containers probes.
+startupProbe:
+  # -- Enables kubernetes StartupProbe.
+  enabled: true
+  # -- Delay after container start until StartupProbe is executed.
+  initialDelaySeconds: 2
+  # -- Number of failed executions until container is terminated.
+  failureThreshold: 3
+  # -- Time between probe executions.
+  periodSeconds: 3
+  # -- Number of successful executions after failed ones until container is marked healthy.
+  successThreshold: 1
+  # -- Timeout for command return.
+  timeoutSeconds: 1
+
 # -- In seconds, time the given to the pod needs to terminate gracefully.
 # Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
 terminationGracePeriodSeconds: 30
+
+# Theming related settings.
+theme:
+  # Text settings.
+  texts: {}
+
+  # Color settings.
+  colors: {}
+
+  # Color settings.
+  imagery: {}
 
 # -- Tolerations for pod assignment
 # Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/

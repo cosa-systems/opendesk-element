@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 SPDX-License-Identifier: Apache-2.0
 -->
-# Sovereign Workplace Element Helm Charts
+# openDesk Element Helm Charts
 
 Helm charts for deployment Element including Synapse.
 
@@ -18,10 +18,10 @@ Before you begin, ensure you have met the following requirements:
 
 The documentation is placed in the README of each helm chart:
 
-- [sovereign-workplace-element](charts/sovereign-workplace-element)
-- [sovereign-workplace-synapse](charts/sovereign-workplace-synapse)
-- [sovereign-workplace-synapse-web](charts/sovereign-workplace-synapse-web)
-- [sovereign-workplace-well-known](charts/sovereign-workplace-well-known)
+- [opendesk-element](charts/opendesk-element)
+- [opendesk-synapse](charts/opendesk-synapse)
+- [opendesk-synapse-web](charts/opendesk-synapse-web)
+- [opendesk-well-known](charts/opendesk-well-known)
 
 ## License
 
