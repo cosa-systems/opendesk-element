@@ -1,3 +1,10 @@
+## [2.0.2](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.0.1...v2.0.2) (2023-09-13)
+
+
+### Bug Fixes
+
+* **opendesk-synapse:** Always enable local password authentication ([dbde9b0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/dbde9b0e0921c23a3c54adfb56024ea67efe683e))
+
 ## [2.0.1](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.0.0...v2.0.1) (2023-09-11)
 
 
