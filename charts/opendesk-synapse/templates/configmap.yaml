@@ -162,13 +162,9 @@ data:
     {{- end }}
 
     password_config:
-      {{- if .Values.configuration.homeserver.oidc.enabled }}
-      enabled: false
-      localdb_enabled: false
-      {{- else }}
       enabled: true
       localdb_enabled: true
-      {{- end }}
+ 
 
     {{- if .Values.configuration.homeserver.turn.enabled }}
     turn_uris:
