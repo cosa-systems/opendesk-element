@@ -73,6 +73,11 @@ data:
             "welcome_background_url": "data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
         },
         {{- end }}
+        "net.nordeck.element_web.module.guest": {
+          "config": {
+            "guest_user_homeserver_url": "{{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}"
+          }
+        },
         {{- with .Values.configuration.additionalConfiguration }}
         {{- toJson . | trimPrefix "{" | trimSuffix "}" | nindent 8 }},
         {{- end }}
