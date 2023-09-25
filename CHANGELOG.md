@@ -1,3 +1,12 @@
+# [2.1.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.0.2...v2.1.0) (2023-09-25)
+
+
+### Features
+
+* **opendesk-element:** Configure the guest module ([a3f288f](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/a3f288ff049c2aa89dcf7a52d0e7cb0c4a5f2a30))
+* **opendesk-element:** Use the light theme by default ([827eb5b](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/827eb5b81d0625dc3ae4d9c03938a71a9aefb2f6))
+* **opendesk-synapse:** Optionally install the guest module ([237ab26](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/237ab26e26d4a2111c313ba97a24a1cba15f8647))
+
 ## [2.0.2](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.0.1...v2.0.2) (2023-09-13)
 
 
