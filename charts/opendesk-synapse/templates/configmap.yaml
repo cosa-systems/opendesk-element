@@ -183,6 +183,17 @@ data:
     {{- end }}
 
 
+    {{- if .Values.configuration.homeserver.guestModule.enabled }}
+    allow_guest_access: true
+    modules:
+      - module: synapse_guest_module.GuestModule
+        config:
+          {{- with .Values.configuration.homeserver.guestModule.configuration }}
+          {{- toYaml . | nindent 10 }}
+          {{- end }}
+    {{- end }}
+
+
     instance_map:
       main:
         host: {{ include "common.names.fullname" . }}

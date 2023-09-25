@@ -64,6 +64,17 @@ spec:
       {{- if .Values.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
+      {{- if .Values.configuration.homeserver.guestModule.enabled }}
+      initContainers:
+        - name: "install-guest-module"
+          image: "{{ coalesce .Values.configuration.homeserver.guestModule.image.registry .Values.global.registry }}/{{ .Values.configuration.homeserver.guestModule.image.repository }}:{{ .Values.configuration.homeserver.guestModule.image.tag }}"
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: "synapse-modules"
+              mountPath: "/modules"
+      {{- end }}
       containers:
         - name: "synapse"
           {{- if .Values.containerSecurityContext.enabled }}
@@ -83,6 +94,10 @@ spec:
               value: "synapse.app.homeserver"
             - name: "SSL_CERT_DIR"
               value: "/etc/ssl/certs"
+            {{- if .Values.configuration.homeserver.guestModule.enabled }}
+            - name: "PYTHONPATH"
+              value: "/modules"
+            {{- end }}
           {{- with .Values.extraEnvVars }}
             {{- . | toYaml | nindent 12 }}
           {{- end }}
@@ -142,6 +157,10 @@ spec:
               name: "media"
             - mountPath: "/tmp"
               name: "tmp"
+            {{- if .Values.configuration.homeserver.guestModule.enabled }}
+            - name: "synapse-modules"
+              mountPath: "/modules"
+            {{- end }}
             {{- if .Values.extraVolumeMounts }}
             {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumeMounts "context" $) | nindent 12 }}
             {{- end }}
@@ -168,6 +187,12 @@ spec:
           emptyDir:
             medium: "Memory"
             sizeLimit: "{{ .Values.persistence.temporaryDirectory.size }}"
+        {{- if .Values.configuration.homeserver.guestModule.enabled }}
+        - name: "synapse-modules"
+          emptyDir:
+            medium: "Memory"
+            sizeLimit: "{{ .Values.persistence.temporaryDirectory.size }}"
+        {{- end }}
         {{- if .Values.extraVolumes }}
         {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumes  "context" $) | nindent 8 }}
         {{- end }}
