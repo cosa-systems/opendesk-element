@@ -64,6 +64,7 @@ data:
             "breadcrumbs": false,
             "fallbackICEServerAllowed": false
         },
+        "default_theme": "light",
         {{- if .Values.theme.texts.productName }}
         "brand": "{{ .Values.theme.texts.productName }} Collaboration",
         {{- end }}
