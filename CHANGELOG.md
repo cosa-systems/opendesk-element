@@ -1,3 +1,10 @@
+# [2.2.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.1.0...v2.2.0) (2023-09-27)
+
+
+### Features
+
+* **opendesk-synapse:** Use the resources section for the guest module init container ([269cca8](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/269cca8d164eeed17f8e573065fcb624f9f04d2b))
+
 # [2.1.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.0.2...v2.1.0) (2023-09-25)
 
 
