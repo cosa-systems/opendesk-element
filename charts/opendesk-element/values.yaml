@@ -51,6 +51,9 @@ configuration:
     # -- Name of matrix server. As default the name of synapse will be used.
     serverName: ""
 
+  # -- An optional user ID to show in the custom home page.
+  welcomeUserId: ""
+
 # Security Context.
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
 containerSecurityContext:

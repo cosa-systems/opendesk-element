@@ -74,6 +74,11 @@ data:
             "welcome_background_url": "data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
         },
         {{- end }}
+        {{- if .Values.configuration.welcomeUserId }}
+        "embeddedPages": {
+          "homeUrl": "/custom-home.html"
+        },
+        {{- end }}
         "net.nordeck.element_web.module.guest": {
           "config": {
             "guest_user_homeserver_url": "{{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}"
@@ -91,6 +96,20 @@ data:
       --cpd-color-text-action-accent: {{ .Values.theme.colors.primary }};
     }
     {{- end }}
+  custom-home.html: |-
+    <style type="text/css">
+      .mx_HomePage_body {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+      }
+    </style>
+
+    <img width="300px" src="data:image/svg+xml;base64,{{ .Values.theme.imagery.logoPortalBackgroundSvg | b64enc }}">
+    <h1>Willkommen</h1>
+    <a class="mx_AccessibleButton mx_AccessibleButton_hasKind mx_AccessibleButton_kind_primary" href="./#/user/{{ .Values.configuration.welcomeUserId }}?action=chat">Terminplaner öffnen</a>
 ---
 kind: "ConfigMap"
 apiVersion: "v1"
