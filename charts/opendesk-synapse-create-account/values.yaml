@@ -1,0 +1,98 @@
+# SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+#
+# SPDX-License-Identifier: Apache-2.0
+---
+
+# The global properties are used to configure multiple charts at once.
+global:
+  # -- Container registry address.
+  imageRegistry: "docker.io"
+
+  # -- Credentials to fetch images from private registry
+  # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+  #
+  # imagePullSecrets:
+  #   - "docker-registry"
+  #
+  imagePullSecrets: []
+
+# -- String to partially override release name.
+nameOverride: ""
+
+# -- Provide a name to substitute for the full names of resources.
+fullnameOverride: ""
+
+# -- Credentials to fetch images from private registry
+# Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+#
+# imagePullSecrets:
+#   - "docker-registry"
+#
+imagePullSecrets: []
+
+## Define image settings
+#
+image:
+  # -- Container registry address. This setting has higher precedence than global.registry.
+  registry: "docker.io"
+  # -- Container repository string.
+  repository: "alpine/k8s"
+  # -- Define an ImagePullPolicy.
+  #
+  # Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy
+  #
+  # "IfNotPresent" => The image is pulled only if it is not already present locally.
+  # "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to
+  #             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached
+  #             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved
+  #             digest, and uses that image to launch the container.
+  # "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the
+  #            kubelet attempts to start the container; otherwise, startup fails
+  #
+  imagePullPolicy: "IfNotPresent"
+  # -- Overrides the image tag whose default is the chart appVersion. Has no effect if digest is used!
+  tag: "1.27.4"
+  # -- use digest instead of image tag, has precedence over tag!
+  digest: ""
+
+# Configure resource requests and limits.
+#
+# http://kubernetes.io/docs/user-guide/compute-resources/
+#
+resources:
+  limits:
+    # -- The max amount of CPUs to consume.
+    cpu: 1
+    # -- The max amount of RAM to consume.
+    memory: "1Gi"
+  requests:
+    # -- The amount of CPUs which has to be available on the scheduled node.
+    cpu: "500m"
+    # -- The amount of RAM which has to be available on the scheduled node.
+    memory: "256Mi"
+
+# Helm release cleanup setting.
+cleanup:
+  # -- Keep Pods/Job logs after successful run.
+  deletePodsOnSuccess: true
+  # -- When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds.
+  deletePodsOnSuccessTimeout: 3600
+
+# Service account to use.
+# Ref.: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+serviceAccount:
+  # -- Additional custom annotations for the ServiceAccount.
+  annotations: {}
+
+configuration:
+  # -- name of the user that should be created
+  username: ""
+  # -- password of the user that should be created
+  password: ""
+  # -- device id of the session that should be used
+  deviceId: "DEFAULT"
+  # -- name of the pod where the synapse is running
+  pod: "opendesk-synapse-0"
+  # -- name of the secret that will be created for the user
+  secretName: ""
+...

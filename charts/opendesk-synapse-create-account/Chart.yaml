@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+#
+# SPDX-License-Identifier: Apache-2.0
+---
+annotations:
+  category: "streaming-messaging"
+  licenses: "Apache-2.0"
+apiVersion: "v2"
+dependencies:
+  - name: "common"
+    version: "^2.x.x"
+    repository: "https://charts.bitnami.com/bitnami"
+description: "This helm chart contains a bootstrap job for the setup of a technical admin user in a Synapse"
+name: "opendesk-synapse-create-account"
+type: "application"
+version: "2.2.0"
+keywords:
+  - "matrix"
+  - "bootstrap"
+...

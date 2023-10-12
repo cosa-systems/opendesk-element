@@ -1,0 +1,33 @@
+{{/*
+SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+SPDX-License-Identifier: Apache-2.0
+*/}}
+---
+apiVersion: "rbac.authorization.k8s.io/v1"
+kind: "Role"
+metadata:
+  namespace: {{ .Release.Namespace | quote }}
+  name: {{ include "common.names.fullname" . | quote }}
+rules:
+  # needed to execute commands inside pod
+  - apiGroups: [""]
+    resources:
+      - "pods"
+    resourceNames: [{{ .Values.configuration.pod | quote }}]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources:
+      - "pods/exec"
+    resourceNames: [{{ .Values.configuration.pod | quote }}]
+    verbs: ["create"]
+  # needed to create and replace the secret
+  - apiGroups: [""]
+    resources:
+      - "secrets"
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources:
+      - "secrets"
+    resourceNames: [{{ .Values.configuration.secretName | quote }}]
+    verbs: ["delete"]
+...
