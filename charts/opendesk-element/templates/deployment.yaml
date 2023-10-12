@@ -138,6 +138,10 @@ spec:
               mountPath: "/app/custom-home.html"
               subPath: "custom-home.html"
               readOnly: true
+            - name: "config"
+              mountPath: "/app/custom-translations.json"
+              subPath: "custom-translations.json"
+              readOnly: true
             - name: "nginx-config"
               mountPath: "/etc/nginx/nginx.conf"
               subPath: "nginx.conf"

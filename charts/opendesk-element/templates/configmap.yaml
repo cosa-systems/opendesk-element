@@ -74,6 +74,7 @@ data:
             "welcome_background_url": "data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
         },
         {{- end }}
+        "custom_translations_url": "/custom-translations.json",
         {{- if .Values.configuration.welcomeUserId }}
         "embeddedPages": {
           "homeUrl": "/custom-home.html"
@@ -110,6 +111,25 @@ data:
     <img width="300px" src="data:image/svg+xml;base64,{{ .Values.theme.imagery.logoPortalBackgroundSvg | b64enc }}">
     <h1>Willkommen</h1>
     <a class="mx_AccessibleButton mx_AccessibleButton_hasKind mx_AccessibleButton_kind_primary" href="./#/user/{{ .Values.configuration.welcomeUserId }}?action=chat">Terminplaner öffnen</a>
+  custom-translations.json: |-
+    {
+      "power_level|default": {
+        "de": "Teilnehmer*in",
+        "en": "Participant"
+      },
+      "power_level|moderator": {
+        "de": "Assistent*in",
+        "en": "Assistant"
+      },
+      "power_level|mod": {
+        "de": "Assistent*in",
+        "en": "Assistant"
+      },
+      "power_level|admin": {
+        "de": "Moderator*in",
+        "en": "Moderator"
+      }
+    }
 ---
 kind: "ConfigMap"
 apiVersion: "v1"
