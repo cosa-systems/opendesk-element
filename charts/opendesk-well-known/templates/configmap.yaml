@@ -23,16 +23,16 @@ data:
         },
         {{- if .Values.configuration.e2ee.forceDisable }}
         "io.element.e2ee": {
-          "force_disable": {{ .Values.configuration.e2ee.forceDisable }}
+            "force_disable": {{ .Values.configuration.e2ee.forceDisable }}
         },
         {{- end }}
         "im.vector.riot.jitsi": {
-          "preferredDomain": "{{ printf "%s.%s" .Values.global.hosts.jitsi .Values.global.domain }}"
+            "preferredDomain": "{{ printf "%s.%s" .Values.global.hosts.jitsi .Values.global.domain }}"
         }
     }
   server: |-
     {
-        "{{ .Values.configuration.homeserver.serverName | default (printf "%s:443" .Values.global.domain) }}"
+        "m.server": "{{ .Values.configuration.homeserver.serverName | default (printf "%s.%s:443" .Values.global.hosts.synapse .Values.global.domain) }}"
     }
 ---
 kind: "ConfigMap"
