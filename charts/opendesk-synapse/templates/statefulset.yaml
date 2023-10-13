@@ -149,11 +149,9 @@ spec:
               name: "shared-config"
               readOnly: true
               subPath: "log_config.yaml"
-            {{- if .Values.configuration.homeserver.signingKey }}
             - mountPath: "/secrets/"
               name: "external-secrets"
               readOnly: true
-            {{- end }}
             - mountPath: "/config/rendered"
               name: "rendered-config"
             - mountPath: "/media"
@@ -168,12 +166,10 @@ spec:
             {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumeMounts "context" $) | nindent 12 }}
             {{- end }}
       volumes:
-        {{- if .Values.configuration.homeserver.signingKey }}
         - name: "external-secrets"
           secret:
             secretName: "{{ include "common.names.fullname" . }}"
             defaultMode: 420
-        {{- end }}
         - name: "shared-config"
           configMap:
             name: "{{ include "common.names.fullname" . }}-shared"

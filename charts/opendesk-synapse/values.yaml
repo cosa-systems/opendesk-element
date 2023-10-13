@@ -60,6 +60,10 @@ configuration:
 
   # Settings regarding homeserver.
   homeserver:
+    # -- A list of app service registration files that should be enabled in the homeserver
+    # Ref.: https://matrix-org.github.io/synapse/latest/application_services.html
+    appServiceConfigs: []
+
     # -- URL of synapse deployment. As default the url of synapse will be used.
     baseUrl: ""
 

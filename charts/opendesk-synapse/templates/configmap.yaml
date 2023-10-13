@@ -203,6 +203,11 @@ data:
 
     start_pushers: True
 
+    app_service_config_files:
+    {{- range $index, $value := .Values.configuration.homeserver.appServiceConfigs }}
+      - /secrets/app-service-{{ $index }}.yaml
+    {{- end }}
+
     {{- if .Values.configuration.additionalConfiguration }}
     {{ .Values.configuration.additionalConfiguration | toYaml | nindent 4 }}
     {{- end }}
