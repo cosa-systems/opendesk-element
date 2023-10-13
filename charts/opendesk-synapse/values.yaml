@@ -38,6 +38,9 @@ commonLabels: {}
 
 # Synapse specific configuration
 configuration:
+  # -- Additional configuration to place into homeserver.yaml
+  additionalConfiguration: {}
+
   # Database connection settings.
   database:
     # -- External database host address.

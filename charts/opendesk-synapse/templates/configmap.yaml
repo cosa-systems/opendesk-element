@@ -203,6 +203,10 @@ data:
 
     start_pushers: True
 
+    {{- if .Values.configuration.additionalConfiguration }}
+    {{ .Values.configuration.additionalConfiguration | toYaml | nindent 4 }}
+    {{- end }}
+
   log_config.yaml: |
 
     version: 1
