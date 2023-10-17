@@ -167,55 +167,6 @@ podSecurityContext:
   # -- Change ownership and permission of the volume before being exposed inside a Pod.
   fsGroupChangePolicy: "Always"
 
-# Prometheus related monitoring settings.
-prometheus:
-  # Define a ServiceMonitor that defines app monitoring ports and path's.
-  serviceMonitor:
-    # -- Enable Prometheus ServiceMonitor.
-    # This requires "monitoring.coreos.com" CRD.
-    enabled: false
-
-    # -- honorLabels chooses the metrics labels on collisions with target labels.
-    honorLabels: false
-
-    # -- Interval at which metrics should be scraped.
-    interval: "30s"
-
-    # -- The name of the label on the target service to use as the job name in prometheus.
-    jobLabel: ""
-
-    # -- Additional labels for ServiceMonitor resource.
-    labels: {}
-
-    # -- MetricRelabelConfigs to apply to samples before ingestion.
-    metricRelabelings: []
-
-    # -- Namespace where to deploy serviceMonitor resource to.
-    namespace: ""
-
-    # -- Metrics service HTTP path.
-    path: "/metrics"
-
-    # -- RelabelConfigs to apply to samples before scraping.
-    relabelings: []
-
-    # -- Specify the timeout after which the scrape is ended.
-    scrapeTimeout: "30s"
-
-  prometheusRule:
-    # -- Enable Prometheus PrometheusRule.
-    # This requires "monitoring.coreos.com" CRD.
-    enabled: false
-
-    # -- Namespace where to deploy serviceMonitor resource to.
-    namespace: ""
-
-    # -- Additional labels for PrometheusRule resource.
-    labels: {}
-
-    # -- Groups, containing the alert rules.
-    groups: []
-
 #  Configure extra options for containers probes.
 readinessProbe:
   # -- Enables kubernetes ReadinessProbe.
