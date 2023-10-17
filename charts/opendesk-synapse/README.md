@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add sovereign-workplace-element https://gitlab.souvap-univention.de/api/v4/projects/148/packages/helm/stable
-helm install my-release --version 2.2.0 sovereign-workplace-element/opendesk-synapse
+helm install my-release --version 2.3.0 sovereign-workplace-element/opendesk-synapse
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add sovereign-workplace-element oci://registry.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element
-helm install my-release --version 2.2.0 sovereign-workplace-element/opendesk-synapse
+helm install my-release --version 2.3.0 sovereign-workplace-element/opendesk-synapse
 ```
 
 ## Requirements
@@ -35,15 +35,17 @@ helm install my-release --version 2.2.0 sovereign-workplace-element/opendesk-syn
 | affinity | object | `{}` | Affinity for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity Note: podAffinityPreset, podAntiAffinityPreset, and  nodeAffinityPreset will be ignored when it's set |
 | commonAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | commonLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
+| configuration.additionalConfiguration | object | `{}` | Additional configuration to place into homeserver.yaml |
 | configuration.database.host | string | `"postgresql"` | External database host address. |
 | configuration.database.name | string | `"matrix"` | External database name. |
 | configuration.database.password | string | `""` | External database password. |
 | configuration.database.port | int | `5432` | External database port. |
 | configuration.database.user | string | `"matrix_user"` | External database user. |
+| configuration.homeserver.appServiceConfigs | list | `[]` | A list of app service registration files that should be enabled in the homeserver Ref.: https://matrix-org.github.io/synapse/latest/application_services.html |
 | configuration.homeserver.baseUrl | string | `""` | URL of synapse deployment. As default the url of synapse will be used. |
 | configuration.homeserver.guestModule.configuration | object | `{"display_name_suffix":" (Gast)"}` | Configurations for the guest module. Ref.: https://github.com/nordeck/element-web-modules/tree/main/packages/synapse-guest-module#module-configuration |
 | configuration.homeserver.guestModule.enabled | bool | `false` | Enable the guest module. |
-| configuration.homeserver.guestModule.image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved             digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |
+| configuration.homeserver.guestModule.image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest             cached locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the             resolved digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |
 | configuration.homeserver.guestModule.image.registry | string | `"ghcr.io"` | Container registry address. This setting has higher precedence than global.registry. |
 | configuration.homeserver.guestModule.image.repository | string | `"nordeck/synapse-guest-module"` | Container repository string. |
 | configuration.homeserver.guestModule.image.tag | string | `"latest"` | Define image tag. |

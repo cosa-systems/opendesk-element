@@ -2,9 +2,9 @@
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 SPDX-License-Identifier: Apache-2.0
 -->
-# opendesk
+# opendesk-matrix-user-verification-service
 
-A Helm chart containing all required keywords and helps speed up development process
+Deploy User Verification Service
 
 ## Installing the Chart
 
@@ -12,14 +12,14 @@ To install the chart with the release name `my-release`, you have two options:
 
 ### Install via Repository
 ```console
-helm repo add opendesk-best-practises https://gitlab.souvap-univention.de/api/v4/projects/158/packages/helm/stable
-helm install my-release --version 2.0.0 opendesk-best-practises/opendesk
+helm repo add sovereign-workplace-element https://gitlab.souvap-univention.de/api/v4/projects/148/packages/helm/stable
+helm install my-release --version 2.3.0 sovereign-workplace-element/opendesk-matrix-user-verification-service
 ```
 
 ### Install via OCI Registry
 ```console
-helm repo add opendesk-best-practises oci://registry.souvap-univention.de/souvap/tooling/charts/opendesk-best-practises
-helm install my-release --version 2.0.0 opendesk-best-practises/opendesk
+helm repo add sovereign-workplace-element oci://registry.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element
+helm install my-release --version 2.3.0 sovereign-workplace-element/opendesk-matrix-user-verification-service
 ```
 
 ## Requirements
@@ -35,34 +35,25 @@ helm install my-release --version 2.0.0 opendesk-best-practises/opendesk
 | additionalAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | additionalLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
 | affinity | object | `{}` | Affinity for pod assignment. Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity Note: podAffinityPreset, podAntiAffinityPreset, and nodeAffinityPreset will be ignored when it's set. |
+| configuration.homeserver.baseUrl | string | `""` | URL of matrix deployment. If not provided, it defaults to https://{{ .Values.global.synapse }}.{{ .Values.global.domain }} |
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |
 | containerSecurityContext.capabilities | object | `{"drop":["ALL"]}` | Security capabilities for container. |
 | containerSecurityContext.enabled | bool | `true` | Enable security context. |
-| containerSecurityContext.readOnlyRootFilesystem | bool | `true` | Mounts the container's root filesystem as read-only. |
-| containerSecurityContext.runAsGroup | int | `1000` | Process group id. |
-| containerSecurityContext.runAsNonRoot | bool | `true` | Run container as a user. |
-| containerSecurityContext.runAsUser | int | `1000` | Process user id. |
+| containerSecurityContext.seccompProfile | object | `{"type":"RuntimeDefault"}` | Process group id. runAsGroup: 1000 Set Seccomp profile. |
 | containerSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` | Disallow custom Seccomp profile by setting it to RuntimeDefault. |
 | extraEnvVars | list | `[]` | Array with extra environment variables to add to containers.  extraEnvVars:   - name: FOO     value: "bar"  |
 | extraVolumeMounts | list | `[]` | Optionally specify an extra list of additional volumeMounts. |
 | extraVolumes | list | `[]` | Optionally specify an extra list of additional volumes. |
 | fullnameOverride | string | `""` | Provide a name to substitute for the full names of resources. |
+| global.domain | string | `"example.com"` | The Top-Level-Domain (TLD) name which is used in f.e. in Ingress component. |
+| global.hosts.synapse | string | `"synapse"` | Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}". |
 | global.imagePullSecrets | list | `[]` | Credentials to fetch images from private registry. Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | global.imageRegistry | string | `"docker.io"` | Container registry address. |
 | image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved             digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails.  |
 | image.registry | string | `""` | Container registry address. This setting has higher precedence than global.registry. |
-| image.repository | string | `"alpine"` | Container repository string. |
-| image.tag | string | `"3.18.4@sha256:48d9183eb12a05c99bcc0bf44a003607b8e941e1d4f41f9ad12bdcc4b5672f86"` | Define image tag. |
+| image.repository | string | `"matrixdotorg/matrix-user-verification-service"` | Container repository string. |
+| image.tag | string | `"v3.0.0"` | Define image tag. |
 | imagePullSecrets | list | `[]` | Credentials to fetch images from private registry. Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
-| ingress.annotations | object | `{}` | Define custom ingress annotations. annotations:   nginx.ingress.kubernetes.io/rewrite-target: / |
-| ingress.enabled | bool | `false` | Enable creation of Ingress. |
-| ingress.host | string | `""` | Define the Fully Qualified Domain Name (FQDN) where application should be reachable. |
-| ingress.ingressClassName | string | `"nginx"` | The Ingress controller class name. |
-| ingress.path | string | `"/"` | Define the Ingress path. |
-| ingress.pathType | string | `"Prefix"` | Each path in an Ingress is required to have a corresponding path type. Paths that do not include an explicit pathType will fail validation. There are three supported path types:  "ImplementationSpecific" => With this path type, matching is up to the IngressClass. Implementations can treat this                             as a separate pathType or treat it identically to Prefix or Exact path types. "Exact" => Matches the URL path exactly and with case sensitivity. "Prefix" => Matches based on a URL path prefix split by /.  Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types |
-| ingress.tls | object | `{"enabled":true,"secretName":""}` | Secure an Ingress by specifying a Secret that contains a TLS private key and certificate.  Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#tls |
-| ingress.tls.enabled | bool | `true` | Enable TLS/SSL/HTTPS for Ingress. |
-| ingress.tls.secretName | string | `""` | The name of the kubernetes secret which contains a TLS private key and certificate. Hint: This secret is not created by this chart and must be provided. |
 | lifecycleHooks | object | `{}` | Lifecycle to automate configuration before or after startup. |
 | livenessProbe.enabled | bool | `true` | Enables kubernetes LivenessProbe. |
 | livenessProbe.failureThreshold | int | `10` | Number of failed executions until container is terminated. |
@@ -72,34 +63,11 @@ helm install my-release --version 2.0.0 opendesk-best-practises/opendesk
 | livenessProbe.timeoutSeconds | int | `5` | Timeout for command return. |
 | nameOverride | string | `""` | String to partially override release name. |
 | nodeSelector | object | `{}` | Node labels for pod assignment. Ref: https://kubernetes.io/docs/user-guide/node-selection/ |
-| persistence.accessModes | list | `["ReadWriteOnce"]` | The volume access modes, some of "ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod".  "ReadWriteOnce" => The volume can be mounted as read-write by a single node. ReadWriteOnce access mode still can                    allow multiple pods to access the volume when the pods are running on the same node. "ReadOnlyMany" => The volume can be mounted as read-only by many nodes. "ReadWriteMany" => The volume can be mounted as read-write by many nodes. "ReadWriteOncePod" => The volume can be mounted as read-write by a single Pod. Use ReadWriteOncePod access mode if                       you want to ensure that only one pod across whole cluster can read that PVC or write to it.  |
-| persistence.annotations | object | `{}` | Annotations for the PVC. |
-| persistence.dataSource | object | `{}` | Custom PVC data source. |
-| persistence.enabled | bool | `true` | Enable data persistence (true) or use temporary storage (false). |
-| persistence.existingClaim | string | `""` | Use an already existing claim. |
-| persistence.labels | object | `{}` | Labels for the PVC. |
-| persistence.selector | object | `{}` | Selector to match an existing Persistent Volume (this value is evaluated as a template).  selector:   matchLabels:     app: my-app  |
-| persistence.size | string | `"1Gi"` | The volume size with unit. |
-| persistence.storageClass | string | `""` | The (storage) class of PV. |
 | podAnnotations | object | `{}` | Pod Annotations. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/ |
 | podLabels | object | `{}` | Pod Labels. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/ |
 | podSecurityContext.enabled | bool | `true` | Enable security context. |
 | podSecurityContext.fsGroup | int | `1000` | If specified, all processes of the container are also part of the supplementary group. |
 | podSecurityContext.fsGroupChangePolicy | string | `"Always"` | Change ownership and permission of the volume before being exposed inside a Pod. |
-| prometheus.prometheusRule.enabled | bool | `false` | Enable Prometheus PrometheusRule. This requires "monitoring.coreos.com" CRD. |
-| prometheus.prometheusRule.groups | list | `[]` | Groups, containing the alert rules. |
-| prometheus.prometheusRule.labels | object | `{}` | Additional labels for PrometheusRule resource. |
-| prometheus.prometheusRule.namespace | string | `""` | Namespace where to deploy serviceMonitor resource to. |
-| prometheus.serviceMonitor.enabled | bool | `false` | Enable Prometheus ServiceMonitor. This requires "monitoring.coreos.com" CRD. |
-| prometheus.serviceMonitor.honorLabels | bool | `false` | honorLabels chooses the metrics labels on collisions with target labels. |
-| prometheus.serviceMonitor.interval | string | `"30s"` | Interval at which metrics should be scraped. |
-| prometheus.serviceMonitor.jobLabel | string | `""` | The name of the label on the target service to use as the job name in prometheus. |
-| prometheus.serviceMonitor.labels | object | `{}` | Additional labels for ServiceMonitor resource. |
-| prometheus.serviceMonitor.metricRelabelings | list | `[]` | MetricRelabelConfigs to apply to samples before ingestion. |
-| prometheus.serviceMonitor.namespace | string | `""` | Namespace where to deploy serviceMonitor resource to. |
-| prometheus.serviceMonitor.path | string | `"/metrics"` | Metrics service HTTP path. |
-| prometheus.serviceMonitor.relabelings | list | `[]` | RelabelConfigs to apply to samples before scraping. |
-| prometheus.serviceMonitor.scrapeTimeout | string | `"30s"` | Specify the timeout after which the scrape is ended. |
 | readinessProbe.enabled | bool | `true` | Enables kubernetes ReadinessProbe. |
 | readinessProbe.failureThreshold | int | `10` | Number of failed executions until container is terminated. |
 | readinessProbe.initialDelaySeconds | int | `15` | Delay after container start until ReadinessProbe is executed. |
@@ -113,7 +81,7 @@ helm install my-release --version 2.0.0 opendesk-best-practises/opendesk
 | resources.requests.memory | string | `"512Mi"` | The number of RAM which has to be available on the scheduled node. |
 | service.annotations | object | `{}` | Additional custom annotations. |
 | service.enabled | bool | `true` | Enable kubernetes service creation. |
-| service.ports.http.containerPort | int | `80` | Internal port. |
+| service.ports.http.containerPort | int | `3000` | Internal port. |
 | service.ports.http.port | int | `80` | Accessible port. |
 | service.ports.http.protocol | string | `"TCP"` | service protocol. |
 | service.type | string | `"ClusterIP"` | Choose the kind of Service, one of "ClusterIP", "NodePort" or "LoadBalancer". |
@@ -121,7 +89,7 @@ helm install my-release --version 2.0.0 opendesk-best-practises/opendesk
 | serviceAccount.automountServiceAccountToken | bool | `false` | Allows auto mount of ServiceAccountToken on the serviceAccount created. Can be set to false if pods using this serviceAccount do not need to use K8s API. |
 | serviceAccount.create | bool | `true` | Enable creation of ServiceAccount for pod. |
 | serviceAccount.labels | object | `{}` | Additional custom labels for the ServiceAccount. |
-| startupProbe.enabled | bool | `true` | Enables kubernetes StartupProbe. |
+| startupProbe.enabled | bool | `false` | Enables kubernetes StartupProbe. |
 | startupProbe.failureThreshold | int | `10` | Number of failed executions until container is terminated. |
 | startupProbe.initialDelaySeconds | int | `15` | Delay after container start until StartupProbe is executed. |
 | startupProbe.periodSeconds | int | `20` | Time between probe executions. |

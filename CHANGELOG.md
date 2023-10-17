@@ -1,3 +1,20 @@
+# [2.3.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.2.0...v2.3.0) (2023-10-17)
+
+
+### Bug Fixes
+
+* **opendesk-well-known:** Correct the Server-Server API discovery configuration ([c0dba55](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/c0dba5566b2dfb7f9fd2aa859b79df5d8294e8e4))
+
+
+### Features
+
+* **opendesk-element:** Add support for a custom home page that links to a DM with a specified user ([8c9d35c](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/8c9d35cc53e6cf50a4f28ede1596fbdc7240320f))
+* **opendesk-element:** Provide custom translations for the power levels ([b53cbf6](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/b53cbf6df21d708e32758e0c9e50c86f771ba2fc))
+* **opendesk-matrix-user-verification-service:** Add a chart to deploy the Matrix User Verification Service ([dae88df](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/dae88dfef1fed5493a181947fe357d86abb1cffd))
+* **opendesk-synapse-create-account:** Add a chart to create admin users in synapse ([45c685d](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/45c685daefa0475681454568bc1f31f091983db5))
+* **opendesk-synapse:** Support custom homeserver configurations ([7379627](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/7379627c6d76fddb026284cd30508fdbef4ee8dc))
+* **opendesk-synapse:** Support the registration of application service ([6b52495](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/6b524953aa63be2952b327046b84d4cf0ec9f458))
+
 # [2.2.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.1.0...v2.2.0) (2023-09-27)
 
 

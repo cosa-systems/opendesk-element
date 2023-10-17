@@ -5,15 +5,15 @@ SPDX-License-Identifier: Apache-2.0
 -->
 # opendesk-synapse-create-account
 
-This helm chart contains a bootstrap job for the setup of Open-Xchange
+This helm chart contains a bootstrap job for the setup of a technical admin user in a Synapse
 
 ## Installing the Chart
 
 To install the chart with the release name `my-release`:
 
 ```console
-helm repo add sovereign-workplace-open-xchange-bootstrap https://gitlab.souvap-univention.de/api/v4/projects/139/packages/helm/stable
-helm install my-release sovereign-workplace-open-xchange-bootstrap/sovereign-workplace-open-xchange-bootstrap
+helm repo add sovereign-workplace-element https://gitlab.souvap-univention.de/api/v4/projects/148/packages/helm/stable
+helm install my-release sovereign-workplace-element/opendesk-synapse-create-account
 ```
 
 ## Requirements
@@ -28,8 +28,11 @@ helm install my-release sovereign-workplace-open-xchange-bootstrap/sovereign-wor
 |-----|------|---------|-------------|
 | cleanup.deletePodsOnSuccess | bool | `true` | Keep Pods/Job logs after successful run. |
 | cleanup.deletePodsOnSuccessTimeout | int | `3600` | When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds. |
-| coreMiddleware.pod | string | `"open-xchange-core-mw-default-0"` | name of the pod where the middleware is running |
-| coreMiddleware.statefulSet | string | `"open-xchange-core-mw-default"` | name of the statefulSet of the OX middleware |
+| configuration.deviceId | string | `"DEFAULT"` | device id of the session that should be used |
+| configuration.password | string | `""` | password of the user that should be created |
+| configuration.pod | string | `"opendesk-synapse-0"` | name of the pod where the synapse is running |
+| configuration.secretName | string | `""` | name of the secret that will be created for the user |
+| configuration.username | string | `""` | name of the user that should be created |
 | fullnameOverride | string | `""` | Provide a name to substitute for the full names of resources. |
 | global.imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | global.imageRegistry | string | `"docker.io"` | Container registry address. |

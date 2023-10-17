@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add sovereign-workplace-element https://gitlab.souvap-univention.de/api/v4/projects/148/packages/helm/stable
-helm install my-release --version 2.2.0 sovereign-workplace-element/opendesk-element
+helm install my-release --version 2.3.0 sovereign-workplace-element/opendesk-element
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add sovereign-workplace-element oci://registry.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element
-helm install my-release --version 2.2.0 sovereign-workplace-element/opendesk-element
+helm install my-release --version 2.3.0 sovereign-workplace-element/opendesk-element
 ```
 
 ## Requirements
@@ -38,6 +38,7 @@ helm install my-release --version 2.2.0 sovereign-workplace-element/opendesk-ele
 | configuration.additionalConfiguration | object | `{}` | Additional configuration to place into config.json |
 | configuration.homeserver.baseUrl | string | `""` | URL of matrix deployment. As default the url of synapse will be used. |
 | configuration.homeserver.serverName | string | `""` | Name of matrix server. As default the name of synapse will be used. |
+| configuration.welcomeUserId | string | `""` | An optional user ID to show in the custom home page. |
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |
 | containerSecurityContext.capabilities | object | `{"drop":["ALL"]}` | Additional capabilities. |
 | containerSecurityContext.enabled | bool | `true` | Enable security context. |
