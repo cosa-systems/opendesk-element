@@ -1,3 +1,10 @@
+# [2.4.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.3.0...v2.4.0) (2023-10-19)
+
+
+### Features
+
+* **opendesk-element:** Configure feature ask to join ([786fab9](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/786fab9ca79937144899e4f892c4d1f31df5d646))
+
 # [2.3.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.2.0...v2.3.0) (2023-10-17)
 
 
