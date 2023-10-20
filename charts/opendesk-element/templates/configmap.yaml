@@ -91,13 +91,6 @@ data:
         {{- end }}
         "dummy_end": "placeholder"
     }
-  custom-theme.css: |-
-    {{- if .Values.theme.colors.primary }}
-    .cpd-theme-light.cpd-theme-light.cpd-theme-light.cpd-theme-light,
-    .cpd-theme-dark.cpd-theme-dark.cpd-theme-dark.cpd-theme-dark {
-      --cpd-color-text-action-accent: {{ .Values.theme.colors.primary }};
-    }
-    {{- end }}
   custom-home.html: |-
     <style type="text/css">
       .mx_HomePage_body {
