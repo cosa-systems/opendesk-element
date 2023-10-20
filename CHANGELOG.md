@@ -1,3 +1,15 @@
+# [2.5.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.4.0...v2.5.0) (2023-10-20)
+
+
+### Bug Fixes
+
+* **opendesk-element:** Only show an image in the homepage is the image is configured ([8222df4](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/8222df417a0a5358372256cfa867310a70c03383))
+
+
+### Features
+
+* **opendesk-element:** Remove the custom css file that is replaced by an Element module ([42a3608](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/42a36087d01e22e759230afd16a5561a95b7323d))
+
 # [2.4.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.3.0...v2.4.0) (2023-10-19)
 
 
