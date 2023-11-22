@@ -1,3 +1,10 @@
+## [2.5.1](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.5.0...v2.5.1) (2023-11-22)
+
+
+### Bug Fixes
+
+* **opendesk-element:** Use "| quote" wherever possible ([ff578b6](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/ff578b69e99d2eeaaa98d321e3ef853c6ca0f298))
+
 # [2.5.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.4.0...v2.5.0) (2023-10-20)
 
 
