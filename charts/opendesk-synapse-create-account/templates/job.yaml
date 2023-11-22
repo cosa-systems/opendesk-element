@@ -20,10 +20,10 @@ spec:
       {{- if or .Values.global.imagePullSecrets .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- range .Values.global.imagePullSecrets }}
-        - name: "{{ . }}"
+        - name: {{ . | quote }}
         {{- end }}
         {{- range .Values.imagePullSecrets }}
-        - name: "{{ . }}"
+        - name: {{ . | quote }}
         {{- end }}
       {{- end }}
       serviceAccountName: {{ include "common.names.fullname" . | quote }}
@@ -48,7 +48,7 @@ spec:
             - name: MATRIX_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: "{{ include "common.names.fullname" . }}"
+                  name: {{ include "common.names.fullname" . | quote }}
                   key: password
             - name: DEVICE_ID
               value: {{ .Values.configuration.deviceId | quote }}

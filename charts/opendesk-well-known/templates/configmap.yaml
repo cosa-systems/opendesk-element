@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 kind: "ConfigMap"
 apiVersion: "v1"
 metadata:
-  name: "{{ include "common.names.fullname" . }}"
+  name: {{ include "common.names.fullname" . | quote }}
   labels:
     {{- include "common.labels.standard" . | nindent 4 }}
     {{- if .Values.commonLabels }}
@@ -19,7 +19,7 @@ data:
   client: |-
     {
         "m.homeserver": {
-            "base_url": "{{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}"
+            "base_url": {{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) | quote }}
         },
         {{- if .Values.configuration.e2ee.forceDisable }}
         "io.element.e2ee": {
@@ -27,12 +27,12 @@ data:
         },
         {{- end }}
         "im.vector.riot.jitsi": {
-            "preferredDomain": "{{ printf "%s.%s" .Values.global.hosts.jitsi .Values.global.domain }}"
+            "preferredDomain": {{ printf "%s.%s" .Values.global.hosts.jitsi .Values.global.domain | quote }}
         }
     }
   server: |-
     {
-        "m.server": "{{ .Values.configuration.homeserver.serverName | default (printf "%s.%s:443" .Values.global.hosts.synapse .Values.global.domain) }}"
+        "m.server": {{ .Values.configuration.homeserver.serverName | default (printf "%s.%s:443" .Values.global.hosts.synapse .Values.global.domain) | quote }}
     }
 ---
 kind: "ConfigMap"

@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 apiVersion: {{ include "common.capabilities.statefulset.apiVersion" . }}
 kind: "StatefulSet"
 metadata:
-  name: {{ include "common.names.fullname" . }}
+  name: {{ include "common.names.fullname" . | quote }}
   namespace: {{ include "common.names.namespace" . | quote }}
   labels: {{- include "common.labels.standard" . | nindent 4 }}
     app.kubernetes.io/component: "clamd"
@@ -37,10 +37,10 @@ spec:
       {{- if or .Values.imagePullSecrets .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- range .Values.global.imagePullSecrets }}
-        - name: "{{ . }}"
+        - name: {{ . | quote }}
         {{- end }}
         {{- range .Values.imagePullSecrets }}
-        - name: "{{ . }}"
+        - name: {{ . | quote }}
         {{- end }}
       {{- end }}
       {{- if .Values.affinity }}
@@ -59,7 +59,7 @@ spec:
       securityContext: {{- omit .Values.podSecurityContext "enabled" | toYaml | nindent 8 }}
       {{- end }}
       {{- if .Values.serviceAccount.create }}
-      serviceAccountName: {{ include "common.names.fullname" . }}
+      serviceAccountName: {{ include "common.names.fullname" . | quote }}
       {{- end }}
       {{- if .Values.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
@@ -106,7 +106,7 @@ spec:
           {{- end }}
           ports:
             {{- range $key, $value := .Values.service.ports }}
-            - name: {{ $key }}
+            - name: {{ $key | quote }}
               containerPort: {{ $value.containerPort }}
               protocol: {{ $value.protocol }}
             {{- end }}
@@ -168,7 +168,7 @@ spec:
       volumes:
         - name: "external-secrets"
           secret:
-            secretName: "{{ include "common.names.fullname" . }}"
+            secretName: {{ include "common.names.fullname" . | quote }}
             defaultMode: 420
         - name: "shared-config"
           configMap:
@@ -181,16 +181,16 @@ spec:
         - name: "rendered-config"
           emptyDir:
             medium: "Memory"
-            sizeLimit: "{{ .Values.persistence.temporaryDirectory.size }}"
+            sizeLimit: {{ .Values.persistence.temporaryDirectory.size | quote }}
         - name: "tmp"
           emptyDir:
             medium: "Memory"
-            sizeLimit: "{{ .Values.persistence.temporaryDirectory.size }}"
+            sizeLimit: {{ .Values.persistence.temporaryDirectory.size | quote }}
         {{- if .Values.configuration.homeserver.guestModule.enabled }}
         - name: "synapse-modules"
           emptyDir:
             medium: "Memory"
-            sizeLimit: "{{ .Values.persistence.temporaryDirectory.size }}"
+            sizeLimit: {{ .Values.persistence.temporaryDirectory.size | quote }}
         {{- end }}
         {{- if .Values.extraVolumes }}
         {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumes  "context" $) | nindent 8 }}

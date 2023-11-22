@@ -6,7 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 kind: "ConfigMap"
 apiVersion: "v1"
 metadata:
-  name: "{{ include "common.names.fullname" . }}"
+  name: {{ include "common.names.fullname" . | quote }}
   labels:
     {{- include "common.labels.standard" . | nindent 4 }}
     {{- if .Values.commonLabels }}
@@ -20,7 +20,7 @@ data:
     {
         "default_server_config": {
             "m.homeserver": {
-                "base_url": "{{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}"
+                "base_url": {{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) | quote }}
             }
         },
         "sso_redirect_options": {
@@ -67,7 +67,7 @@ data:
         },
         "default_theme": "light",
         {{- if .Values.theme.texts.productName }}
-        "brand": "{{ .Values.theme.texts.productName }} Collaboration",
+        "brand": {{ printf "%s Collaboration" .Values.theme.texts.productName | quote }},
         {{- end }}
         {{- if .Values.theme.imagery.logoHeaderSvg }}
         "branding": {
@@ -83,7 +83,7 @@ data:
         {{- end }}
         "net.nordeck.element_web.module.guest": {
           "config": {
-            "guest_user_homeserver_url": "{{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) }}"
+            "guest_user_homeserver_url": {{ .Values.configuration.homeserver.baseUrl | default (printf "https://%s.%s" .Values.global.hosts.synapse .Values.global.domain) | quote }}
           }
         },
         {{- with .Values.configuration.additionalConfiguration }}

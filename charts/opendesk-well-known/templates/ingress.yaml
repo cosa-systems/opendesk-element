@@ -4,10 +4,10 @@ SPDX-License-Identifier: Apache-2.0
 */}}
 {{- if .Values.ingress.enabled -}}
 ---
-apiVersion: "{{ include "common.capabilities.ingress.apiVersion" . }}"
+apiVersion: {{ include "common.capabilities.ingress.apiVersion" . | quote  }}
 kind: "Ingress"
 metadata:
-  name: "{{ include "common.names.fullname" . }}"
+  name: {{ include "common.names.fullname" . | quote }}
   labels:
     {{- include "common.labels.standard" . | nindent 4 }}
   {{- with .Values.ingress.annotations }}
@@ -16,21 +16,21 @@ metadata:
   {{- end }}
 spec:
   {{- if .Values.ingress.ingressClassName }}
-  ingressClassName: {{ .Values.ingress.ingressClassName }}
+  ingressClassName: {{ .Values.ingress.ingressClassName | quote }}
   {{- end }}
   {{- if .Values.ingress.tls.enabled }}
   tls:
     - hosts:
         - {{ coalesce .Values.ingress.host .Values.global.domain | quote }}
-      secretName: "{{ .Values.ingress.tls.secretName | default (printf "%s-tls" (include "common.labels.standard" . )) }}"
+      secretName: {{ .Values.ingress.tls.secretName | default (printf "%s-tls" (include "common.labels.standard" . )) | quote }}
   {{- end }}
   rules:
     - host: {{ coalesce .Values.ingress.host .Values.global.domain | quote }}
       http:
         paths:
-          - path: {{ .Values.ingress.path }}
+          - path: {{ .Values.ingress.path | quote }}
             {{- if eq "true" (include "common.ingress.supportsPathType" .) }}
-            pathType: {{ .Values.ingress.pathType }}
+            pathType: {{ .Values.ingress.pathType | quote }}
             {{- end }}
             backend: {{- include "common.ingress.backend" (dict "serviceName" (include "common.names.fullname" $) "servicePort" "well-known" "context" $) | nindent 14 }}
 ...
