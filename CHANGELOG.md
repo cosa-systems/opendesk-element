@@ -1,3 +1,10 @@
+# [2.6.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.5.1...v2.6.0) (2023-12-08)
+
+
+### Features
+
+* **opendesk-element:** Add translations ([ea1f37c](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/ea1f37cc32cf2f396ec5aacc5d0264d9f03aea81))
+
 ## [2.5.1](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.5.0...v2.5.1) (2023-11-22)
 
 
