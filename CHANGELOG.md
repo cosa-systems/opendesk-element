@@ -1,3 +1,10 @@
+## [2.6.1](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.6.0...v2.6.1) (2023-12-13)
+
+
+### Bug Fixes
+
+* **opendesk-synapse-web:** Fix fd limit is too low on small nodes ([1472a69](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/1472a69b883c42c567fd641c0e4525dba0fc311f))
+
 # [2.6.0](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.5.1...v2.6.0) (2023-12-08)
 
 
