@@ -48,6 +48,10 @@ data:
         # https://github.com/haproxy/haproxy/issues/1743
         tune.maxrewrite 4096
 
+        # Allow start of container when fd limit is too low
+        # https://github.com/haproxy/haproxy/issues/1866
+        no strict-limits
+
     defaults
         mode http
         fullconn 20000
