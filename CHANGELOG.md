@@ -1,3 +1,10 @@
+## [2.6.2](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.6.1...v2.6.2) (2023-12-15)
+
+
+### Bug Fixes
+
+* **opendesk-oidc:** Update for streamlined Keycloak Config ([d2a210b](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/commit/d2a210bef4176877353a891f748823b95b2a05cd))
+
 ## [2.6.1](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.6.0...v2.6.1) (2023-12-13)
 
 

@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add sovereign-workplace-element https://gitlab.souvap-univention.de/api/v4/projects/148/packages/helm/stable
-helm install my-release --version 2.6.1 sovereign-workplace-element/opendesk-element
+helm install my-release --version 2.6.2 sovereign-workplace-element/opendesk-element
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add sovereign-workplace-element oci://registry.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element
-helm install my-release --version 2.6.1 sovereign-workplace-element/opendesk-element
+helm install my-release --version 2.6.2 sovereign-workplace-element/opendesk-element
 ```
 
 ## Requirements
