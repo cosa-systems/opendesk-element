@@ -153,9 +153,9 @@ data:
         allow_existing_users: true
         user_mapping_provider:
           config:
-            subject_template: "{{`{{ user.entryuuid }}`}}"
+            subject_template: "{{`{{ user.opendesk_useruuid }}`}}"
             display_name_template: "{{`{{ user.name }}`}}"
-            localpart_template: "{{`{{ user.entryuuid }}`}}"
+            localpart_template: "{{`{{ user.opendesk_useruuid }}`}}"
             email_template: "{{`{{ user.email }}`}}"
         backchannel_logout_enabled: true
         backchannel_logout_ignore_sub: true
@@ -164,7 +164,7 @@ data:
     password_config:
       enabled: true
       localdb_enabled: true
- 
+
 
     {{- if .Values.configuration.homeserver.turn.enabled }}
     turn_uris:
