@@ -1,3 +1,10 @@
+## [2.6.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.2...v2.6.3) (2023-12-20)
+
+
+### Bug Fixes
+
+* **ci:** Move repo to Open CoDE ([b0fd381](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/b0fd381cdc7ff417d36dcb79d9a37fe9d98c77a1))
+
 ## [2.6.2](https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element/compare/v2.6.1...v2.6.2) (2023-12-15)
 
 
