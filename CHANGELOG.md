@@ -1,3 +1,10 @@
+## [2.6.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.3...v2.6.4) (2023-12-21)
+
+
+### Bug Fixes
+
+* Add GPG key, update README.md ([067a1de](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/067a1def11f2739f604a598a1ad19663aca3c712))
+
 ## [2.6.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.2...v2.6.3) (2023-12-20)
 
 
