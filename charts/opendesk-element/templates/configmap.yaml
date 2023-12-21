@@ -42,6 +42,7 @@ data:
         "integrations_rest_url": "",
         "integrations_widgets_urls": [],
         "features": {
+            "feature_rust_crypto": {{ .Values.configuration.endToEndEncryption }},
             "feature_video_rooms": false,
             "feature_ask_to_join": true
         },
