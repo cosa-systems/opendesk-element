@@ -1,3 +1,10 @@
+## [2.6.5](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.4...v2.6.5) (2024-01-09)
+
+
+### Bug Fixes
+
+* **element:** Allow toggle for e2ee ([2f54dfd](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/2f54dfdfcfd719bed5fa82c234df0821ab89c13f))
+
 ## [2.6.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.3...v2.6.4) (2023-12-21)
 
 

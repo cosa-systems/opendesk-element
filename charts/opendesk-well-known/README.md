@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 2.6.4 opendesk-element/opendesk-well-known
+helm install my-release --version 2.6.5 opendesk-element/opendesk-well-known
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 2.6.4 opendesk-element/opendesk-well-known
+helm install my-release --version 2.6.5 opendesk-element/opendesk-well-known
 ```
 
 ## Requirements
@@ -35,7 +35,7 @@ helm install my-release --version 2.6.4 opendesk-element/opendesk-well-known
 | affinity | object | `{}` | Affinity for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity Note: podAffinityPreset, podAntiAffinityPreset, and  nodeAffinityPreset will be ignored when it's set |
 | commonAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | commonLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
-| configuration.e2ee.forceDisable | bool | `false` | Disable all encryption settings in Element so users can't configure encrypted rooms. |
+| configuration.e2ee.forceDisable | bool | `false` | Disable all encryption settings in Element so users can't configure encrypted rooms. Ensure that is aligned with `configuration.endToEndEncryption` of the `opendesk-element` deployment. |
 | configuration.homeserver.baseUrl | string | `""` | URL of matrix deployment. |
 | configuration.homeserver.serverName | string | `""` | Name of matrix server. |
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |

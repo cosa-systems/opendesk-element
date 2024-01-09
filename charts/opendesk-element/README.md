@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 2.6.4 opendesk-element/opendesk-element
+helm install my-release --version 2.6.5 opendesk-element/opendesk-element
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 2.6.4 opendesk-element/opendesk-element
+helm install my-release --version 2.6.5 opendesk-element/opendesk-element
 ```
 
 ## Requirements
@@ -36,6 +36,7 @@ helm install my-release --version 2.6.4 opendesk-element/opendesk-element
 | commonAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | commonLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
 | configuration.additionalConfiguration | object | `{}` | Additional configuration to place into config.json |
+| configuration.endToEndEncryption | bool | `true` | Toggle end-to-end encryption support in element, users would still need to enable it on their account. Ensure that is aligned with `configuration.e2ee.forceDisable` of the `opendesk-well-known` deployment. |
 | configuration.homeserver.baseUrl | string | `""` | URL of matrix deployment. As default the url of synapse will be used. |
 | configuration.homeserver.serverName | string | `""` | Name of matrix server. As default the name of synapse will be used. |
 | configuration.welcomeUserId | string | `""` | An optional user ID to show in the custom home page. |
