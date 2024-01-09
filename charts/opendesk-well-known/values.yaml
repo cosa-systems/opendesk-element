@@ -49,6 +49,7 @@ configuration:
   # Settings for the end to end encryption that are provided to Element.
   e2ee:
     # -- Disable all encryption settings in Element so users can't configure encrypted rooms.
+    # Ensure that is aligned with `configuration.endToEndEncryption` of the `opendesk-element` deployment.
     forceDisable: false
 
 # Security Context.
