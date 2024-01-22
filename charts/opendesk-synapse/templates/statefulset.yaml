@@ -9,7 +9,6 @@ metadata:
   name: {{ include "common.names.fullname" . | quote }}
   namespace: {{ include "common.names.namespace" . | quote }}
   labels: {{- include "common.labels.standard" . | nindent 4 }}
-    app.kubernetes.io/component: "clamd"
     {{- if .Values.commonLabels }}
     {{- include "common.tplvalues.render" ( dict "value" .Values.commonLabels "context" $ ) | nindent 4 }}
     {{- end }}
@@ -68,6 +67,7 @@ spec:
       initContainers:
         - name: "install-guest-module"
           image: "{{ coalesce .Values.configuration.homeserver.guestModule.image.registry .Values.global.registry }}/{{ .Values.configuration.homeserver.guestModule.image.repository }}:{{ .Values.configuration.homeserver.guestModule.image.tag }}"
+          imagePullPolicy: {{ .Values.configuration.homeserver.guestModule.image.imagePullPolicy }}
           {{- if .Values.containerSecurityContext.enabled }}
           securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
           {{- end }}
