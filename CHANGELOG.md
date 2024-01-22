@@ -1,3 +1,10 @@
+## [2.6.6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.5...v2.6.6) (2024-01-22)
+
+
+### Bug Fixes
+
+* **opendesk-synapse:** Add missing imagePullPolicy for initContainer template ([a0d1c7a](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/a0d1c7af964072c84583f29bae1ec5273e1c149a))
+
 ## [2.6.5](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.4...v2.6.5) (2024-01-09)
 
 
