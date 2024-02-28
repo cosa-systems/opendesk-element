@@ -1,3 +1,10 @@
+## [2.6.7](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.6...v2.6.7) (2024-02-28)
+
+
+### Bug Fixes
+
+* **element:** Add config section for widget toggles module ([710011c](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/710011c0a01c5b4f086ae00a4843644a56b56e98))
+
 ## [2.6.6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.5...v2.6.6) (2024-01-22)
 
 
