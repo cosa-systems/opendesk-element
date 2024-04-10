@@ -176,7 +176,7 @@ data:
     backend main
         default-server maxconn 250
         # Use DNS SRV service discovery on the headless service
-        server-template main 1 _synapse-http._tcp.{{ tpl .Values.configuration.synapse.uri . }}.{{ .Release.Namespace }}.svc.cluster.local resolvers kubedns init-addr none
+        server-template main 1 _synapse-http._tcp.{{ tpl .Values.configuration.synapse.uri . }}.{{ .Release.Namespace }}.svc.{{ .Values.clusterDomain }} resolvers kubedns init-addr none
 
 
     # a backend which responds to everything with a 204

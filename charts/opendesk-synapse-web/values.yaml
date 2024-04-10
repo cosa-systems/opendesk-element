@@ -75,6 +75,9 @@ containerSecurityContext:
     # -- Disallow custom Seccomp profile by setting it to RuntimeDefault.
     type: "RuntimeDefault"
 
+# -- Kubernetes internal base domain name.
+clusterDomain: "cluster.local"
+
 # -- Array with extra environment variables to add to containers.
 #
 # extraEnvVars:
