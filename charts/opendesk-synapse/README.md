@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 2.6.7 opendesk-element/opendesk-synapse
+helm install my-release --version 2.7.0 opendesk-element/opendesk-synapse
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 2.6.7 opendesk-element/opendesk-synapse
+helm install my-release --version 2.7.0 opendesk-element/opendesk-synapse
 ```
 
 ## Requirements
@@ -43,7 +43,7 @@ helm install my-release --version 2.6.7 opendesk-element/opendesk-synapse
 | configuration.database.user | string | `"matrix_user"` | External database user. |
 | configuration.homeserver.appServiceConfigs | list | `[]` | A list of app service registration files that should be enabled in the homeserver Ref.: https://matrix-org.github.io/synapse/latest/application_services.html |
 | configuration.homeserver.baseUrl | string | `""` | URL of synapse deployment. As default the url of synapse will be used. |
-| configuration.homeserver.guestModule.configuration | object | `{"display_name_suffix":" (Gast)"}` | Configurations for the guest module. Ref.: https://github.com/nordeck/element-web-modules/tree/main/packages/synapse-guest-module#module-configuration |
+| configuration.homeserver.guestModule.configuration | object | `{"display_name_suffix":" (Gast)"}` | Configurations for the guest module. https://github.com/nordeck/element-web-modules/tree/main/packages/synapse-guest-module#module-configuration |
 | configuration.homeserver.guestModule.enabled | bool | `false` | Enable the guest module. |
 | configuration.homeserver.guestModule.image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest             cached locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the             resolved digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |
 | configuration.homeserver.guestModule.image.registry | string | `"ghcr.io"` | Container registry address. This setting has higher precedence than global.registry. |
@@ -140,6 +140,12 @@ helm install my-release --version 2.6.7 opendesk-element/opendesk-synapse
 | serviceAccount.automountServiceAccountToken | bool | `false` | Allows auto mount of ServiceAccountToken on the serviceAccount created. Can be set to false if pods using this serviceAccount do not need to use K8s API. |
 | serviceAccount.create | bool | `true` | Enable creation of ServiceAccount for pod. |
 | serviceAccount.labels | object | `{}` | Additional custom labels for the ServiceAccount. |
+| serviceFederation.annotations | object | `{}` | Additional custom annotations |
+| serviceFederation.enabled | bool | `true` | Enable kubernetes service creation. |
+| serviceFederation.ports.synapse-tls.containerPort | int | `8448` | Internal port. |
+| serviceFederation.ports.synapse-tls.port | int | `8448` | Accessible port. |
+| serviceFederation.ports.synapse-tls.protocol | string | `"TCP"` | Service protocol. |
+| serviceFederation.type | string | `"NodePort"` | Choose the kind of Service, one of "ClusterIP", "NodePort" or "LoadBalancer". |
 | startupProbe.enabled | bool | `true` | Enables kubernetes StartupProbe. |
 | startupProbe.failureThreshold | int | `10` | Number of failed executions until container is terminated. |
 | startupProbe.initialDelaySeconds | int | `5` | Delay after container start until StartupProbe is executed. |
@@ -147,6 +153,8 @@ helm install my-release --version 2.6.7 opendesk-element/opendesk-synapse
 | startupProbe.successThreshold | int | `1` | Number of successful executions after failed ones until container is marked healthy. |
 | startupProbe.timeoutSeconds | int | `1` | Timeout for command return. |
 | terminationGracePeriodSeconds | int | `30` | In seconds, time the given to the pod needs to terminate gracefully. Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods |
+| tls.enabled | bool | `true` | Enable mounting of tls secret into synapse container |
+| tls.secretName | string | `"opendesk-certificates-tls"` | Name of kubernetes.io/tls type secret |
 | tolerations | list | `[]` | Tolerations for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/ |
 | topologySpreadConstraints | list | `[]` | Topology spread constraints rely on node labels to identify the topology domain(s) that each Node is in Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/  topologySpreadConstraints:   - maxSkew: 1     topologyKey: failure-domain.beta.kubernetes.io/zone     whenUnsatisfiable: DoNotSchedule |
 | updateStrategy.type | string | `"RollingUpdate"` | Set to Recreate if you use persistent volume that cannot be mounted by more than one pods to make sure the pods is destroyed first. |

@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 2.6.7 opendesk-element/opendesk-matrix-user-verification-service
+helm install my-release --version 2.7.0 opendesk-element/opendesk-matrix-user-verification-service
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 2.6.7 opendesk-element/opendesk-matrix-user-verification-service
+helm install my-release --version 2.7.0 opendesk-element/opendesk-matrix-user-verification-service
 ```
 
 ## Requirements
@@ -39,6 +39,8 @@ helm install my-release --version 2.6.7 opendesk-element/opendesk-matrix-user-ve
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |
 | containerSecurityContext.capabilities | object | `{"drop":["ALL"]}` | Security capabilities for container. |
 | containerSecurityContext.enabled | bool | `true` | Enable security context. |
+| containerSecurityContext.readOnlyRootFilesystem | bool | `false` | Mounts the container's root filesystem as read-only. |
+| containerSecurityContext.runAsNonRoot | bool | `false` | Run container as a user. |
 | containerSecurityContext.seccompProfile | object | `{"type":"RuntimeDefault"}` | Process group id. runAsGroup: 1000 Set Seccomp profile. |
 | containerSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` | Disallow custom Seccomp profile by setting it to RuntimeDefault. |
 | extraEnvVars | list | `[]` | Array with extra environment variables to add to containers.  extraEnvVars:   - name: FOO     value: "bar"  |

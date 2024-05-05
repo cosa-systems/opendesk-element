@@ -16,5 +16,5 @@ keywords:
   - "networking"
 name: "opendesk-element"
 type: "application"
-version: "2.6.7"
+version: "2.7.0"
 ...

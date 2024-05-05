@@ -1,3 +1,10 @@
+# [2.7.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.7...v2.7.0) (2024-05-05)
+
+
+### Features
+
+* **opendesk-synapse:** Add NodePort service for synapse to allow federation ([09123e2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/09123e2da7453961145451bd413b66e11938b27b))
+
 ## [2.6.7](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.6...v2.6.7) (2024-02-28)
 
 
