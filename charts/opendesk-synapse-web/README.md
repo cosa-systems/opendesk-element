@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 2.7.0 opendesk-element/opendesk-synapse-web
+helm install my-release --version 2.7.1 opendesk-element/opendesk-synapse-web
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 2.7.0 opendesk-element/opendesk-synapse-web
+helm install my-release --version 2.7.1 opendesk-element/opendesk-synapse-web
 ```
 
 ## Requirements
@@ -33,6 +33,7 @@ helm install my-release --version 2.7.0 opendesk-element/opendesk-synapse-web
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity Note: podAffinityPreset, podAntiAffinityPreset, and  nodeAffinityPreset will be ignored when it's set |
+| clusterDomain | string | `"cluster.local"` | Kubernetes internal base domain name. |
 | commonAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | commonLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
 | configuration.synapse.uri | string | `"opendesk-synapse"` | Internal synapse kubernetes service address. |

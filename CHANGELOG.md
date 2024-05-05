@@ -1,3 +1,10 @@
+## [2.7.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.7.0...v2.7.1) (2024-05-05)
+
+
+### Bug Fixes
+
+* Add support for value "global.clusterDomain" ([3094065](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/3094065c8eeced2f6ddcbc14b36dc326a940e863))
+
 # [2.7.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.6.7...v2.7.0) (2024-05-05)
 
 
