@@ -67,10 +67,10 @@ containerSecurityContext:
     type: "RuntimeDefault"
 
   # -- Mounts the container's root filesystem as read-only.
-  # readOnlyRootFilesystem: true
+  readOnlyRootFilesystem: false
 
   # -- Run container as a user.
-  # runAsNonRoot: true
+  runAsNonRoot: false
 
 # -- Array with extra environment variables to add to containers.
 #

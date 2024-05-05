@@ -162,6 +162,10 @@ spec:
             - name: "synapse-modules"
               mountPath: "/modules"
             {{- end }}
+            {{- if .Values.tls.enabled }}
+            - name: "tls-certificate"
+              mountPath: "/conf/tls"
+            {{- end }}
             {{- if .Values.extraVolumeMounts }}
             {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumeMounts "context" $) | nindent 12 }}
             {{- end }}
@@ -191,6 +195,12 @@ spec:
           emptyDir:
             medium: "Memory"
             sizeLimit: {{ .Values.persistence.temporaryDirectory.size | quote }}
+        {{- end }}
+        {{- if .Values.tls.enabled }}
+        - name: "tls-certificate"
+          secret:
+            secretName: {{ .Values.tls.secretName | quote }}
+            defaultMode: 440
         {{- end }}
         {{- if .Values.extraVolumes }}
         {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumes  "context" $) | nindent 8 }}

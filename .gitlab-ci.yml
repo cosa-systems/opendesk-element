@@ -18,5 +18,5 @@ stages:
   - ".post"
 
 .common:
-  tags: []  
+  tags: []
 ...

@@ -164,7 +164,7 @@ configuration:
         tag: "latest"
 
       # -- Configurations for the guest module.
-      # Ref.: https://github.com/nordeck/element-web-modules/tree/main/packages/synapse-guest-module#module-configuration
+      # https://github.com/nordeck/element-web-modules/tree/main/packages/synapse-guest-module#module-configuration
       configuration:
         display_name_suffix: " (Gast)"
 
@@ -435,6 +435,41 @@ service:
       # -- Service protocol.
       protocol: "TCP"
 
+# Define and create Kubernetes Service.
+#
+# Ref.: https://kubernetes.io/docs/concepts/services-networking/service
+serviceFederation:
+  # -- Additional custom annotations
+  annotations: {}
+
+  # -- Enable kubernetes service creation.
+  enabled: true
+
+  # "ClusterIP" => Exposes the Service on a cluster-internal IP. Choosing this value makes the Service only reachable
+  #                from within the cluster. This is the default that is used if you don't explicitly specify a type for
+  #                a Service.
+  # "NodePort" => Exposes the Service on each Node's IP at a static port (the NodePort). To make the node port
+  #               available, Kubernetes sets up a cluster IP address, the same as if you had requested a Service of
+  #               type: ClusterIP.
+  # "LoadBalancer" => Exposes the Service externally using a cloud provider's load balancer.
+  #
+  # Ref.: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
+
+  # -- Choose the kind of Service, one of "ClusterIP", "NodePort" or "LoadBalancer".
+  type: "NodePort"
+
+  # Define the ports of Service.
+  # You can set the port value to an arbitrary value, it will map the container port by name.
+  #
+  ports:
+    synapse-tls:
+      # -- Accessible port.
+      port: 8448
+      # -- Internal port.
+      containerPort: 8448
+      # -- Service protocol.
+      protocol: "TCP"
+
 # Service account to use.
 # Ref.: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
 serviceAccount:
@@ -469,6 +504,14 @@ startupProbe:
 # -- In seconds, time the given to the pod needs to terminate gracefully.
 # Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
 terminationGracePeriodSeconds: 30
+
+# Add TLS secret to synapse container to allow a secure tcp connections
+tls:
+  # -- Enable mounting of tls secret into synapse container
+  enabled: true
+
+  # -- Name of kubernetes.io/tls type secret
+  secretName: "opendesk-certificates-tls"
 
 # -- Tolerations for pod assignment
 # Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/

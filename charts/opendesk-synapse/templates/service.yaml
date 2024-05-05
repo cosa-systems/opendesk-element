@@ -42,3 +42,40 @@ spec:
     {{- include "common.labels.matchLabels" . | nindent 4 }}
 ...
 {{- end }}
+{{- if .Values.serviceFederation.enabled }}
+---
+apiVersion: "v1"
+kind: "Service"
+metadata:
+  name: "{{ include "common.names.fullname" . }}-federation"
+  namespace: {{ include "common.names.namespace" . | quote }}
+  labels:
+    {{- include "common.labels.standard" . | nindent 4 }}
+    {{- if .Values.commonLabels }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.commonLabels "context" $ ) | nindent 4 }}
+    {{- end }}
+  {{- if or .Values.serviceFederation.annotations .Values.commonAnnotations }}
+  annotations:
+    {{- if .Values.serviceFederation.annotations }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.serviceFederation.annotations "context" $ ) | nindent 4 }}
+    {{- end }}
+    {{- if .Values.commonAnnotations }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
+    {{- end }}
+  {{- end }}
+spec:
+  type: {{ .Values.serviceFederation.type | quote }}
+  ports:
+    {{- range $key, $value := .Values.serviceFederation.ports }}
+    - name: {{ $key | quote }}
+      port: {{ $value.port }}
+      targetPort: {{ $value.port }}
+      protocol: {{ $value.protocol | default "TCP" | quote }}
+      {{- if and $value.nodePort (not (eq $.Values.serviceFederation.type "ClusterIP")) }}
+      nodePort: {{ $value.nodePort }}
+      {{- end }}
+    {{- end }}
+  selector:
+    {{- include "common.labels.matchLabels" . | nindent 4 }}
+...
+{{- end }}
