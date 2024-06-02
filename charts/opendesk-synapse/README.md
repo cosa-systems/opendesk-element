@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 2.7.1 opendesk-element/opendesk-synapse
+helm install my-release --version 3.0.0 opendesk-element/opendesk-synapse
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 2.7.1 opendesk-element/opendesk-synapse
+helm install my-release --version 3.0.0 opendesk-element/opendesk-synapse
 ```
 
 ## Requirements
@@ -75,6 +75,20 @@ helm install my-release --version 2.7.1 opendesk-element/opendesk-synapse
 | extraEnvVars | list | `[]` | Array with extra environment variables to add to containers.  extraEnvVars:   - name: FOO     value: "bar"  |
 | extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts. |
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
+| federation.enabled | bool | `true` | Enable matrix federation service and ingress. |
+| federation.ingress.annotations | object | `{}` | Define custom ingress annotations.  annotations:   nginx.ingress.kubernetes.io/rewrite-target: /  |
+| federation.ingress.enabled | bool | `true` | Enable creation of Ingress. |
+| federation.ingress.host | string | `""` | Define the Fully Qualified Domain Name (FQDN) where UCS Portal should be reachable. This setting has higher precedence than global.registry. |
+| federation.ingress.ingressClassName | string | `"nginx"` | The Ingress controller class name. |
+| federation.ingress.pathType | string | `"Prefix"` | Each path in an Ingress is required to have a corresponding path type. Paths that do not include an explicit pathType will fail validation. There are three supported path types:  "ImplementationSpecific" => With this path type, matching is up to the IngressClass. Implementations can treat this                             as a separate pathType or treat it identically to Prefix or Exact path types. "Exact" => Matches the URL path exactly and with case sensitivity. "Prefix" => Matches based on a URL path prefix split by /.  Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types  |
+| federation.ingress.tls | object | `{"enabled":true,"secretName":""}` | Secure an Ingress by specifying a Secret that contains a TLS private key and certificate.  Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#tls  |
+| federation.ingress.tls.enabled | bool | `true` | Enable TLS/SSL/HTTPS for Ingress.  |
+| federation.ingress.tls.secretName | string | `""` | The name of the kubernetes secret which contains a TLS private key and certificate. Hint: This secret is not created by this chart and must be provided. |
+| federation.service.annotations | object | `{}` | Additional custom annotations |
+| federation.service.ports.federation.containerPort | int | `8448` | Internal port. |
+| federation.service.ports.federation.port | int | `8448` | Accessible port. |
+| federation.service.ports.federation.protocol | string | `"TCP"` | Service protocol. |
+| federation.service.type | string | `"ClusterIP"` | Choose the kind of Service, one of "ClusterIP", "NodePort" or "LoadBalancer". |
 | fullnameOverride | string | `""` | Provide a name to substitute for the full names of resources. |
 | global.domain | string | `"example.com"` | The Top-Level-Domain (TLD) name which is used in f.e. in Ingress component. |
 | global.hosts.element | string | `"element"` | Subdomain for element, results in "https://{{ element }}.{{ domain }}". |
@@ -140,12 +154,6 @@ helm install my-release --version 2.7.1 opendesk-element/opendesk-synapse
 | serviceAccount.automountServiceAccountToken | bool | `false` | Allows auto mount of ServiceAccountToken on the serviceAccount created. Can be set to false if pods using this serviceAccount do not need to use K8s API. |
 | serviceAccount.create | bool | `true` | Enable creation of ServiceAccount for pod. |
 | serviceAccount.labels | object | `{}` | Additional custom labels for the ServiceAccount. |
-| serviceFederation.annotations | object | `{}` | Additional custom annotations |
-| serviceFederation.enabled | bool | `true` | Enable kubernetes service creation. |
-| serviceFederation.ports.synapse-tls.containerPort | int | `8448` | Internal port. |
-| serviceFederation.ports.synapse-tls.port | int | `8448` | Accessible port. |
-| serviceFederation.ports.synapse-tls.protocol | string | `"TCP"` | Service protocol. |
-| serviceFederation.type | string | `"NodePort"` | Choose the kind of Service, one of "ClusterIP", "NodePort" or "LoadBalancer". |
 | startupProbe.enabled | bool | `true` | Enables kubernetes StartupProbe. |
 | startupProbe.failureThreshold | int | `10` | Number of failed executions until container is terminated. |
 | startupProbe.initialDelaySeconds | int | `5` | Delay after container start until StartupProbe is executed. |
@@ -153,8 +161,6 @@ helm install my-release --version 2.7.1 opendesk-element/opendesk-synapse
 | startupProbe.successThreshold | int | `1` | Number of successful executions after failed ones until container is marked healthy. |
 | startupProbe.timeoutSeconds | int | `1` | Timeout for command return. |
 | terminationGracePeriodSeconds | int | `30` | In seconds, time the given to the pod needs to terminate gracefully. Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods |
-| tls.enabled | bool | `true` | Enable mounting of tls secret into synapse container |
-| tls.secretName | string | `"opendesk-certificates-tls"` | Name of kubernetes.io/tls type secret |
 | tolerations | list | `[]` | Tolerations for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/ |
 | topologySpreadConstraints | list | `[]` | Topology spread constraints rely on node labels to identify the topology domain(s) that each Node is in Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/  topologySpreadConstraints:   - maxSkew: 1     topologyKey: failure-domain.beta.kubernetes.io/zone     whenUnsatisfiable: DoNotSchedule |
 | updateStrategy.type | string | `"RollingUpdate"` | Set to Recreate if you use persistent volume that cannot be mounted by more than one pods to make sure the pods is destroyed first. |

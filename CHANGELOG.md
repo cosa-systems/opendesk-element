@@ -1,3 +1,15 @@
+# [3.0.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.7.1...v3.0.0) (2024-06-02)
+
+
+### Features
+
+* **opendesk-synapse:** Add federation via dedicated ingress ([0050df2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/0050df203067f1e06fdfed3829133346151cb855))
+
+
+### BREAKING CHANGES
+
+* **opendesk-synapse:** Remove tls secret from synapse container
+
 ## [2.7.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.7.0...v2.7.1) (2024-05-05)
 
 
