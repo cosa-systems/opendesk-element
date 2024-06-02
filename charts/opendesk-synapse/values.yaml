@@ -216,6 +216,92 @@ extraVolumes: []
 # -- Optionally specify extra list of additional volumeMounts.
 extraVolumeMounts: []
 
+# Matrix federation
+federation:
+  # -- Enable matrix federation service and ingress.
+  enabled: true
+
+  # Define and create Kubernetes Ingress.
+  #
+  # Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  ingress:
+    # -- Enable creation of Ingress.
+    enabled: true
+
+    # -- Define the Fully Qualified Domain Name (FQDN) where UCS Portal should be reachable. This setting has higher
+    # precedence than global.registry.
+    host: ""
+
+    # -- Each path in an Ingress is required to have a corresponding path type. Paths that do not include an explicit
+    # pathType will fail validation. There are three supported path types:
+    #
+    # "ImplementationSpecific" => With this path type, matching is up to the IngressClass. Implementations can treat this
+    #                             as a separate pathType or treat it identically to Prefix or Exact path types.
+    # "Exact" => Matches the URL path exactly and with case sensitivity.
+    # "Prefix" => Matches based on a URL path prefix split by /.
+    #
+    # Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types
+    #
+    pathType: "Prefix"
+
+
+    # -- The Ingress controller class name.
+    ingressClassName: "nginx"
+
+    # -- Define custom ingress annotations.
+    #
+    # annotations:
+    #   nginx.ingress.kubernetes.io/rewrite-target: /
+    #
+    annotations: {}
+
+    # -- Secure an Ingress by specifying a Secret that contains a TLS private key and certificate.
+    #
+    # Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#tls
+    #
+    tls:
+      # -- Enable TLS/SSL/HTTPS for Ingress.
+      #
+      enabled: true
+
+      # -- The name of the kubernetes secret which contains a TLS private key and certificate.
+      # Hint: This secret is not created by this chart and must be provided.
+      secretName: ""
+
+
+  # Define and create Kubernetes Service.
+  #
+  # Ref.: https://kubernetes.io/docs/concepts/services-networking/service
+  service:
+    # -- Additional custom annotations
+    annotations: {}
+
+    # "ClusterIP" => Exposes the Service on a cluster-internal IP. Choosing this value makes the Service only reachable
+    #                from within the cluster. This is the default that is used if you don't explicitly specify a type for
+    #                a Service.
+    # "NodePort" => Exposes the Service on each Node's IP at a static port (the NodePort). To make the node port
+    #               available, Kubernetes sets up a cluster IP address, the same as if you had requested a Service of
+    #               type: ClusterIP.
+    # "LoadBalancer" => Exposes the Service externally using a cloud provider's load balancer.
+    #
+    # Ref.: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
+
+    # -- Choose the kind of Service, one of "ClusterIP", "NodePort" or "LoadBalancer".
+    type: "ClusterIP"
+
+    # Define the ports of Service.
+    # You can set the port value to an arbitrary value, it will map the container port by name.
+    #
+    ports:
+      federation:
+        # -- Accessible port.
+        port: 8448
+        # -- Internal port.
+        containerPort: 8448
+        # -- Service protocol.
+        protocol: "TCP"
+
+
 # -- Provide a name to substitute for the full names of resources.
 fullnameOverride: ""
 
@@ -435,41 +521,6 @@ service:
       # -- Service protocol.
       protocol: "TCP"
 
-# Define and create Kubernetes Service.
-#
-# Ref.: https://kubernetes.io/docs/concepts/services-networking/service
-serviceFederation:
-  # -- Additional custom annotations
-  annotations: {}
-
-  # -- Enable kubernetes service creation.
-  enabled: true
-
-  # "ClusterIP" => Exposes the Service on a cluster-internal IP. Choosing this value makes the Service only reachable
-  #                from within the cluster. This is the default that is used if you don't explicitly specify a type for
-  #                a Service.
-  # "NodePort" => Exposes the Service on each Node's IP at a static port (the NodePort). To make the node port
-  #               available, Kubernetes sets up a cluster IP address, the same as if you had requested a Service of
-  #               type: ClusterIP.
-  # "LoadBalancer" => Exposes the Service externally using a cloud provider's load balancer.
-  #
-  # Ref.: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
-
-  # -- Choose the kind of Service, one of "ClusterIP", "NodePort" or "LoadBalancer".
-  type: "NodePort"
-
-  # Define the ports of Service.
-  # You can set the port value to an arbitrary value, it will map the container port by name.
-  #
-  ports:
-    synapse-tls:
-      # -- Accessible port.
-      port: 8448
-      # -- Internal port.
-      containerPort: 8448
-      # -- Service protocol.
-      protocol: "TCP"
-
 # Service account to use.
 # Ref.: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
 serviceAccount:
@@ -504,14 +555,6 @@ startupProbe:
 # -- In seconds, time the given to the pod needs to terminate gracefully.
 # Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
 terminationGracePeriodSeconds: 30
-
-# Add TLS secret to synapse container to allow a secure tcp connections
-tls:
-  # -- Enable mounting of tls secret into synapse container
-  enabled: true
-
-  # -- Name of kubernetes.io/tls type secret
-  secretName: "opendesk-certificates-tls"
 
 # -- Tolerations for pod assignment
 # Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/

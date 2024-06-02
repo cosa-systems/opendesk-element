@@ -87,11 +87,6 @@ data:
     - 'ff00::/8'
     - 'fec0::/10'
 
-    {{- if .Values.tls.enabled }}
-    tls_private_key_path: "/conf/tls/tls.key"
-    tls_certificate_path: "/conf/tls/tls.crt"
-    {{- end }}
-
     listeners:
     - port: 8008
       tls: false
@@ -99,15 +94,15 @@ data:
       type: http
       x_forwarded: true
       resources:
-      - names: [client, federation]
+      - names: [client]
         compress: false
     - port: 8448
-      tls: true
+      tls: false
       bind_addresses: ['0.0.0.0']
       type: http
       x_forwarded: true
       resources:
-      - names: [client, federation]
+      - names: [federation]
         compress: false
     - port: 9093
       tls: false

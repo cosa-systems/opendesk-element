@@ -11,6 +11,8 @@ global:
   hosts:
     # -- Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}".
     synapse: "synapse"
+    # -- Subdomain for synapse federation, results in "https://{{ synapseFederation }}.{{ domain }}".
+    synapseFederation: "synapse-federation"
     # -- Subdomain for jitsi, results in "https://{{ jitsi }}.{{ domain }}".
     jitsi: "jitsi"
 

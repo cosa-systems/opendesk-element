@@ -1,0 +1,37 @@
+{{/*
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{- if and .Values.federation.enabled .Values.federation.ingress.enabled -}}
+---
+apiVersion: {{ include "common.capabilities.ingress.apiVersion" . | quote }}
+kind: "Ingress"
+metadata:
+  name: {{ include "common.names.fullname" . | quote }}
+  labels:
+    {{- include "common.labels.standard" . | nindent 4 }}
+  {{- with .Values.federation.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- if .Values.federation.ingress.ingressClassName }}
+  ingressClassName: {{ .Values.federation.ingress.ingressClassName | quote }}
+  {{- end }}
+  {{- if .Values.federation.ingress.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ coalesce .Values.federation.ingress.host (printf "%s.%s" .Values.global.hosts.synapse .Values.global.domain) | quote }}
+      secretName: {{ .Values.federation.ingress.tls.secretName | default (printf "%s-tls" (include "common.labels.standard" . )) | quote }}
+  {{- end }}
+  rules:
+    - host: {{ coalesce .Values.federation.ingress.host (printf "%s.%s" .Values.global.hosts.synapse .Values.global.domain) | quote }}
+      http:
+        paths:
+          - path: "/"
+            {{- if eq "true" (include "common.ingress.supportsPathType" .) }}
+            pathType: {{ .Values.federation.ingress.pathType | quote }}
+            {{- end }}
+            backend: {{- include "common.ingress.backend" (dict "serviceName" (printf "%s-federation" (include "common.names.fullname" $)) "servicePort" "federation" "context" $) | nindent 14 }}
+...
+{{- end }}

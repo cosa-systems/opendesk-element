@@ -32,7 +32,7 @@ data:
     }
   server: |-
     {
-        "m.server": {{ .Values.configuration.homeserver.serverName | default (printf "%s.%s:443" .Values.global.hosts.synapse .Values.global.domain) | quote }}
+        "m.server": {{ .Values.configuration.homeserver.serverName | default (printf "%s.%s:443" .Values.global.hosts.synapseFederation .Values.global.domain) | quote }}
     }
 ---
 kind: "ConfigMap"
