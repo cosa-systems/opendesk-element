@@ -1,3 +1,10 @@
+# [3.1.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.0.0...v3.1.0) (2024-06-18)
+
+
+### Features
+
+* **opendesk-synapse-create-account:** basic ArgoCD support ([a62e865](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/a62e8659231721484a2896c92ef15a2637f11e0f))
+
 # [3.0.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v2.7.1...v3.0.0) (2024-06-02)
 
 
