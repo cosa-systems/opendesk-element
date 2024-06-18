@@ -11,6 +11,7 @@ metadata:
     {{- include "common.labels.standard" . | nindent 4 }}
   annotations:
     "helm.sh/hook": "post-install"
+    "argocd.argoproj.io/hook": "Sync"
 spec:
   {{- if .Values.cleanup.deletePodsOnSuccess }}
   ttlSecondsAfterFinished: {{ .Values.cleanup.deletePodsOnSuccessTimeout }}
