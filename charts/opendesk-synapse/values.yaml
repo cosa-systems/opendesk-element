@@ -95,6 +95,23 @@ configuration:
     # Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html
     registrationSharedSecret: ""
 
+    # SMTP setting for notifications. STARTTLS is required.
+    smtp:
+      # -- Enable sending of mails for Synapse. If it is not enabled the user still has the option
+      # to set notification preferences in the Element frontend, but notifications will not be sent.
+      # Ensure you set the other required properties as well.
+      enabled: true
+      # -- The mail address notifications are sent from.
+      senderAddress:
+      # -- The SMTP relay host.
+      host: ""
+      # -- The SMTP relay host's port.
+      port: 587
+      # -- The username for SMTP authentication at the relay host.
+      username: ""
+      # -- The password for SMTP authentication at the relay host.
+      password: ""
+
     # -- Name of synapse server. As default the name of synapse will be used.
     serverName: ""
 

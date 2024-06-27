@@ -66,6 +66,16 @@ data:
     macaroon_secret_key: {{ .Values.configuration.homeserver.macaroonSecretKey | quote }}
     {{  end }}
 
+    email:
+      enable_notifs: {{ .Values.configuration.homeserver.smtp.enabled }}
+      force_tls: false
+      require_transport_security: true
+      notif_from: {{ .Values.configuration.homeserver.smtp.senderAddress | quote }}
+      smtp_host: {{ .Values.configuration.homeserver.smtp.host | quote }}
+      smtp_port: {{ .Values.configuration.homeserver.smtp.port | quote }}
+      smtp_user: {{ .Values.configuration.homeserver.smtp.username | quote }}
+      smtp_pass: {{ .Values.configuration.homeserver.smtp.password | quote }}
+
     ip_range_blacklist:
     - '127.0.0.0/8'
     - '10.0.0.0/8'
