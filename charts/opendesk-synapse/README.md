@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 3.1.0 opendesk-element/opendesk-synapse
+helm install my-release --version 3.2.0 opendesk-element/opendesk-synapse
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 3.1.0 opendesk-element/opendesk-synapse
+helm install my-release --version 3.2.0 opendesk-element/opendesk-synapse
 ```
 
 ## Requirements
@@ -58,6 +58,12 @@ helm install my-release --version 3.1.0 opendesk-element/opendesk-synapse
 | configuration.homeserver.registrationSharedSecret | string | `""` | Registration Shared Secret. Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html |
 | configuration.homeserver.serverName | string | `""` | Name of synapse server. As default the name of synapse will be used. |
 | configuration.homeserver.signingKey | string | `""` | Signing Key. Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html |
+| configuration.homeserver.smtp.enabled | bool | `true` | Enable sending of mails for Synapse. If it is not enabled the user still has the option to set notification preferences in the Element frontend, but notifications will not be sent. Ensure you set the other required properties as well. |
+| configuration.homeserver.smtp.host | string | `""` | The SMTP relay host. |
+| configuration.homeserver.smtp.password | string | `""` | The password for SMTP authentication at the relay host. |
+| configuration.homeserver.smtp.port | int | `587` | The SMTP relay host's port. |
+| configuration.homeserver.smtp.senderAddress | string | `nil` | The mail address notifications are sent from. |
+| configuration.homeserver.smtp.username | string | `""` | The username for SMTP authentication at the relay host. |
 | configuration.homeserver.turn.allowGuests | bool | `true` | Whether guests should be allowed to use the TURN server. This defaults to true, otherwise VoIP will be unreliable for guests |
 | configuration.homeserver.turn.credentials | object | `{"password":"","username":""}` | The Username and password if the TURN server needs them and does not use a token. |
 | configuration.homeserver.turn.enabled | bool | `true` | Enable custom turn server. |

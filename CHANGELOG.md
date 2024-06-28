@@ -1,3 +1,10 @@
+# [3.2.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.1.0...v3.2.0) (2024-06-28)
+
+
+### Features
+
+* **synapse:** Mail notifications. ([69cd971](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/69cd971b71dae7d1ad4a4a25b6f5a8df6028b4a3))
+
 # [3.1.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.0.0...v3.1.0) (2024-06-18)
 
 
