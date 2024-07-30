@@ -1,3 +1,10 @@
+# [3.3.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.2.0...v3.3.0) (2024-07-30)
+
+
+### Features
+
+* **element:** Featuretoggle for presence propagation; Disable the option for users to set their display name (as it is taken from the IAM). ([1022bcc](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/1022bccfc28d38141732a3ec3535bbdc18c5c895))
+
 # [3.2.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.1.0...v3.2.0) (2024-06-28)
 
 
