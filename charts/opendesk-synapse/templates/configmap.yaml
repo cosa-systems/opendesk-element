@@ -146,7 +146,11 @@ data:
     registration_shared_secret_path: "/media/generatedSecrets/sharedSecret"
     {{- end }}
 
-    use_presence: True
+    use_presence: {{ .Values.configuration.homeserver.presence.enabled }}
+    presence:
+      enabled: {{ .Values.configuration.homeserver.presence.enabled }}
+
+    enable_set_displayname: false
 
     require_auth_for_profile_requests: true
     limit_profile_requests_to_users_who_share_rooms: false

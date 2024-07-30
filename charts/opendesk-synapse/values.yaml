@@ -64,6 +64,10 @@ configuration:
     # Ref.: https://matrix-org.github.io/synapse/latest/application_services.html
     appServiceConfigs: []
 
+    # Enable to allow information about the user presence status to be shared.
+    # Ref.: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html#presence
+    presence:
+      enabled: false
     # -- URL of synapse deployment. As default the url of synapse will be used.
     baseUrl: ""
 

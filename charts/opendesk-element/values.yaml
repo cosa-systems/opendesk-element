@@ -42,7 +42,7 @@ commonLabels: {}
 configuration:
   # -- Additional configuration to place into config.json
   additionalConfiguration: {}
-
+  
   # Settings regarding homeserver for connection.
   homeserver:
     # -- URL of matrix deployment. As default the url of synapse will be used.
@@ -57,7 +57,7 @@ configuration:
   # -- Toggle end-to-end encryption support in element, users would still need to enable it on their account.
   # Ensure that is aligned with `configuration.e2ee.forceDisable` of the `opendesk-well-known` deployment.
   endToEndEncryption: true
-
+  
 # Security Context.
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
 containerSecurityContext:
