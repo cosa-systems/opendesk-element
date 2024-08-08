@@ -111,6 +111,10 @@ configuration:
       host: ""
       # -- The SMTP relay host's port.
       port: 587
+      # -- Require SSL/TLS encryption for connection.
+      tls: false
+      # -- Use StartTLS for traffic encryption.
+      starttls: true
       # -- The username for SMTP authentication at the relay host.
       username: ""
       # -- The password for SMTP authentication at the relay host.

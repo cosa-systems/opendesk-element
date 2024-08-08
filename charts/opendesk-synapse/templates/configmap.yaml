@@ -68,8 +68,8 @@ data:
 
     email:
       enable_notifs: {{ .Values.configuration.homeserver.smtp.enabled }}
-      force_tls: false
-      require_transport_security: true
+      force_tls: {{ .Values.configuration.homeserver.smtp.tls }}
+      require_transport_security: {{ .Values.configuration.homeserver.smtp.starttls }}
       notif_from: {{ .Values.configuration.homeserver.smtp.senderAddress | quote }}
       smtp_host: {{ .Values.configuration.homeserver.smtp.host | quote }}
       smtp_port: {{ .Values.configuration.homeserver.smtp.port | quote }}
