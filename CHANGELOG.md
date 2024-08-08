@@ -1,3 +1,10 @@
+## [3.3.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.3.0...v3.3.1) (2024-08-08)
+
+
+### Bug Fixes
+
+* **opendesk-synapse:** Template tls settings for smtp ([b3fe9e9](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/b3fe9e9ddc8bbd2aaaf73dd1b0bea681d791841f))
+
 # [3.3.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.2.0...v3.3.0) (2024-07-30)
 
 
