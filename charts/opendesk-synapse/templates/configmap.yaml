@@ -62,19 +62,22 @@ data:
     {{- end }}
 
     log_config: "/config/log_config.yaml"
-    {{ if .Values.configuration.homeserver.macaroonSecretKey }}
+    {{- if .Values.configuration.homeserver.macaroonSecretKey }}
     macaroon_secret_key: {{ .Values.configuration.homeserver.macaroonSecretKey | quote }}
-    {{  end }}
+    {{- end }}
 
     email:
       enable_notifs: {{ .Values.configuration.homeserver.smtp.enabled }}
+      enable_tls: {{ or .Values.configuration.homeserver.smtp.tls .Values.configuration.homeserver.smtp.starttls }}
       force_tls: {{ .Values.configuration.homeserver.smtp.tls }}
       require_transport_security: {{ .Values.configuration.homeserver.smtp.starttls }}
       notif_from: {{ .Values.configuration.homeserver.smtp.senderAddress | quote }}
       smtp_host: {{ .Values.configuration.homeserver.smtp.host | quote }}
       smtp_port: {{ .Values.configuration.homeserver.smtp.port | quote }}
+      {{- if and .Values.configuration.homeserver.smtp.username .Values.configuration.homeserver.smtp.password }}
       smtp_user: {{ .Values.configuration.homeserver.smtp.username | quote }}
       smtp_pass: {{ .Values.configuration.homeserver.smtp.password | quote }}
+      {{- end }}
 
     ip_range_blacklist:
     - '127.0.0.0/8'
