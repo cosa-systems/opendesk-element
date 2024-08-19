@@ -1,3 +1,10 @@
+## [3.3.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.3.1...v3.3.2) (2024-08-19)
+
+
+### Bug Fixes
+
+* **smtp:** Settings for TLS and Auth. ([48d7be9](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/48d7be9f10736796c3bc7751c0c3adaa54c58e76))
+
 ## [3.3.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.3.0...v3.3.1) (2024-08-08)
 
 
