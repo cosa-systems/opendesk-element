@@ -153,7 +153,7 @@ data:
     presence:
       enabled: {{ .Values.configuration.homeserver.presence.enabled }}
 
-    enable_set_displayname: false
+    enable_set_displayname: {{ .Values.configuration.homeserver.profile.allowUsersToUpdateDisplayname }}
 
     require_auth_for_profile_requests: true
     limit_profile_requests_to_users_who_share_rooms: false
@@ -180,7 +180,7 @@ data:
           config:
             subject_template: "{{`{{ user.opendesk_useruuid }}`}}"
             display_name_template: "{{`{{ user.name }}`}}"
-            localpart_template: "{{`{{ user.opendesk_useruuid }}`}}"
+            localpart_template: "{{`{{`}} user.{{ .Values.configuration.homeserver.oidc.matrixIdLocalpart }} {{`}}`}}"
             email_template: "{{`{{ user.email }}`}}"
         backchannel_logout_enabled: true
         backchannel_logout_ignore_sub: true
