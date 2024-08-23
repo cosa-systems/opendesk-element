@@ -37,6 +37,7 @@ data:
         {{- else }}
         "permalink_prefix": "http://{{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.element .Values.global.domain) }}",
         {{- end }}
+        "default_federate": false,
         "disable_custom_urls": true,
         "integrations_ui_url": "",
         "integrations_rest_url": "",
