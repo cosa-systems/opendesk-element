@@ -1,3 +1,15 @@
+# [3.4.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.3.2...v3.4.0) (2024-08-28)
+
+
+### Bug Fixes
+
+* **element:** Explicitly set the default federation setting for public rooms to "do not federate". ([a131e5d](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/a131e5d8a30bbc4d8866eea553850cb7db187101))
+
+
+### Features
+
+* **profile:** Support for templating the OIDC claim to be used for MatrixID localpart and feature toggle for allowing users changing their display name. ([56b47fb](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/56b47fb9f72dc5a8fc696e91b9f9748bf69b4411))
+
 ## [3.3.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.3.1...v3.3.2) (2024-08-19)
 
 
