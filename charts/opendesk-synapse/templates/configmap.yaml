@@ -228,9 +228,11 @@ data:
 
     start_pushers: True
 
+    {{- if gt (len .Values.configuration.homeserver.appServiceConfigs) 0 }}
     app_service_config_files:
     {{- range $index, $value := .Values.configuration.homeserver.appServiceConfigs }}
       - /secrets/app-service-{{ $index }}.yaml
+    {{- end }}
     {{- end }}
 
     {{- if .Values.configuration.additionalConfiguration }}
