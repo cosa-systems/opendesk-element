@@ -1,3 +1,10 @@
+## [3.4.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.4.0...v3.4.1) (2024-09-19)
+
+
+### Bug Fixes
+
+* **configmap:** Handling empty `appServiceConfigs`. ([9ae9bd7](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/9ae9bd744dda22cfc9b994ce3143501110a2aba0))
+
 # [3.4.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.3.2...v3.4.0) (2024-08-28)
 
 
