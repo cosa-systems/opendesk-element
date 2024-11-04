@@ -1,13 +1,13 @@
 {{/*
-SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-License-Identifier: Apache-2.0
 */}}
 {{- if .Values.service.enabled }}
 ---
-apiVersion: "v1"
-kind: "Service"
+apiVersion: v1
+kind: Service
 metadata:
-  name: {{ include "common.names.fullname" . | quote }}
+  name: {{ .Values.configuration.serviceName | default ( include "common.names.fullname" . ) | quote }}
   namespace: {{ include "common.names.namespace" . | quote }}
   labels:
     {{- include "common.labels.standard" . | nindent 4 }}
@@ -25,11 +25,14 @@ metadata:
   {{- end }}
 spec:
   type: {{ .Values.service.type | quote }}
+  {{- with .Values.service.clusterIP }}
+  clusterIP: {{ . }}
+  {{- end }}
   ports:
     {{- range $key, $value := .Values.service.ports }}
     - name: {{ $key | quote }}
       port: {{ $value.port }}
-      targetPort: {{ $value.port }}
+      targetPort: {{ $value.containerPort }}
       protocol: {{ $value.protocol | default "TCP" | quote }}
       {{- if and $value.nodePort (not (eq $.Values.service.type "ClusterIP")) }}
       nodePort: {{ $value.nodePort }}

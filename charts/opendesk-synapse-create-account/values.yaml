@@ -1,12 +1,23 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 # SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
-#
 # SPDX-License-Identifier: Apache-2.0
 ---
-
 # The global properties are used to configure multiple charts at once.
 global:
+  # -- The Top-Level-Domain (TLD) name which is used in f.e. in Ingress component.
+  domain: "example.com"
+
+  # Define the Subdomain for components used in f.e. in Ingress component.
+  hosts:
+    # -- Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}".
+    synapse: "synapse"
+    # -- Subdomain for synapse federation, results in "https://{{ synapseFederation }}.{{ domain }}".
+    synapseFederation: "synapse-federation"
+    # -- Subdomain for jitsi, results in "https://{{ jitsi }}.{{ domain }}".
+    jitsi: "jitsi"
+
   # -- Container registry address.
-  imageRegistry: "docker.io"
+  registry: "docker.io"
 
   # -- Credentials to fetch images from private registry
   # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
@@ -95,4 +106,23 @@ configuration:
   pod: "opendesk-synapse-0"
   # -- name of the secret that will be created for the user
   secretName: ""
+  # adminbot and auditbot need a specially configured secret
+  # it will be created when pipeconfig is enabled and all parameters are set
+  pipeConfig:
+    # -- wether to create a secret for the adminbot/auditbot pipconfig
+    enabled: false
+    # -- type of pipeconfig (only "admin" or "audit" are supported)
+    type: "admin"
+    # -- name of the secret that will be created for the pipe config
+    secretName: ""
+    # -- application service token
+    asToken: ""
+    # -- homeserver token
+    hsToken: ""
+    # -- service url
+    serviceUrl: ""
+    # -- backup passphrase
+    backupPassphrase: ""
+    # -- Name of synapse server. As default the name of synapse will be used.
+    homeserverName: ""
 ...

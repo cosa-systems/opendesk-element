@@ -1,4 +1,5 @@
 {{/*
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 SPDX-License-Identifier: Apache-2.0
 */}}
@@ -46,10 +47,10 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
                 matchExpressions:
-                  - key: "app.kubernetes.io/instance"
+                  - key: "app.kubernetes.io/name"
                     operator: In
                     values:
-                      - {{ .Release.Name | quote }}
+                      - {{ include "common.names.name" . | quote }}
               topologyKey: "kubernetes.io/hostname"
         {{- if .Values.affinity }}
         {{ include "common.tplvalues.render" (dict "value" .Values.affinity "context" $) | nindent 8 }}

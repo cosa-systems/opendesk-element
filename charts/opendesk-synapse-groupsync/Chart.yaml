@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-License-Identifier: Apache-2.0
+---
+annotations:
+  category: "streaming-messaging"
+  licenses: "Apache-2.0"
+apiVersion: "v2"
+dependencies:
+  - name: "common"
+    version: "^2.x.x"
+    repository: "oci://registry.opencode.de/bmi/opendesk/components/external/charts/bitnami-charts"
+description: "Deploy Matrix/Synapse Groupsync."
+home: "https://zendis.de"
+keywords:
+  - "jitsi"
+  - "networking"
+name: "opendesk-synapse-groupsync"
+type: "application"
+version: "3.5.0"
+...

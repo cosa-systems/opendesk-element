@@ -1,5 +1,5 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 # SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
-#
 # SPDX-License-Identifier: Apache-2.0
 ---
 # The global properties are used to configure multiple charts at once.
@@ -270,8 +270,8 @@ federation:
     # -- Each path in an Ingress is required to have a corresponding path type. Paths that do not include an explicit
     # pathType will fail validation. There are three supported path types:
     #
-    # "ImplementationSpecific" => With this path type, matching is up to the IngressClass. Implementations can treat this
-    #                             as a separate pathType or treat it identically to Prefix or Exact path types.
+    # "ImplementationSpecific" => With this path type, matching is up to the IngressClass. Implementations can treat
+    #                             this as a separate pathType or treat it identically to Prefix or Exact path types.
     # "Exact" => Matches the URL path exactly and with case sensitivity.
     # "Prefix" => Matches based on a URL path prefix split by /.
     #
@@ -312,8 +312,8 @@ federation:
     annotations: {}
 
     # "ClusterIP" => Exposes the Service on a cluster-internal IP. Choosing this value makes the Service only reachable
-    #                from within the cluster. This is the default that is used if you don't explicitly specify a type for
-    #                a Service.
+    #                from within the cluster. This is the default that is used if you don't explicitly specify a type
+    #                for a Service.
     # "NodePort" => Exposes the Service on each Node's IP at a static port (the NodePort). To make the node port
     #               available, Kubernetes sets up a cluster IP address, the same as if you had requested a Service of
     #               type: ClusterIP.

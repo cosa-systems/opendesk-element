@@ -1,5 +1,5 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 # SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
-#
 # SPDX-License-Identifier: Apache-2.0
 
 until kubectl exec --namespace="${NAMESPACE}" ${SYNAPSE_POD} -c synapse \
@@ -52,3 +52,16 @@ echo \$ACCESS_TOKEN
 
 kubectl delete secret --namespace="${NAMESPACE}" ${SECRET_NAME} --ignore-not-found
 kubectl create secret --namespace="${NAMESPACE}" generic ${SECRET_NAME} --from-literal=access_token=$ACCESS_TOKEN
+
+{{- if .Values.configuration.pipeConfig.enabled }}
+
+kubectl delete secret --namespace="${NAMESPACE}" ${PC_SECRET_NAME} --ignore-not-found
+
+mkdir /tmp/secret
+cat > /tmp/secret/config.yml <<- EOF
+{{ tpl (.Files.Get (printf "files/%s-pipe.config" .Values.configuration.pipeConfig.type) ) . }}
+EOF
+
+kubectl create secret --namespace="${NAMESPACE}" generic ${PC_SECRET_NAME} --from-file=/tmp/secret
+
+{{- end }}

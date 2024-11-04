@@ -1,0 +1,35 @@
+{{/*
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{- if .Values.ingress.enabled -}}
+---
+apiVersion: {{ include "common.capabilities.ingress.apiVersion" . | quote }}
+kind: "Ingress"
+metadata:
+  name: {{ include "common.names.fullname" . | quote }}
+  labels:
+    {{- include "common.labels.standard" . | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- if .Values.ingress.ingressClassName }}
+  ingressClassName: {{ .Values.ingress.ingressClassName | quote }}
+  {{- end }}
+  tls:
+    - hosts:
+        - {{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.adminBot .Values.global.domain) | quote }}
+      secretName: {{ .Values.ingress.tls.secretName | default (printf "%s-tls" (include "common.labels.standard" . )) | quote }}
+  rules:
+    - host: {{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.adminBot .Values.global.domain) | quote }}
+      http:
+        paths:
+          - path: {{ .Values.ingress.path | quote }}
+            {{- if eq "true" (include "common.ingress.supportsPathType" .) }}
+            pathType: {{ .Values.ingress.pathType | quote }}
+            {{- end }}
+            backend: {{- include "common.ingress.backend" (dict "serviceName" (include "common.names.fullname" $) "servicePort" "web" "context" $) | nindent 14 }}
+...
+{{- end }}

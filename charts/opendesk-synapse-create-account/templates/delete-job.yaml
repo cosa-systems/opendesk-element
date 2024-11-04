@@ -1,4 +1,5 @@
 {{/*
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 SPDX-License-Identifier: Apache-2.0
 */}}
@@ -45,11 +46,18 @@ spec:
               value: {{ .Release.Namespace | quote }}
             - name: SECRET_NAME
               value: {{ .Values.configuration.secretName | quote }}
+            {{- if .Values.configuration.pipeConfig.enabled }}
+            - name: PC_SECRET_NAME
+              value: {{ .Values.configuration.pipeConfig.secretName | quote }}
+            {{- end }}
           command:
             - "/bin/bash"
             - "-c"
             - |
               kubectl delete secret --namespace="${NAMESPACE}" ${SECRET_NAME} --ignore-not-found
+              {{- if .Values.configuration.pipeConfig.enabled }}
+              kubectl delete secret --namespace="${NAMESPACE}" ${PC_SECRET_NAME} --ignore-not-found
+              {{- end }}
       restartPolicy: Never
   backoffLimit: 4
 ...

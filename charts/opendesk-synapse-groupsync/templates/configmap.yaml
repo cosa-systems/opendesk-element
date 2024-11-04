@@ -1,0 +1,69 @@
+{{/*
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+SPDX-License-Identifier: Apache-2.0
+*/}}
+---
+kind: "ConfigMap"
+apiVersion: "v1"
+metadata:
+  name: {{ include "common.names.fullname" . | quote }}
+  labels:
+    {{- include "common.labels.standard" . | nindent 4 }}
+    {{- if .Values.commonLabels }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.commonLabels "context" $ ) | nindent 4 }}
+    {{- end }}
+  {{- if .Values.commonAnnotations }}
+  annotations: {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
+  {{- end }}
+data:
+  config.yaml: |-
+    logging:
+      format: pretty
+      level: info
+    matrix:
+      appservice:
+        as_token: {{ .Values.configuration.asToken | quote }}
+        hs_token: {{ .Values.configuration.hsToken | quote }}
+        id: {{ .Values.configuration.id | quote }}
+        namespaces:
+          rooms:
+          - exclusive: false
+            regex: {{ printf "!.*:%s" (.Values.configuration.homeserverName | default .Values.global.domain) | quote }}
+          users:
+          - exclusive: false
+            regex: {{ printf "@.*:%s" (.Values.configuration.homeserverName | default .Values.global.domain) | quote }}
+        rate_limited: false
+        sender_localpart: {{ .Values.configuration.username | quote }}
+        url: {{ printf "http://%s:10010" .Values.configuration.groupSyncService | quote }}
+      appservice_bind_address: http://0.0.0.0:10010
+      public_baseurl: {{ printf "http://%s:8008" .Values.configuration.synapseWebService | quote }}
+      registration_shared_secret: {{ .Values.configuration.registrationSharedSecret | quote }}
+      server_name: {{ .Values.configuration.homeserverName | default .Values.global.domain | quote }}
+    metrics:
+      port: 3131
+    provisioner:
+      allowed_users:
+      - {{ printf "@adminbot:%s" (.Values.configuration.homeserverName | default .Values.global.domain) | quote }}
+      - {{ printf "@auditbot:%s" (.Values.configuration.homeserverName | default .Values.global.domain) | quote }}
+      default_rooms:
+        {{- with .Values.configuration.provisionerDefaultRooms }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      gc:
+        enabled: false
+      invite_to_public_rooms: {{ .Values.configuration.provisionerInviteToPublicRooms }}
+      registration_shared_secret: {{ .Values.configuration.registrationSharedSecret | quote }}
+    source:
+      {{- with .Values.configuration.ldap }}
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
+    spaces:
+      {{- with .Values.configuration.spaces }}
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
+    userProvisioner:
+      targets:
+      - attributes: []
+        server_name: {{ .Values.configuration.homeserverName | default .Values.global.domain | quote }}
+        type: "synapse"
+---

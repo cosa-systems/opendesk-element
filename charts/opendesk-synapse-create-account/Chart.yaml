@@ -1,5 +1,5 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 # SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
-#
 # SPDX-License-Identifier: Apache-2.0
 ---
 annotations:
@@ -9,11 +9,11 @@ apiVersion: "v2"
 dependencies:
   - name: "common"
     version: "^2.x.x"
-    repository: "https://charts.bitnami.com/bitnami"
+    repository: "oci://registry.opencode.de/bmi/opendesk/components/external/charts/bitnami-charts"
 description: "This helm chart contains a bootstrap job for the setup of a technical admin user in a Synapse"
 name: "opendesk-synapse-create-account"
 type: "application"
-version: "3.4.1"
+version: "3.5.0"
 keywords:
   - "matrix"
   - "bootstrap"

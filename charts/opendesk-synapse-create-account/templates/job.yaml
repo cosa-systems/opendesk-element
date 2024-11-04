@@ -1,4 +1,5 @@
 {{/*
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 SPDX-License-Identifier: Apache-2.0
 */}}
@@ -40,26 +41,47 @@ spec:
           {{- end }}
           tty: true
           env:
-            - name: NAMESPACE
+            - name: "NAMESPACE"
               value: {{ .Release.Namespace | quote }}
-            - name: SYNAPSE_POD
+            - name: "SYNAPSE_POD"
               value: {{ .Values.configuration.pod | quote }}
-            - name: MATRIX_USERNAME
+            - name: "MATRIX_USERNAME"
               value: {{ .Values.configuration.username | quote }}
-            - name: MATRIX_PASSWORD
+            - name: "MATRIX_PASSWORD"
               valueFrom:
                 secretKeyRef:
                   name: {{ include "common.names.fullname" . | quote }}
-                  key: password
-            - name: DEVICE_ID
+                  key: "password"
+            - name: "DEVICE_ID"
               value: {{ .Values.configuration.deviceId | quote }}
-            - name: SECRET_NAME
+            - name: "SECRET_NAME"
               value: {{ .Values.configuration.secretName | quote }}
+            {{- if .Values.configuration.pipeConfig.enabled }}
+            - name: "PC_SECRET_NAME"
+              value: {{ .Values.configuration.pipeConfig.secretName | quote }}
+            - name: "PC_TYPE"
+              value: {{ .Values.configuration.pipeConfig.type | quote }}
+            - name: "PC_AS_TOKEN"
+              value: {{ .Values.configuration.pipeConfig.asToken | quote }}
+            - name: "PC_HS_TOKEN"
+              value: {{ .Values.configuration.pipeConfig.hsToken | quote }}
+            - name: "PC_SERVICE_URL"
+              value: {{ .Values.configuration.pipeConfig.serviceUrl | quote }}
+            - name: "PC_BACKUP_PASSPHRASE"
+              value: {{ .Values.configuration.pipeConfig.backupPassphrase | quote }}
+            {{- end }}
           command:
             - "/bin/bash"
             - "-c"
             - |
-{{ .Files.Get "files/run.sh" | indent 14 }}
-      restartPolicy: Never
+{{ tpl ( .Files.Get "files/run.sh" ) . | indent 14 }}
+          volumeMounts:
+            - name: "tmp"
+              mountPath: "/tmp"
+      restartPolicy: "Never"
+      volumes:
+        - name: "tmp"
+          emptyDir:
+            medium: "Memory"
   backoffLimit: 4
 ...

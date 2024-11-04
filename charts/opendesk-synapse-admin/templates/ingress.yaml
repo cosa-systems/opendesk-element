@@ -1,5 +1,5 @@
 {{/*
-SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-License-Identifier: Apache-2.0
 */}}
 {{- if .Values.ingress.enabled -}}
@@ -18,20 +18,18 @@ spec:
   {{- if .Values.ingress.ingressClassName }}
   ingressClassName: {{ .Values.ingress.ingressClassName | quote }}
   {{- end }}
-  {{- if .Values.ingress.tls.enabled }}
   tls:
     - hosts:
-        - {{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.element .Values.global.domain) | quote }}
+        - {{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.synapseAdmin .Values.global.domain) | quote }}
       secretName: {{ .Values.ingress.tls.secretName | default (printf "%s-tls" (include "common.labels.standard" . )) | quote }}
-  {{- end }}
   rules:
-    - host: {{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.element .Values.global.domain) | quote }}
+    - host: {{ coalesce .Values.ingress.host (printf "%s.%s" .Values.global.hosts.synapseAdmin .Values.global.domain) | quote }}
       http:
         paths:
           - path: {{ .Values.ingress.path | quote }}
             {{- if eq "true" (include "common.ingress.supportsPathType" .) }}
             pathType: {{ .Values.ingress.pathType | quote }}
             {{- end }}
-            backend: {{- include "common.ingress.backend" (dict "serviceName" (include "common.names.fullname" $) "servicePort" "element" "context" $) | nindent 14 }}
+            backend: {{- include "common.ingress.backend" (dict "serviceName" (include "common.names.fullname" $) "servicePort" "web" "context" $) | nindent 14 }}
 ...
 {{- end }}
