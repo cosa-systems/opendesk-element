@@ -1,6 +1,6 @@
 <!--
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
-
 SPDX-License-Identifier: Apache-2.0
 -->
 # opendesk-synapse-create-account
@@ -20,7 +20,7 @@ helm install my-release opendesk-element/opendesk-synapse-create-account
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://charts.bitnami.com/bitnami | common | ^2.x.x |
+| oci://registry.opencode.de/bmi/opendesk/components/external/charts/bitnami-charts | common | ^2.x.x |
 
 ## Values
 
@@ -30,12 +30,24 @@ helm install my-release opendesk-element/opendesk-synapse-create-account
 | cleanup.deletePodsOnSuccessTimeout | int | `3600` | When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds. |
 | configuration.deviceId | string | `"DEFAULT"` | device id of the session that should be used |
 | configuration.password | string | `""` | password of the user that should be created |
+| configuration.pipeConfig.asToken | string | `""` | application service token |
+| configuration.pipeConfig.backupPassphrase | string | `""` | backup passphrase |
+| configuration.pipeConfig.enabled | bool | `false` | wether to create a secret for the adminbot/auditbot pipconfig |
+| configuration.pipeConfig.homeserverName | string | `""` | Name of synapse server. As default the name of synapse will be used. |
+| configuration.pipeConfig.hsToken | string | `""` | homeserver token |
+| configuration.pipeConfig.secretName | string | `""` | name of the secret that will be created for the pipe config |
+| configuration.pipeConfig.serviceUrl | string | `""` | service url |
+| configuration.pipeConfig.type | string | `"admin"` | type of pipeconfig (only "admin" or "audit" are supported) |
 | configuration.pod | string | `"opendesk-synapse-0"` | name of the pod where the synapse is running |
 | configuration.secretName | string | `""` | name of the secret that will be created for the user |
 | configuration.username | string | `""` | name of the user that should be created |
 | fullnameOverride | string | `""` | Provide a name to substitute for the full names of resources. |
+| global.domain | string | `"example.com"` | The Top-Level-Domain (TLD) name which is used in f.e. in Ingress component. |
+| global.hosts.jitsi | string | `"jitsi"` | Subdomain for jitsi, results in "https://{{ jitsi }}.{{ domain }}". |
+| global.hosts.synapse | string | `"synapse"` | Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}". |
+| global.hosts.synapseFederation | string | `"synapse-federation"` | Subdomain for synapse federation, results in "https://{{ synapseFederation }}.{{ domain }}". |
 | global.imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
-| global.imageRegistry | string | `"docker.io"` | Container registry address. |
+| global.registry | string | `"docker.io"` | Container registry address. |
 | image.digest | string | `""` | use digest instead of image tag, has precedence over tag! |
 | image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved             digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |
 | image.registry | string | `"docker.io"` | Container registry address. This setting has higher precedence than global.registry. |
@@ -83,4 +95,4 @@ cosign verify --key cosign.pub --insecure-ignore-tlog <image>
 This project uses the following license: Apache-2.0
 
 ## Copyright
-Copyright (C) 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
+Copyright (C) 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH

@@ -1,3 +1,15 @@
+# [4.0.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.4.1...v4.0.0) (2024-11-04)
+
+
+### Features
+
+* **element:** Add Enterprise charts and umbrella chart. ([aa6f94e](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/aa6f94e6c7a4b8ad6db793894337f7d101f3de7c))
+
+
+### BREAKING CHANGES
+
+* **element:** Use `global.registry` instead of `global.imageRegistry` in each chart.
+
 ## [3.4.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.4.0...v3.4.1) (2024-09-19)
 
 

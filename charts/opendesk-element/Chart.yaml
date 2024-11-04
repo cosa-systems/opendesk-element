@@ -75,5 +75,5 @@ keywords:
   - "networking"
 name: "opendesk-element"
 type: "application"
-version: "3.5.0"
+version: "4.0.0"
 ...

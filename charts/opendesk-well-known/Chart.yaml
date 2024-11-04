@@ -17,5 +17,5 @@ keywords:
   - "networking"
 name: "opendesk-well-known"
 type: "application"
-version: "3.5.0"
+version: "4.0.0"
 ...
