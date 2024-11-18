@@ -52,11 +52,71 @@ configuration:
     # -- External database user.
     user: "matrix_user"
 
-    # -- External database password.
-    password: ""
+    # External database password.
+    password:
+      # -- External database password key as plain value.
+      value: ""
+
+      # Credential from existing secret (higher precedence than plain value).
+      existingSecret:
+        # -- Secret name containing password (higher precedence than plain value).
+        name: ""
+
+        # -- Key in secret containing the password.
+        key: ""
 
     # -- External database port.
     port: 5432
+
+    # -- Specifies the authentication method that the client requires from the server.
+    requireAuth: []
+
+    # -- This option controls the client's use of channel binding.
+    channelBinding: "prefer"
+
+    # -- Maximum time to wait while connecting, in seconds.
+    connectTimeout: 10
+
+    # -- This sets the client_encoding configuration parameter for this connection.
+    clientEncoding: "auto"
+
+    # -- Controls whether client-side TCP keepalives are used.
+    keepalives: 1
+
+    # -- Controls the number of seconds of inactivity after which TCP should send a keepalive message to the server.
+    keepalivesIdle: 10
+
+    # -- Controls the number of seconds after which a TCP keepalive message that is not acknowledged by the server
+    # should be retransmitted.
+    keepalivesInterval: 10
+
+    # -- Controls the number of TCP keepalives that can be lost before the client's connection to the server is
+    # considered dead
+    keepalivesCount: 3
+
+    # -- This option determines whether the connection should use the replication protocol instead of the normal
+    # protocol.
+    replication: false
+
+    # -- This option determines whether or with what priority a secure GSS TCP/IP connection will be negotiated with the
+    # server.
+    gssencmode: "prefer"
+
+    # -- This option determines whether or with what priority a secure SSL TCP/IP connection will be negotiated with the
+    # server.
+    sslmode: "prefer"
+
+    # -- If set to 1, data sent over SSL connections will be compressed.
+    sslcompression: 0
+
+    # -- This parameter specifies the minimum SSL/TLS protocol version to allow for the connection
+    sslMinProtocolVersion: "TLSv1.2"
+
+    # -- The minimum number of connections in pool.
+    connectionPoolMin: "3"
+
+    # -- The minimum number of connections in pool.
+    connectionPoolMax: "5"
 
   # Settings regarding homeserver.
   homeserver:

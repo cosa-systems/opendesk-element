@@ -22,21 +22,31 @@ data:
     worker_app: synapse.app.homeserver
 
     database:
-      name: psycopg2
+      name: "psycopg2"
       args:
         user: {{ .Values.configuration.database.user }}
-        password: {{ .Values.configuration.database.password | quote }}
+        passfile: "/config/rendered/pgpass.conf"
         database: {{ .Values.configuration.database.name }}
         host: {{ .Values.configuration.database.host }}
         port: {{ .Values.configuration.database.port }}
-        cp_min: 5
-        cp_max: 10
+        {{- with .Values.configuration.database.requireAuth }}
+        require_auth: {{ . | join "," }}
+        {{- end }}
+        channel_binding: {{ .Values.configuration.database.channelBinding }}
+        connect_timeout: {{ .Values.configuration.database.connectTimeout }}
+        client_encoding: {{ .Values.configuration.database.clientEncoding }}
         application_name: REPLACE_HOSTNAME
-        sslmode: disable
-        keepalives: 1
-        keepalives_idle: 10
-        keepalives_interval: 10
-        keepalives_count: 3
+        keepalives: {{ .Values.configuration.database.keepalives }}
+        keepalives_idle: {{ .Values.configuration.database.keepalivesIdle }}
+        keepalives_interval: {{ .Values.configuration.database.keepalivesInterval }}
+        keepalives_count: {{ .Values.configuration.database.keepalivesCount }}
+        replication: {{ .Values.configuration.database.replication }}
+        gssencmode: {{ .Values.configuration.database.gssencmode }}
+        sslmode: {{ .Values.configuration.database.sslmode }}
+        sslcompression: {{ .Values.configuration.database.sslcompression }}
+        ssl_min_protocol_version: {{ .Values.configuration.database.sslMinProtocolVersion }}
+        cp_min: {{ .Values.configuration.database.connectionPoolMin }}
+        cp_max: {{ .Values.configuration.database.connectionPoolMax }}
 ---
 kind: "ConfigMap"
 apiVersion: "v1"
