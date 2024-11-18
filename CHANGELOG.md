@@ -1,3 +1,15 @@
+# [5.0.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v4.0.0...v5.0.0) (2024-11-18)
+
+
+### Bug Fixes
+
+* **opendesk-synapse:** Add database settings ([035ea42](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/035ea42d8fb6c4d8b067946020fedad0d58c1345))
+
+
+### BREAKING CHANGES
+
+* **opendesk-synapse:** Refactor configuration.database.password into external secret reference
+
 # [4.0.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v3.4.1...v4.0.0) (2024-11-04)
 
 

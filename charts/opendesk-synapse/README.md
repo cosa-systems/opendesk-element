@@ -14,13 +14,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 4.0.0 opendesk-element/opendesk-synapse
+helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 4.0.0 opendesk-element/opendesk-synapse
+helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse
 ```
 
 ## Requirements
@@ -37,10 +37,27 @@ helm install my-release --version 4.0.0 opendesk-element/opendesk-synapse
 | commonAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | commonLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
 | configuration.additionalConfiguration | object | `{}` | Additional configuration to place into homeserver.yaml |
+| configuration.database.channelBinding | string | `"prefer"` | This option controls the client's use of channel binding. |
+| configuration.database.clientEncoding | string | `"auto"` | This sets the client_encoding configuration parameter for this connection. |
+| configuration.database.connectTimeout | int | `10` | Maximum time to wait while connecting, in seconds. |
+| configuration.database.connectionPoolMax | string | `"5"` | The minimum number of connections in pool. |
+| configuration.database.connectionPoolMin | string | `"3"` | The minimum number of connections in pool. |
+| configuration.database.gssencmode | string | `"prefer"` | This option determines whether or with what priority a secure GSS TCP/IP connection will be negotiated with the server. |
 | configuration.database.host | string | `"postgresql"` | External database host address. |
+| configuration.database.keepalives | int | `1` | Controls whether client-side TCP keepalives are used. |
+| configuration.database.keepalivesCount | int | `3` | Controls the number of TCP keepalives that can be lost before the client's connection to the server is considered dead |
+| configuration.database.keepalivesIdle | int | `10` | Controls the number of seconds of inactivity after which TCP should send a keepalive message to the server. |
+| configuration.database.keepalivesInterval | int | `10` | Controls the number of seconds after which a TCP keepalive message that is not acknowledged by the server should be retransmitted. |
 | configuration.database.name | string | `"matrix"` | External database name. |
-| configuration.database.password | string | `""` | External database password. |
+| configuration.database.password.existingSecret.key | string | `""` | Key in secret containing the password. |
+| configuration.database.password.existingSecret.name | string | `""` | Secret name containing password (higher precedence than plain value). |
+| configuration.database.password.value | string | `""` | External database password key as plain value. |
 | configuration.database.port | int | `5432` | External database port. |
+| configuration.database.replication | bool | `false` | This option determines whether the connection should use the replication protocol instead of the normal protocol. |
+| configuration.database.requireAuth | list | `[]` | Specifies the authentication method that the client requires from the server. |
+| configuration.database.sslMinProtocolVersion | string | `"TLSv1.2"` | This parameter specifies the minimum SSL/TLS protocol version to allow for the connection |
+| configuration.database.sslcompression | int | `0` | If set to 1, data sent over SSL connections will be compressed. |
+| configuration.database.sslmode | string | `"prefer"` | This option determines whether or with what priority a secure SSL TCP/IP connection will be negotiated with the server. |
 | configuration.database.user | string | `"matrix_user"` | External database user. |
 | configuration.homeserver.appServiceConfigs | list | `[]` | A list of app service registration files that should be enabled in the homeserver Ref.: https://matrix-org.github.io/synapse/latest/application_services.html |
 | configuration.homeserver.baseUrl | string | `""` | URL of synapse deployment. As default the url of synapse will be used. |
