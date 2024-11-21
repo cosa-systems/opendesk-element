@@ -79,8 +79,7 @@ data:
             add_header X-Robots-Tag "noindex, nofollow, noarchive, noimageindex";
 
             location / {
-                allow 0.0.0.0/0;
-                deny all;
+                allow all;
                 root   /usr/share/nginx/html;
                 index  index.html index.htm;
 
