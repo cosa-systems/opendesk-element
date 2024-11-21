@@ -1,0 +1,129 @@
+{{/*
+SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+SPDX-License-Identifier: Apache-2.0
+*/}}
+{{- if .Values.cron.enabled }}
+---
+apiVersion: "batch/v1"
+kind: "CronJob"
+metadata:
+  name: "{{ include "common.names.fullname" . }}-cron"
+  namespace: {{ include "common.names.namespace" . | quote }}
+  labels:
+    {{- include "common.labels.standard" . | nindent 4 }}
+    {{- if .Values.additionalLabels }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.additionalLabels "context" . ) | nindent 4 }}
+    {{- end }}
+  annotations:
+  {{- if .Values.additionalAnnotations }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.additionalAnnotations "context" . ) | nindent 4 }}
+  {{- end }}
+spec:
+  schedule: {{ .Values.cron.schedule | quote }}
+  concurrencyPolicy: {{ .Values.cron.concurrencyPolicy | quote }}
+  successfulJobsHistoryLimit: {{ .Values.cron.successfulJobsHistoryLimit }}
+  failedJobsHistoryLimit: {{ .Values.cron.failedJobsHistoryLimit }}
+  jobTemplate:
+    spec:
+      {{- if .Values.cleanup.deletePodsOnSuccess }}
+      ttlSecondsAfterFinished: {{ .Values.cleanup.deletePodsOnSuccessTimeout }}
+      {{- end }}
+      activeDeadlineSeconds: {{ .Values.cron.activeDeadlineSeconds }}
+      template:
+        metadata:
+          labels:
+            {{- include "common.labels.standard" . | nindent 12 }}
+            {{- if .Values.additionalLabels }}
+            {{- include "common.tplvalues.render" ( dict "value" .Values.additionalLabels "context" . ) | nindent 12 }}
+            {{- end }}
+          annotations:
+            {{- if .Values.additionalAnnotations }}
+            {{- include "common.tplvalues.render" ( dict "value" .Values.additionalAnnotations "context" . ) | nindent 12 }}
+            {{- end }}
+        spec:
+          {{- if or .Values.cron.imagePullSecrets .Values.global.imagePullSecrets }}
+          imagePullSecrets:
+            {{- range .Values.global.imagePullSecrets }}
+            - name: "{{ . }}"
+            {{- end }}
+            {{- range .Values.cron.imagePullSecrets }}
+            - name: "{{ . }}"
+            {{- end }}
+          {{- end }}
+          {{- if .Values.cron.affinity }}
+          affinity: {{- include "common.tplvalues.render" (dict "value" .Values.cron.affinity "context" .) | nindent 12 }}
+          {{- end }}
+          {{- if .Values.cron.tolerations }}
+          tolerations: {{- include "common.tplvalues.render" (dict "value" .Values.cron.tolerations "context" .) | nindent 12 }}
+          {{- end }}
+          {{- if .Values.cron.topologySpreadConstraints }}
+          topologySpreadConstraints: {{- include "common.tplvalues.render" (dict "value" .Values.cron.topologySpreadConstraints "context" .) | nindent 8 }}
+          {{- end }}
+          {{- if .Values.cron.nodeSelector }}
+          nodeSelector: {{- include "common.tplvalues.render" (dict "value" .Values.cron.nodeSelector "context" .) | nindent 12 }}
+          {{- end }}
+          {{- if .Values.cron.podSecurityContext.enabled }}
+          securityContext: {{- omit .Values.cron.podSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.cron.terminationGracePeriodSeconds }}
+          terminationGracePeriodSeconds: {{ .Values.cron.terminationGracePeriodSeconds }}
+          {{- end }}
+          {{- if .Values.serviceAccount.create }}
+          serviceAccountName: {{ include "common.names.fullname" . }}
+          {{- end }}
+          restartPolicy: {{ .Values.cron.restartPolicy }}
+          containers:
+            - name: "cron"
+              {{- if .Values.cron.containerSecurityContext.enabled }}
+              securityContext: {{- omit .Values.cron.containerSecurityContext "enabled" | toYaml | nindent 16 }}
+              {{- end }}
+              image: "{{ coalesce .Values.cron.image.registry .Values.global.imageRegistry }}/{{ .Values.cron.image.repository }}:{{ .Values.cron.image.tag }}"
+              imagePullPolicy: {{ .Values.cron.image.imagePullPolicy }}
+              env:
+                - name: "DOMAIN"
+                  value: {{ .Values.configuration.homeserver.serverName | default .Values.global.domain | quote }}
+                - name: "LDAP_URL"
+                  value: {{ .Values.configuration.ldap.uri | quote }}
+                - name: "LDAP_BIND"
+                  value: {{ .Values.configuration.ldap.bind_dn | quote }}
+                - name: "LDAP_PASSWORD"
+                  value: {{ .Values.configuration.ldap.bind_password | quote }}
+                - name: "LDAP_BASEDN"
+                  value: {{ .Values.configuration.ldap.base | quote }}
+                - name: "LDAP_FILTER"
+                  value: {{ .Values.configuration.ldap.filter | quote }}
+                - name: "DATABASE_URL"
+                  value: {{ printf "postgres://%s@%s:%s/%s" .Values.configuration.database.user .Values.configuration.database.host (.Values.configuration.database.port | toString) .Values.configuration.database.name | quote }}
+                - name: "PGPASSFILE"
+                  value: "/secret/pgpass.conf"
+                - name: "PGCONNECT_TIMEOUT"
+                  value: {{ .Values.configuration.database.connectTimeout | quote }}
+                - name: "PGSSLMODE"
+                  value: {{ .Values.configuration.database.sslmode | quote }}
+              {{- with .Values.cron.extraEnvVars }}
+                {{- . | toYaml | nindent 16 }}
+              {{- end }}
+              {{- if .Values.cron.resources }}
+              resources: {{- include "common.tplvalues.render" (dict "value" .Values.cron.resources "context" .) | nindent 16 }}
+              {{- end }}
+              {{- if .Values.cron.lifecycleHooks }}
+              lifecycle: {{- include "common.tplvalues.render" (dict "value" .Values.cron.lifecycleHooks "context" .) | nindent 16 }}
+              {{- end }}
+              volumeMounts:
+                - mountPath: "/secret/pgpass.conf"
+                  name: "database-password"
+                  readOnly: true
+                  subPath: "pgpass.conf"
+                {{- if .Values.cron.extraVolumeMounts }}
+                {{- include "common.tplvalues.render" (dict "value" .Values.cron.extraVolumeMounts "context" .) | nindent 16 }}
+                {{- end }}
+          volumes:
+            - name: "database-password"
+              secret:
+                secretName: {{ printf "%s-%s" (include "common.names.fullname" .) "database-password" | quote }}
+                defaultMode: 420
+            {{- if .Values.cron.extraVolumes }}
+            {{- include "common.tplvalues.render" (dict "value" .Values.cron.extraVolumes  "context" .) | nindent 12 }}
+            {{- end }}
+...
+{{- end }}

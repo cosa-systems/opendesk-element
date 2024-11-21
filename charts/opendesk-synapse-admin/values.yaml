@@ -33,6 +33,13 @@ global:
 # Note: podAffinityPreset, podAntiAffinityPreset, and  nodeAffinityPreset will be ignored when it's set
 affinity: {}
 
+# Helm release cleanup setting.
+cleanup:
+  # -- Keep Pods/Job logs after successful run.
+  deletePodsOnSuccess: true
+  # -- When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds.
+  deletePodsOnSuccessTimeout: 180
+
 # -- Additional custom annotations to add to all deployed objects.
 commonAnnotations: {}
 
@@ -58,6 +65,83 @@ configuration:
     # -- Name of auditbot user
     name: "auditbot"
 
+  # Database connection settings.
+  database:
+    # -- External database host address.
+    host: "postgresql"
+
+    # -- External database name.
+    name: "matrix"
+
+    # -- External database user.
+    user: "matrix_user"
+
+    # External database password.
+    password:
+      # -- External database password key as plain value.
+      value: ""
+
+      # Credential from existing secret (higher precedence than plain value).
+      existingSecret:
+        # -- Secret name containing password (higher precedence than plain value).
+        name: ""
+
+        # -- Key in secret containing the password.
+        key: ""
+
+    # -- External database port.
+    port: 5432
+
+    # -- Specifies the authentication method that the client requires from the server.
+    requireAuth: []
+
+    # -- This option controls the client's use of channel binding.
+    channelBinding: "prefer"
+
+    # -- Maximum time to wait while connecting, in seconds.
+    connectTimeout: 10
+
+    # -- This sets the client_encoding configuration parameter for this connection.
+    clientEncoding: "auto"
+
+    # -- Controls whether client-side TCP keepalives are used.
+    keepalives: 1
+
+    # -- Controls the number of seconds of inactivity after which TCP should send a keepalive message to the server.
+    keepalivesIdle: 10
+
+    # -- Controls the number of seconds after which a TCP keepalive message that is not acknowledged by the server
+    # should be retransmitted.
+    keepalivesInterval: 10
+
+    # -- Controls the number of TCP keepalives that can be lost before the client's connection to the server is
+    # considered dead
+    keepalivesCount: 3
+
+    # -- This option determines whether the connection should use the replication protocol instead of the normal
+    # protocol.
+    replication: false
+
+    # -- This option determines whether or with what priority a secure GSS TCP/IP connection will be negotiated with the
+    # server.
+    gssencmode: "prefer"
+
+    # -- This option determines whether or with what priority a secure SSL TCP/IP connection will be negotiated with the
+    # server.
+    sslmode: "prefer"
+
+    # -- If set to 1, data sent over SSL connections will be compressed.
+    sslcompression: 0
+
+    # -- This parameter specifies the minimum SSL/TLS protocol version to allow for the connection
+    sslMinProtocolVersion: "TLSv1.2"
+
+    # -- The minimum number of connections in pool.
+    connectionPoolMin: "3"
+
+    # -- The minimum number of connections in pool.
+    connectionPoolMax: "5"
+
   # Settings regarding homeserver.
   homeserver:
     # -- URL of synapse deployment. As default the url of synapse will be used.
@@ -65,6 +149,24 @@ configuration:
 
     # -- Name of synapse server. As default the value of global.domain will be used.
     serverName: ""
+
+  # -- LDAP config
+  ldap:
+    attributes:
+      # -- Use LDAP description as name.
+      name: "description"
+      # -- Use LDAP cn as UID.
+      uid: "cn"
+    # -- LDAP base.
+    base: "dc=example,dc=localhost"
+    # -- LDAP DN.
+    bind_dn: "cn=readonly,dc=example,dc=localhost"
+    # -- LDAP password.
+    bind_password: ""
+    # -- LDAP filter to find all admins
+    filter: "(memberOf=cn=managed-by-attribute-LivecollaborationAdmin,cn=groups,dc=swp-ldap,dc=internal)"
+    # -- LDAP URI.
+    uri: "ldaps://ldap.example.localhost:636"
 
 # Security Context.
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
@@ -99,6 +201,167 @@ containerSecurityContext:
   seccompProfile:
     # -- Disallow custom Seccomp profile by setting it to RuntimeDefault.
     type: "RuntimeDefault"
+
+# Cron job related settings.
+cron:
+  # -- Specify the max execution time of a cron pod.
+  activeDeadlineSeconds: 60
+
+  # -- Affinity for pod assignment.
+  # Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity
+  # Note: podAffinityPreset, podAntiAffinityPreset, and nodeAffinityPreset will be ignored when it's set.
+  affinity: {}
+
+  # -- It specifies how to treat concurrent executions of a job that is created by this CronJob.
+  # The spec may specify only one of the following concurrency policies: "Allow", "Forbid", "Replace".
+  concurrencyPolicy: "Forbid"
+
+  # Security Context.
+  # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  containerSecurityContext:
+    # -- Enable container privileged escalation.
+    allowPrivilegeEscalation: false
+
+    # -- Security capabilities for container.
+    capabilities:
+      drop:
+        - "ALL"
+
+    # -- Enable security context.
+    enabled: true
+
+    # -- Process user id.
+    runAsUser: 123
+
+    # -- Process group id.
+    runAsGroup: 123
+
+    # Set Seccomp profile.
+    seccompProfile:
+      # -- Disallow custom Seccomp profile by setting it to RuntimeDefault.
+      type: "RuntimeDefault"
+
+    # -- Mounts the container's root filesystem as read-only.
+    readOnlyRootFilesystem: true
+
+    # -- Run container as a user.
+    runAsNonRoot: true
+
+  # -- Enable cron job.
+  enabled: true
+
+  # -- Array with extra environment variables to add to cron container.
+  #
+  # extraEnvVars:
+  #   - name: FOO
+  #     value: "bar"
+  #
+  extraEnvVars: []
+
+  # -- Optionally specify extra list of additional volumes
+  extraVolumes: []
+
+  # -- Optionally specify extra list of additional volumeMounts.
+  extraVolumeMounts: []
+
+  # -- These fields specify how many failed jobs should be kept.
+  # Setting a limit to 0 corresponds to keeping none of the jobs after they finish.
+  failedJobsHistoryLimit: 1
+
+  # Container image section.
+  image:
+    # -- Container registry address. This setting has higher precedence than global.registry.
+    registry: ""
+
+    # -- Container repository string.
+    repository: "bmi/opendesk/components/platform-development/images/opendesk-element-syncadmins"
+
+    # -- Define an ImagePullPolicy.
+    #
+    # Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy
+    #
+    # "IfNotPresent" => The image is pulled only if it is not already present locally.
+    # "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to
+    #             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached
+    #             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved
+    #             digest, and uses that image to launch the container.
+    # "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the
+    #            kubelet attempts to start the container; otherwise, startup fails
+    #
+    imagePullPolicy: "IfNotPresent"
+
+    # -- Define image tag.
+    tag: "1.0.2@sha256:08e403a0aa2312cf42374da58d3b22041d6bb43b7e4b12c0ad765b7aabd549ff"
+
+  # -- Credentials to fetch images from private registry
+  # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+  #
+  # imagePullSecrets:
+  #   - "docker-registry"
+  #
+  imagePullSecrets: []
+
+  # -- Lifecycle to automate configuration before or after startup
+  lifecycleHooks: {}
+
+  # -- Node labels for pod assignment.
+  # Ref: https://kubernetes.io/docs/user-guide/node-selection/
+  nodeSelector: {}
+
+  # Pod Security Context.
+  # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  podSecurityContext:
+    # -- Enable security context.
+    enabled: true
+
+    # -- If specified, all processes of the container are also part of the supplementary group.
+    fsGroup: 65532
+
+    # -- Change ownership and permission of the volume before being exposed inside a Pod.
+    fsGroupChangePolicy: "Always"
+
+  # Configure resource requests and limits.
+  #
+  # http://kubernetes.io/docs/user-guide/compute-resources/
+  #
+  resources:
+    limits:
+      # -- The max amount of CPUs to consume.
+      cpu: 1
+      # -- The max amount of RAM to consume.
+      memory: "50Mi"
+    requests:
+      # -- The amount of CPUs which has to be available on the scheduled node.
+      cpu: "50m"
+      # -- The amount of RAM which has to be available on the scheduled node.
+      memory: "50Mi"
+
+  # -- Cron schedule.
+  schedule: "*/5 * * * *"
+
+  # -- Container restart policy.
+  restartPolicy: "Never"
+
+  # -- These fields specify how many successful jobs should be kept.
+  # Setting a limit to 0 corresponds to keeping none of the jobs after they finish.
+  successfulJobsHistoryLimit: 0
+
+  # -- In seconds, time the given to the pod needs to terminate gracefully.
+  # Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
+  terminationGracePeriodSeconds: 30
+
+  # -- Tolerations for pod assignment.
+  # Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/
+  tolerations: []
+
+  # -- Topology spread constraints rely on node labels to identify the topology domain(s) that each Node is in.
+  # Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/
+  #
+  # topologySpreadConstraints:
+  #   - maxSkew: 1
+  #     topologyKey: failure-domain.beta.kubernetes.io/zone
+  #     whenUnsatisfiable: DoNotSchedule
+  topologySpreadConstraints: []
 
 # -- Array with extra environment variables to add to containers.
 #
