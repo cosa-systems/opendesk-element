@@ -423,7 +423,7 @@ image:
   imagePullPolicy: "IfNotPresent"
 
   # -- Define image tag.
-  tag: "v1.87.0"
+  tag: "v1.116.0@sha256:2d5c371f32694401734a8a7dccffaaf89aadee645df4f23e48bab48223cba5ea"
 
 # -- Credentials to fetch images from private registry
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/

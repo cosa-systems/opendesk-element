@@ -291,7 +291,7 @@ cron:
     imagePullPolicy: "IfNotPresent"
 
     # -- Define image tag.
-    tag: "1.0.2@sha256:08e403a0aa2312cf42374da58d3b22041d6bb43b7e4b12c0ad765b7aabd549ff"
+    tag: "1.0.3@sha256:1dea24d5f65a6f9ac63b402c772dd81dcd07a847d24845901c8a039461043097"
 
   # -- Credentials to fetch images from private registry
   # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
@@ -403,7 +403,7 @@ image:
   imagePullPolicy: "IfNotPresent"
 
   # -- Define image tag.
-  tag: "v16.66.0@sha256:3fd816abc0e702ea5d6a09aca621a099bff7466430b9b9f149070a4971cc0bf0"
+  tag: "v16.105.4@sha256:ad5fc0484715ff3ee0d00837b66241647ced77af05396661ca552847d12babb6"
 
 # -- Credentials to fetch images from private registry
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
