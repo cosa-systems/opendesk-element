@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-groupsync
+helm install my-release --version 5.0.1 opendesk-element/opendesk-synapse-groupsync
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-groupsync
+helm install my-release --version 5.0.1 opendesk-element/opendesk-synapse-groupsync
 ```
 
 ## Requirements
@@ -36,6 +36,7 @@ helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-groups
 | commonAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | commonLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
 | configuration.asToken | string | `""` | Application Service Token for groupsync |
+| configuration.dryRun | bool | `false` | Set to true to only show what would be done instead of actually changing the database |
 | configuration.groupSyncService | string | `"opendesk-synapse-groupsync"` | Name of group sync service (default opendesk-synapse-groupsync) |
 | configuration.homeserverName | string | `""` | Name of homeserver |
 | configuration.hsToken | string | `""` | Appservice Homeserver Token for groupsync |
@@ -54,6 +55,7 @@ helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-groups
 | configuration.registrationSecret | string | `"opendesk-synapse"` | Secret used by synapse for registered components |
 | configuration.registrationSecretKey | string | `"app-service-gps.yaml"` | Key where Group Sync registration is stored |
 | configuration.registrationSharedSecret | string | `""` | Registration Shared Secret value. Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html |
+| configuration.runOnce | bool | `false` | Set to true to only run once (e.g. for debugging) |
 | configuration.spaces | string | `nil` | Space mapping Ref.: https://ems-docs.element.io/books/element-on-premise-documentation-lts-2310/page/setting-up-group-sync-with-the-installer |
 | configuration.synapseWebService | string | `"opendesk-synapse-web"` | Service name of synapse web component |
 | configuration.username | string | `"groupsyncbot"` | matrix username of groupsyncbot |
@@ -77,7 +79,7 @@ helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-groups
 | image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved             digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |
 | image.registry | string | `"registry.opencode.de"` | Container registry address. This setting has higher precedence than global.registry. |
 | image.repository | string | `"zendis/opendesk-enterprise/components/supplier/element/images-mirror/groupsync"` | Container repository string. |
-| image.tag | string | `"v0.13.8@sha256:d64906e09f8593c358d64cfddf660a2a431c06c67f6b6e0088a2b7194396b882"` | Define image tag. |
+| image.tag | string | `"v0.14.0@sha256:a8cee92b9035d8cc80cc13194e4e0118c7dfbfcbc4c0ee5ac173582d0cd55846"` | Define image tag. |
 | imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | lifecycleHooks | object | `{}` | Lifecycle to automate configuration before or after startup |
 | livenessProbe.enabled | bool | `true` | Enables kubernetes LivenessProbe. |

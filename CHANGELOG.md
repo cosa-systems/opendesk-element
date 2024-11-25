@@ -1,3 +1,13 @@
+## [5.0.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v5.0.0...v5.0.1) (2024-11-25)
+
+
+### Bug Fixes
+
+* **adminbot-web:** Allow from IPv6 as well. ([c69e5b6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/c69e5b63bee7f1c0edbc2a8c8e484d5597f5cbe0))
+* **element:** Update image versions. ([bb80681](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/bb80681a1bf53150936a6e89933ddb31e0a83d5c))
+* **synapse-admin:** Add cronjob for admin sync. ([525f326](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/525f3265e76fd0812a598a8b093a5414873277d3))
+* **synapse-groupsync:** Add group-sync options. ([e92a66f](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/e92a66f1e07785d40808fa6214ce7c01f50e5f9b))
+
 # [5.0.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v4.0.0...v5.0.0) (2024-11-18)
 
 

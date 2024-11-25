@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-adminbot-web
+helm install my-release --version 5.0.1 opendesk-element/opendesk-synapse-adminbot-web
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-adminbot-web
+helm install my-release --version 5.0.1 opendesk-element/opendesk-synapse-adminbot-web
 ```
 
 ## Requirements
@@ -59,7 +59,7 @@ helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-adminb
 | image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved             digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |
 | image.registry | string | `""` | Container registry address. This setting has higher precedence than global.registry. |
 | image.repository | string | `"zendis/opendesk-enterprise/components/supplier/element/images-mirror/access_element_web"` | Container repository string. |
-| image.tag | string | `"v1.11.75@sha256:745a271abd32c36caac85c0241bcdf6c42d65e9c6f184981ec40118f608c52f4"` | Define image tag. |
+| image.tag | string | `"v1.11.85@sha256:0e36121cbaab5a8146ef8561d8e77b38f711f855f1a353df3bb96a8d13303812"` | Define image tag. |
 | imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | ingress.annotations | object | `{}` | Define custom ingress annotations.  annotations:   nginx.ingress.kubernetes.io/rewrite-target: /  |
 | ingress.enabled | bool | `true` | Enable create of Ingress. |

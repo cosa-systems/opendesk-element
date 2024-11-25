@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-admin
+helm install my-release --version 5.0.1 opendesk-element/opendesk-synapse-admin
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-admin
+helm install my-release --version 5.0.1 opendesk-element/opendesk-synapse-admin
 ```
 
 ## Requirements
@@ -33,6 +33,8 @@ helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-admin
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Affinity for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity Note: podAffinityPreset, podAntiAffinityPreset, and  nodeAffinityPreset will be ignored when it's set |
+| cleanup.deletePodsOnSuccess | bool | `true` | Keep Pods/Job logs after successful run. |
+| cleanup.deletePodsOnSuccessTimeout | int | `180` | When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds. |
 | commonAnnotations | object | `{}` | Additional custom annotations to add to all deployed objects. |
 | commonLabels | object | `{}` | Additional custom labels to add to all deployed objects. |
 | configuration.adminBot.backupPhrase | string | `""` | Backup Passphrase for adminbot |
@@ -41,8 +43,38 @@ helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-admin
 | configuration.adminBot.secretName | string | `"matrix-adminbot-account"` | Secret name where adminbot access token is stored |
 | configuration.auditBot.backupPhrase | string | `""` |  |
 | configuration.auditBot.name | string | `"auditbot"` | Name of auditbot user |
+| configuration.database.channelBinding | string | `"prefer"` | This option controls the client's use of channel binding. |
+| configuration.database.clientEncoding | string | `"auto"` | This sets the client_encoding configuration parameter for this connection. |
+| configuration.database.connectTimeout | int | `10` | Maximum time to wait while connecting, in seconds. |
+| configuration.database.connectionPoolMax | string | `"5"` | The minimum number of connections in pool. |
+| configuration.database.connectionPoolMin | string | `"3"` | The minimum number of connections in pool. |
+| configuration.database.gssencmode | string | `"prefer"` | This option determines whether or with what priority a secure GSS TCP/IP connection will be negotiated with the server. |
+| configuration.database.host | string | `"postgresql"` | External database host address. |
+| configuration.database.keepalives | int | `1` | Controls whether client-side TCP keepalives are used. |
+| configuration.database.keepalivesCount | int | `3` | Controls the number of TCP keepalives that can be lost before the client's connection to the server is considered dead |
+| configuration.database.keepalivesIdle | int | `10` | Controls the number of seconds of inactivity after which TCP should send a keepalive message to the server. |
+| configuration.database.keepalivesInterval | int | `10` | Controls the number of seconds after which a TCP keepalive message that is not acknowledged by the server should be retransmitted. |
+| configuration.database.name | string | `"matrix"` | External database name. |
+| configuration.database.password.existingSecret.key | string | `""` | Key in secret containing the password. |
+| configuration.database.password.existingSecret.name | string | `""` | Secret name containing password (higher precedence than plain value). |
+| configuration.database.password.value | string | `""` | External database password key as plain value. |
+| configuration.database.port | int | `5432` | External database port. |
+| configuration.database.replication | bool | `false` | This option determines whether the connection should use the replication protocol instead of the normal protocol. |
+| configuration.database.requireAuth | list | `[]` | Specifies the authentication method that the client requires from the server. |
+| configuration.database.sslMinProtocolVersion | string | `"TLSv1.2"` | This parameter specifies the minimum SSL/TLS protocol version to allow for the connection |
+| configuration.database.sslcompression | int | `0` | If set to 1, data sent over SSL connections will be compressed. |
+| configuration.database.sslmode | string | `"prefer"` | This option determines whether or with what priority a secure SSL TCP/IP connection will be negotiated with the server. |
+| configuration.database.user | string | `"matrix_user"` | External database user. |
 | configuration.homeserver.baseUrl | string | `""` | URL of synapse deployment. As default the url of synapse will be used. |
 | configuration.homeserver.serverName | string | `""` | Name of synapse server. As default the value of global.domain will be used. |
+| configuration.ldap | object | `{"attributes":{"name":"description","uid":"cn"},"base":"dc=example,dc=localhost","bind_dn":"cn=readonly,dc=example,dc=localhost","bind_password":"","filter":"(memberOf=cn=managed-by-attribute-LivecollaborationAdmin,cn=groups,dc=swp-ldap,dc=internal)","uri":"ldaps://ldap.example.localhost:636"}` | LDAP config |
+| configuration.ldap.attributes.name | string | `"description"` | Use LDAP description as name. |
+| configuration.ldap.attributes.uid | string | `"cn"` | Use LDAP cn as UID. |
+| configuration.ldap.base | string | `"dc=example,dc=localhost"` | LDAP base. |
+| configuration.ldap.bind_dn | string | `"cn=readonly,dc=example,dc=localhost"` | LDAP DN. |
+| configuration.ldap.bind_password | string | `""` | LDAP password. |
+| configuration.ldap.filter | string | `"(memberOf=cn=managed-by-attribute-LivecollaborationAdmin,cn=groups,dc=swp-ldap,dc=internal)"` | LDAP filter to find all admins |
+| configuration.ldap.uri | string | `"ldaps://ldap.example.localhost:636"` | LDAP URI. |
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |
 | containerSecurityContext.capabilities | object | `{"drop":["ALL"]}` | Additional capabilities. |
 | containerSecurityContext.enabled | bool | `true` | Enable security context. |
@@ -51,6 +83,42 @@ helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-admin
 | containerSecurityContext.runAsNonRoot | bool | `true` | Run container as user. |
 | containerSecurityContext.runAsUser | int | `10019` | Process user id. |
 | containerSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` | Disallow custom Seccomp profile by setting it to RuntimeDefault. |
+| cron.activeDeadlineSeconds | int | `60` | Specify the max execution time of a cron pod. |
+| cron.affinity | object | `{}` | Affinity for pod assignment. Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity Note: podAffinityPreset, podAntiAffinityPreset, and nodeAffinityPreset will be ignored when it's set. |
+| cron.concurrencyPolicy | string | `"Forbid"` | It specifies how to treat concurrent executions of a job that is created by this CronJob. The spec may specify only one of the following concurrency policies: "Allow", "Forbid", "Replace". |
+| cron.containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Enable container privileged escalation. |
+| cron.containerSecurityContext.capabilities | object | `{"drop":["ALL"]}` | Security capabilities for container. |
+| cron.containerSecurityContext.enabled | bool | `true` | Enable security context. |
+| cron.containerSecurityContext.readOnlyRootFilesystem | bool | `true` | Mounts the container's root filesystem as read-only. |
+| cron.containerSecurityContext.runAsGroup | int | `123` | Process group id. |
+| cron.containerSecurityContext.runAsNonRoot | bool | `true` | Run container as a user. |
+| cron.containerSecurityContext.runAsUser | int | `123` | Process user id. |
+| cron.containerSecurityContext.seccompProfile.type | string | `"RuntimeDefault"` | Disallow custom Seccomp profile by setting it to RuntimeDefault. |
+| cron.enabled | bool | `true` | Enable cron job. |
+| cron.extraEnvVars | list | `[]` | Array with extra environment variables to add to cron container.  extraEnvVars:   - name: FOO     value: "bar"  |
+| cron.extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts. |
+| cron.extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
+| cron.failedJobsHistoryLimit | int | `1` | These fields specify how many failed jobs should be kept. Setting a limit to 0 corresponds to keeping none of the jobs after they finish. |
+| cron.image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved             digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |
+| cron.image.registry | string | `""` | Container registry address. This setting has higher precedence than global.registry. |
+| cron.image.repository | string | `"bmi/opendesk/components/platform-development/images/opendesk-element-syncadmins"` | Container repository string. |
+| cron.image.tag | string | `"1.0.3@sha256:1dea24d5f65a6f9ac63b402c772dd81dcd07a847d24845901c8a039461043097"` | Define image tag. |
+| cron.imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
+| cron.lifecycleHooks | object | `{}` | Lifecycle to automate configuration before or after startup |
+| cron.nodeSelector | object | `{}` | Node labels for pod assignment. Ref: https://kubernetes.io/docs/user-guide/node-selection/ |
+| cron.podSecurityContext.enabled | bool | `true` | Enable security context. |
+| cron.podSecurityContext.fsGroup | int | `65532` | If specified, all processes of the container are also part of the supplementary group. |
+| cron.podSecurityContext.fsGroupChangePolicy | string | `"Always"` | Change ownership and permission of the volume before being exposed inside a Pod. |
+| cron.resources.limits.cpu | int | `1` | The max amount of CPUs to consume. |
+| cron.resources.limits.memory | string | `"50Mi"` | The max amount of RAM to consume. |
+| cron.resources.requests.cpu | string | `"50m"` | The amount of CPUs which has to be available on the scheduled node. |
+| cron.resources.requests.memory | string | `"50Mi"` | The amount of RAM which has to be available on the scheduled node. |
+| cron.restartPolicy | string | `"Never"` | Container restart policy. |
+| cron.schedule | string | `"*/5 * * * *"` | Cron schedule. |
+| cron.successfulJobsHistoryLimit | int | `0` | These fields specify how many successful jobs should be kept. Setting a limit to 0 corresponds to keeping none of the jobs after they finish. |
+| cron.terminationGracePeriodSeconds | int | `30` | In seconds, time the given to the pod needs to terminate gracefully. Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods |
+| cron.tolerations | list | `[]` | Tolerations for pod assignment. Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/ |
+| cron.topologySpreadConstraints | list | `[]` | Topology spread constraints rely on node labels to identify the topology domain(s) that each Node is in. Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/  topologySpreadConstraints:   - maxSkew: 1     topologyKey: failure-domain.beta.kubernetes.io/zone     whenUnsatisfiable: DoNotSchedule |
 | extraEnvVars | list | `[]` | Array with extra environment variables to add to containers.  extraEnvVars:   - name: FOO     value: "bar"  |
 | extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts. |
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
@@ -65,7 +133,7 @@ helm install my-release --version 5.0.0 opendesk-element/opendesk-synapse-admin
 | image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest cached             locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the resolved             digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |
 | image.registry | string | `""` | Container registry address. This setting has higher precedence than global.registry. |
 | image.repository | string | `"zendis/opendesk-enterprise/components/supplier/element/images-mirror/synapse_admin"` | Container repository string. |
-| image.tag | string | `"v16.66.0@sha256:3fd816abc0e702ea5d6a09aca621a099bff7466430b9b9f149070a4971cc0bf0"` | Define image tag. |
+| image.tag | string | `"v16.105.4@sha256:ad5fc0484715ff3ee0d00837b66241647ced77af05396661ca552847d12babb6"` | Define image tag. |
 | imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | ingress.annotations | object | `{}` | Define custom ingress annotations.  annotations:   nginx.ingress.kubernetes.io/rewrite-target: /  |
 | ingress.enabled | bool | `true` | Enable create of Ingress. |
