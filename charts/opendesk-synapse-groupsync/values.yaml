@@ -43,6 +43,9 @@ configuration:
   # -- Appservice Homeserver Token for groupsync
   hsToken: ""
 
+  # -- Set to true to only show what would be done instead of actually changing the database
+  dryRun: false
+
   # -- Appservice id for groupsync
   id: "gps"
 
@@ -58,6 +61,9 @@ configuration:
 
   # -- Key where Group Sync registration is stored
   registrationSecretKey: "app-service-gps.yaml"
+
+  # -- Set to true to only run once (e.g. for debugging)
+  runOnce: false
 
   # -- matrix username of groupsyncbot
   username: "groupsyncbot"

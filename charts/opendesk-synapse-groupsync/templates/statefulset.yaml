@@ -76,8 +76,12 @@ spec:
             - "/data/config.yaml"
             - "-r"
             - "/data/registration.yaml"
+            {{- if .Values.configuration.dryRun }}
             - "--dry-run"
+            {{- end }}
+            {{- if .Values.configuration.runOnce }}
             - "--once"
+            {{- end }}
           env:
             - name: "NODE_OPTIONS"
               value: "--max-old-space-size=1000"
