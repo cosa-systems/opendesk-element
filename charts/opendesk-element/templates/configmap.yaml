@@ -69,8 +69,8 @@ data:
             "fallbackICEServerAllowed": false
         },
         "default_theme": "light",
-        {{- if .Values.theme.texts.productName }}
-        "brand": {{ printf "%s Collaboration" .Values.theme.texts.productName | quote }},
+        {{- if .Values.theme.title }}
+        "brand": {{ printf "%s Collaboration" .Values.theme.title | quote }},
         {{- end }}
         {{- if .Values.theme.imagery.logoHeaderSvg }}
         "branding": {

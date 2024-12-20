@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
+# SPDX-License-Identifier: Apache-2.0
+---
+# The global properties are used to configure multiple charts at once.
+global:
+  # -- The Top-Level-Domain (TLD) name which is used in f.e. in Ingress component.
+  domain: "example.com"
+
+  # Define the Subdomain for components used in f.e. in Ingress component.
+  hosts:
+    # -- Subdomain for element, results in "https://{{ element }}.{{ domain }}".
+    element: "element"
+    # -- Subdomain for synapse, results in "https://{{ synapse }}.{{ domain }}".
+    synapse: "synapse"
+    # -- Subdomain for synapse admin, results in "https://{{ synapse-admin }}.{{ domain}}"
+    synapseAdmin: "synapse-admin"
+    # -- Subdomain for adminbot, results in "https://{{ adminbot }}.{{ domain}}"
+    adminBot: "adminbot"
+
+  # -- Container registry address.
+  registry: "registry.opencode.de"
+
+  # -- Credentials to fetch images from private registry
+  # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+  #
+  # imagePullSecrets:
+  #   - "docker-registry"
+  #
+  imagePullSecrets: []
+
+tags:
+  # -- Whether to deploy enterprise components.
+  enterprise: false
+
+# -- All available config options can be found in the subchart opendesk-element.
+opendesk-element: {}
+
+# -- All available config options can be found in the subchart opendesk-matrix-user-verification-service.
+opendesk-matrix-user-verification-service: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-create-account.
+opendesk-matrix-user-verification-service-bootstrap: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse.
+opendesk-synapse: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-create-account.
+matrix-neodatefix-bot-bootstrap: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-web.
+opendesk-synapse-web: {}
+
+# -- All available config options can be found in the subchart opendesk-well-known.
+opendesk-well-known: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-admin.
+opendesk-synapse-admin: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-adminbot-web.
+opendesk-synapse-adminbot-web: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-create-account.
+opendesk-synapse-adminbot-bootstrap: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-create-account.
+opendesk-synapse-auditbot-bootstrap: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-groupsync.
+opendesk-synapse-groupsync: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-pipe.
+opendesk-synapse-adminbot-pipe: {}
+
+# -- All available config options can be found in the subchart opendesk-synapse-pipe.
+opendesk-synapse-auditbot-pipe: {}
+...
