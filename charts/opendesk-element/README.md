@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlic
 SPDX-FileCopyrightText: 2023 Bundesministerium des Innern und für Heimat, PG ZenDiS "Projektgruppe für Aufbau ZenDiS"
 SPDX-License-Identifier: Apache-2.0
 -->
-# opendesk-element-web
+# opendesk-element
 
 Deploy Element Web.
 
@@ -14,13 +14,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 5.0.1 opendesk-element/opendesk-element-web
+helm install my-release --version 6.0.0 opendesk-element/opendesk-element
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 5.0.1 opendesk-element/opendesk-element-web
+helm install my-release --version 6.0.0 opendesk-element/opendesk-element
 ```
 
 ## Requirements
@@ -116,9 +116,10 @@ helm install my-release --version 5.0.1 opendesk-element/opendesk-element-web
 | startupProbe.successThreshold | int | `1` | Number of successful executions after failed ones until container is marked healthy. |
 | startupProbe.timeoutSeconds | int | `1` | Timeout for command return. |
 | terminationGracePeriodSeconds | int | `30` | In seconds, time the given to the pod needs to terminate gracefully. Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods |
-| theme.colors | object | `{}` |  |
-| theme.imagery | object | `{}` |  |
-| theme.texts | object | `{}` |  |
+| theme.colors | object | `{}` | Color settings. |
+| theme.imagery | object | `{}` | Images. |
+| theme.texts | object | `{}` | Text settings. |
+| theme.title | string | `"Chat | openDesk"` | The HTML title also used for the browser tab name. |
 | tolerations | list | `[]` | Tolerations for pod assignment Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/ |
 | topologySpreadConstraints | list | `[]` | Topology spread constraints rely on node labels to identify the topology domain(s) that each Node is in Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/  topologySpreadConstraints:   - maxSkew: 1     topologyKey: failure-domain.beta.kubernetes.io/zone     whenUnsatisfiable: DoNotSchedule |
 | updateStrategy.rollingUpdate.maxSurge | int | `2` | Specifies the maximum number of Pods that can be created over the desired number of Pods. |

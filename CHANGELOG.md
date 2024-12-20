@@ -1,3 +1,15 @@
+# [6.0.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v5.0.1...v6.0.0) (2024-12-20)
+
+
+### Features
+
+* Support for explicitly set HTLM title ([458f8dc](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/458f8dc1e8a641618a99be36499befe34c5dd2bd))
+
+
+### BREAKING CHANGES
+
+* Rename `opendesk-element-web` to `opendesk-element` and append `-umbrella` to the Umbrella chart
+
 ## [5.0.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v5.0.0...v5.0.1) (2024-11-25)
 
 

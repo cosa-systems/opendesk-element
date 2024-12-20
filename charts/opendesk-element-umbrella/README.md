@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2024 Zentrum für Digitale Souveränität der Öffentlichen Verwaltung (ZenDiS) GmbH
 SPDX-License-Identifier: Apache-2.0
 -->
-# opendesk-element
+# opendesk-element-umbrella
 
 Deploy all Element Components
 
@@ -13,20 +13,20 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 5.0.1 opendesk-element/opendesk-element
+helm install my-release --version 6.0.0 opendesk-element/opendesk-element-umbrella
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 5.0.1 opendesk-element/opendesk-element
+helm install my-release --version 6.0.0 opendesk-element/opendesk-element-umbrella
 ```
 
 ## Requirements
 
 | Repository | Name | Version |
 |------------|------|---------|
-| file://../opendesk-element-web | opendesk-element-web | x.x.x |
+| file://../opendesk-element | opendesk-element | x.x.x |
 | file://../opendesk-matrix-user-verification-service | opendesk-matrix-user-verification-service | x.x.x |
 | file://../opendesk-synapse-admin | opendesk-synapse-admin | x.x.x |
 | file://../opendesk-synapse-adminbot-web | opendesk-synapse-adminbot-web | x.x.x |
