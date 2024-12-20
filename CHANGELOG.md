@@ -1,3 +1,10 @@
+## [6.0.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.0.0...v6.0.1) (2024-12-20)
+
+
+### Bug Fixes
+
+* Remove hardcoded `Collaboration` from title ([62d2ab9](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/62d2ab996f2ccad59eeb3f7c21f5fd3ad032430d))
+
 # [6.0.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v5.0.1...v6.0.0) (2024-12-20)
 
 
