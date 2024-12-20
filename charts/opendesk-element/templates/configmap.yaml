@@ -70,7 +70,7 @@ data:
         },
         "default_theme": "light",
         {{- if .Values.theme.title }}
-        "brand": {{ printf "%s Collaboration" .Values.theme.title | quote }},
+        "brand": {{ .Values.theme.title | quote }},
         {{- end }}
         {{- if .Values.theme.imagery.logoHeaderSvg }}
         "branding": {
