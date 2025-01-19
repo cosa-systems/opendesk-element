@@ -1,3 +1,10 @@
+## [6.0.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.0.1...v6.0.2) (2025-01-19)
+
+
+### Bug Fixes
+
+* **opendesk-synapse:** Streamline indent in `secret.yaml` ([629ec0c](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/629ec0c682968e13be70e2b0f6234bd7ecad4291))
+
 ## [6.0.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.0.0...v6.0.1) (2024-12-20)
 
 
