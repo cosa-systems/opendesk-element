@@ -171,6 +171,11 @@ data:
     allow_public_rooms_without_auth: false
     allow_public_rooms_over_federation: false
 
+    federation_domain_whitelist:
+    {{- range .Values.federation.domainAllowList }}
+      - {{ . | quote }}
+    {{- end }}
+
     sso:
       client_whitelist:
         - https://{{ .Values.global.hosts.element }}.{{ .Values.global.domain }}
@@ -200,7 +205,6 @@ data:
     password_config:
       enabled: true
       localdb_enabled: true
-
 
     {{- if .Values.configuration.homeserver.turn.enabled }}
     turn_uris:

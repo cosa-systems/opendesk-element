@@ -316,6 +316,11 @@ federation:
   # -- Enable matrix federation service and ingress.
   enabled: true
 
+  # -- Allow list for domains of Matrix homeservers to federate with.
+  #
+  # Ref.: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html#federation_domain_whitelist
+  domainAllowList: []
+
   # Define and create Kubernetes Ingress.
   #
   # Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/
