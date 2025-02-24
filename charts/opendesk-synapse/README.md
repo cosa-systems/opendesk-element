@@ -14,13 +14,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 6.0.2 opendesk-element/opendesk-synapse
+helm install my-release --version 6.1.0 opendesk-element/opendesk-synapse
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 6.0.2 opendesk-element/opendesk-synapse
+helm install my-release --version 6.1.0 opendesk-element/opendesk-synapse
 ```
 
 ## Requirements
@@ -104,6 +104,7 @@ helm install my-release --version 6.0.2 opendesk-element/opendesk-synapse
 | extraEnvVars | list | `[]` | Array with extra environment variables to add to containers.  extraEnvVars:   - name: FOO     value: "bar"  |
 | extraVolumeMounts | list | `[]` | Optionally specify extra list of additional volumeMounts. |
 | extraVolumes | list | `[]` | Optionally specify extra list of additional volumes |
+| federation.domainAllowList | list | `[]` | Allow list for domains of Matrix homeservers to federate with.  Ref.: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html#federation_domain_whitelist |
 | federation.enabled | bool | `true` | Enable matrix federation service and ingress. |
 | federation.ingress.annotations | object | `{}` | Define custom ingress annotations.  annotations:   nginx.ingress.kubernetes.io/rewrite-target: /  |
 | federation.ingress.enabled | bool | `true` | Enable creation of Ingress. |

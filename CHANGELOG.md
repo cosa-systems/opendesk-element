@@ -1,3 +1,10 @@
+# [6.1.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.0.2...v6.1.0) (2025-02-24)
+
+
+### Features
+
+* Support for `domainAllowList` on federation configuration ([4563fcd](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/4563fcdf707df3f9331becf0e6546d74678e3ba5))
+
 ## [6.0.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.0.1...v6.0.2) (2025-01-19)
 
 
