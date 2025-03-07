@@ -81,6 +81,14 @@ spec:
           image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.imagePullPolicy }}
           env:
+          {{- /*
+            https://github.com/nginxinc/docker-nginx/blob/1.26.1/entrypoint/20-envsubst-on-templates.sh#L31-L45
+            If the pod runs with GID of 0. This makes $output_dir to appear writable to sh, however
+            due to running with a read-only FS the actual writing later fails. We short circuit this by using an
+            invalid template directory and so templating as a whole is skipped by the script
+          */}}
+          - name: NGINX_ENVSUBST_TEMPLATE_DIR
+            value: /non-existant-so-that-this-works-with-read-only-root-filesystem
           {{- with .Values.extraEnvVars }}
             {{- . | toYaml | nindent 12 }}
           {{- end }}
