@@ -1,3 +1,10 @@
+## [6.1.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.0...v6.1.1) (2025-03-07)
+
+
+### Bug Fixes
+
+* **element:** Make ElementWeb work with ReadOnly Filesystem ([a9e94e7](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/a9e94e7861d32dc6f4dc0cb705f6ea8cdeafa3fc))
+
 # [6.1.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.0.2...v6.1.0) (2025-02-24)
 
 

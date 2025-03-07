@@ -18,5 +18,5 @@ name: "opendesk-matrix-user-verification-service"
 sources:
   - "https://gitlab.souvap-univention.de/souvap/tooling/charts/sovereign-workplace-element"
 type: "application"
-version: "6.1.0"
+version: "6.1.1"
 ...
