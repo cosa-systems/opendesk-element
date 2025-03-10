@@ -73,6 +73,79 @@ spec:
       {{- if .Values.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
+      initContainers:
+      {{- /* We copy the modules to a mount path to be able to have a read-write /tmp directory for the init container* */}}
+        - name: "copy-modules"
+          command:
+          - cp
+          - -r
+          - /tmp/element-web-modules
+          - /mnt/tmp/element-web-modules
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          env:
+          {{- with .Values.extraEnvVars }}
+            {{- . | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.resources }}
+          resources: {{- include "common.tplvalues.render" (dict "value" .Values.resources "context" $) | nindent 12 }}
+          {{- end }}
+          {{- if .Values.lifecycleHooks }}
+          lifecycle: {{- include "common.tplvalues.render" (dict "value" .Values.lifecycleHooks "context" $) | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: "tmp"
+              mountPath: "/mnt/tmp"
+      {{- /* We run the element-web image entrypoint to fill-in config.json when required */}}
+        - name: "init-element"
+          command:
+          - /bin/sh
+          - -c
+          - |
+            /docker-entrypoint.sh nginx -t;
+            cat /tmp/element-web-config/config.json
+            cp /tmp/element-web-config/config.json /tmp-app/config.json
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          env:
+          {{- with .Values.extraEnvVars }}
+            {{- . | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.resources }}
+          resources: {{- include "common.tplvalues.render" (dict "value" .Values.resources "context" $) | nindent 12 }}
+          {{- end }}
+          {{- if .Values.lifecycleHooks }}
+          lifecycle: {{- include "common.tplvalues.render" (dict "value" .Values.lifecycleHooks "context" $) | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: "config"
+              mountPath: "/app/config.json"
+              subPath: "config.json"
+              readOnly: false
+            - name: "config"
+              mountPath: "/app/custom-home.html"
+              subPath: "custom-home.html"
+              readOnly: true
+            - name: "config"
+              mountPath: "/app/custom-translations.json"
+              subPath: "custom-translations.json"
+              readOnly: true
+            - name: "nginx-config"
+              mountPath: "/etc/nginx/nginx.conf"
+              subPath: "nginx.conf"
+              readOnly: false
+            - name: "conf-d"
+              mountPath: "/etc/nginx/conf.d"
+            - name: "tmp"
+              mountPath: "/tmp"
+            - name: "tmp-app"
+              mountPath: "/tmp-app"
       containers:
         - name: "element"
           {{- if .Values.containerSecurityContext.enabled }}
@@ -135,7 +208,7 @@ spec:
           lifecycle: {{- include "common.tplvalues.render" (dict "value" .Values.lifecycleHooks "context" $) | nindent 12 }}
           {{- end }}
           volumeMounts:
-            - name: "config"
+            - name: "tmp-app"
               mountPath: "/app/config.json"
               subPath: "config.json"
               readOnly: true
@@ -165,6 +238,12 @@ spec:
           configMap:
             name: "{{ include "common.names.fullname" . }}-nginx"
             defaultMode: 420
+        - name: "conf-d"
+          emptyDir:
+            medium: "Memory"
+        - name: "tmp-app"
+          emptyDir:
+            medium: "Memory"
         - name: "tmp"
           emptyDir:
             medium: "Memory"
