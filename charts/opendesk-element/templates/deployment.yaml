@@ -108,6 +108,7 @@ spec:
             /docker-entrypoint.sh nginx -t;
             cat /tmp/element-web-config/config.json
             cp /tmp/element-web-config/config.json /tmp-app/config.json
+            cp -r /tmp/element-web-modules /tmp-app/modules
           {{- if .Values.containerSecurityContext.enabled }}
           securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
           {{- end }}
@@ -211,6 +212,10 @@ spec:
             - name: "tmp-app"
               mountPath: "/app/config.json"
               subPath: "config.json"
+              readOnly: true
+            - name: "tmp-app"
+              mountPath: "/app/modules"
+              subPath: "modules"
               readOnly: true
             - name: "config"
               mountPath: "/app/custom-home.html"
