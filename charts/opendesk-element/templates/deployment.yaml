@@ -141,8 +141,6 @@ spec:
               mountPath: "/etc/nginx/nginx.conf"
               subPath: "nginx.conf"
               readOnly: false
-            - name: "conf-d"
-              mountPath: "/etc/nginx/conf.d"
             - name: "tmp"
               mountPath: "/tmp"
             - name: "tmp-app"
@@ -243,9 +241,6 @@ spec:
           configMap:
             name: "{{ include "common.names.fullname" . }}-nginx"
             defaultMode: 420
-        - name: "conf-d"
-          emptyDir:
-            medium: "Memory"
         - name: "tmp-app"
           emptyDir:
             medium: "Memory"
