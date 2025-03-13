@@ -1,3 +1,12 @@
+## [6.1.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.1...v6.1.2) (2025-03-13)
+
+
+### Bug Fixes
+
+* **element:** Configure config.json in a initContainer ([e8b8eaa](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/e8b8eaa93af9093a15f4dd9b3ea3c21e09db3953))
+* **element:** Copy modules to /app/modules ([e599293](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/e5992930449ee51dad00f9cf56cfd8891662b465))
+* **element:** Remove conf-d temp volume ([826d206](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/826d2067fae33cfe8d66a81e17e65bde508e9bfd))
+
 ## [6.1.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.0...v6.1.1) (2025-03-07)
 
 
