@@ -170,6 +170,8 @@ data:
     limit_profile_requests_to_users_who_share_rooms: false
     allow_public_rooms_without_auth: false
     allow_public_rooms_over_federation: false
+    room_list_publication_rules:
+      - "action": "allow"
 
     federation_domain_whitelist:
     {{- range .Values.federation.domainAllowList }}
