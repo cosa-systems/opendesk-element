@@ -1,3 +1,10 @@
+## [6.1.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.2...v6.1.3) (2025-03-27)
+
+
+### Bug Fixes
+
+* **synapse:** Explicitly set previous default `room_list_publication_rules` ([5f56ede](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/5f56ede90388235a1910c439ab50148f9e55eb65))
+
 ## [6.1.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.1...v6.1.2) (2025-03-13)
 
 
