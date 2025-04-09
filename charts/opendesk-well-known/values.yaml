@@ -162,7 +162,7 @@ ingress:
   #
   # Ref.: https://kubernetes.io/docs/concepts/services-networking/ingress/#path-types
   #
-  pathType: "Prefix"
+  pathType: "ImplementationSpecific"
 
 
   # -- The Ingress controller class name.
