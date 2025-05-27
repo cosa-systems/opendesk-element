@@ -1,3 +1,10 @@
+## [6.1.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.3...v6.1.4) (2025-05-27)
+
+
+### Bug Fixes
+
+* **opendesk-well-known:** Update ingress pathType to ImplementationSpecific ([2b970c2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/2b970c2d1c8462ac73bce39259c7a083e7868d01))
+
 ## [6.1.3](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.2...v6.1.3) (2025-03-27)
 
 
