@@ -218,13 +218,6 @@ livenessProbe:
   # -- Timeout for command return.
   timeoutSeconds: 1
 
-# Database persistence settings.
-persistence:
-  # Temporary directory.
-  temporaryDirectory:
-    # -- Size limit of emptyDir volume.
-    size: "50Mi"
-
 # -- Pod Annotations.
 # Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
 podAnnotations: {}
