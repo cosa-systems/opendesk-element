@@ -8,7 +8,7 @@ annotations:
 apiVersion: "v2"
 dependencies:
   - name: "common"
-    version: "^2.x.x"
+    version: "2.29.1"
     repository: "oci://registry.opencode.de/bmi/opendesk/components/external/charts/bitnami-charts"
 description: "This helm chart contains a bootstrap job for the setup of a technical admin user in a Synapse"
 name: "opendesk-synapse-create-account"
