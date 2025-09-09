@@ -20,7 +20,7 @@ helm install my-release opendesk-element/opendesk-synapse-create-account
 
 | Repository | Name | Version |
 |------------|------|---------|
-| oci://registry.opencode.de/bmi/opendesk/components/external/charts/bitnami-charts | common | ^2.x.x |
+| oci://registry.opencode.de/bmi/opendesk/components/external/charts/bitnami-charts | common | 2.29.1 |
 
 ## Values
 

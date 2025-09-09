@@ -1,3 +1,10 @@
+## [6.1.6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.5...v6.1.6) (2025-09-09)
+
+
+### Bug Fixes
+
+* **charts:** Pin depencency version ([07a49a1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/07a49a181748b8e8b12bb8acdf32ad1e0674567a))
+
 ## [6.1.5](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.4...v6.1.5) (2025-09-09)
 
 
