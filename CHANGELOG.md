@@ -1,3 +1,10 @@
+## [6.1.5](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.4...v6.1.5) (2025-09-09)
+
+
+### Bug Fixes
+
+* **element-web:** Update init job regarding modules path ([a2de886](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/a2de886e8f2974d56475575e5f6e0a8691840d3c))
+
 ## [6.1.4](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.3...v6.1.4) (2025-05-27)
 
 
