@@ -79,7 +79,7 @@ spec:
           command:
           - cp
           - -r
-          - /tmp/element-web-modules
+          - /modules
           - /mnt/tmp/element-web-modules
           {{- if .Values.containerSecurityContext.enabled }}
           securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
@@ -108,7 +108,7 @@ spec:
             /docker-entrypoint.sh nginx -t;
             cat /tmp/element-web-config/config.json
             cp /tmp/element-web-config/config.json /tmp-app/config.json
-            cp -r /tmp/element-web-modules /tmp-app/modules
+            cp -r /modules /tmp-app/modules
           {{- if .Values.containerSecurityContext.enabled }}
           securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
           {{- end }}
