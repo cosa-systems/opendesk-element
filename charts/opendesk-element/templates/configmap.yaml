@@ -63,7 +63,9 @@ data:
             "UIFeature.passwordReset": false,
             "UIFeature.deactivate": false,
             "UIFeature.advancedEncryption": false,
-            "UIFeature.roomHistorySettings": false,
+            "UIFeature.roomHistorySettings": true,
+            "UIFeature.allowCreatingPublicRooms": true,
+            "UIFeature.allowCreatingPublicSpaces": false,
             "MessageComposerInput.showStickersButton": false,
             "breadcrumbs": false,
             "fallbackICEServerAllowed": false
