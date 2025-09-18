@@ -227,6 +227,10 @@ configuration:
       # -- How long generated TURN credentials last.
       userLifetime: "1h"
 
+    # Set the default room version
+    # Ref.: https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html#default_room_version
+    default_room_version: ~
+
     # Settings for the guest module.
     # Ref.: https://github.com/nordeck/element-web-modules/tree/main/packages/synapse-guest-module
     guestModule:

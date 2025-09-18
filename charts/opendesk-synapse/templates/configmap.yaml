@@ -170,9 +170,12 @@ data:
     limit_profile_requests_to_users_who_share_rooms: false
     allow_public_rooms_without_auth: false
     allow_public_rooms_over_federation: false
-    default_room_version: "12"
     room_list_publication_rules:
       - "action": "allow"
+
+    {{- if .Values.configuration.homeserver.defaultRoomVersion }}
+    default_room_version: {{ .Values.configuration.homeserver.defaultRoomVersion | quote }}
+    {{- end }}
 
     federation_domain_whitelist:
     {{- range .Values.federation.domainAllowList }}
