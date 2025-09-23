@@ -14,13 +14,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 6.1.6 opendesk-element/opendesk-element
+helm install my-release --version 6.1.7 opendesk-element/opendesk-element
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 6.1.6 opendesk-element/opendesk-element
+helm install my-release --version 6.1.7 opendesk-element/opendesk-element
 ```
 
 ## Requirements
@@ -83,7 +83,6 @@ helm install my-release --version 6.1.6 opendesk-element/opendesk-element
 | livenessProbe.timeoutSeconds | int | `1` | Timeout for command return. |
 | nameOverride | string | `""` | String to partially override release name. |
 | nodeSelector | object | `{}` | Node labels for pod assignment Ref: https://kubernetes.io/docs/user-guide/node-selection/ |
-| persistence.temporaryDirectory.size | string | `"50Mi"` | Size limit of emptyDir volume. |
 | podAnnotations | object | `{}` | Pod Annotations. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/ |
 | podLabels | object | `{}` | Pod Labels. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/ |
 | podSecurityContext.enabled | bool | `true` | Enable security context. |

@@ -14,13 +14,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 6.1.6 opendesk-element/opendesk-synapse
+helm install my-release --version 6.1.7 opendesk-element/opendesk-synapse
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 6.1.6 opendesk-element/opendesk-synapse
+helm install my-release --version 6.1.7 opendesk-element/opendesk-synapse
 ```
 
 ## Requirements
@@ -61,6 +61,7 @@ helm install my-release --version 6.1.6 opendesk-element/opendesk-synapse
 | configuration.database.user | string | `"matrix_user"` | External database user. |
 | configuration.homeserver.appServiceConfigs | list | `[]` | A list of app service registration files that should be enabled in the homeserver Ref.: https://matrix-org.github.io/synapse/latest/application_services.html |
 | configuration.homeserver.baseUrl | string | `""` | URL of synapse deployment. As default the url of synapse will be used. |
+| configuration.homeserver.default_room_version | string | `nil` |  |
 | configuration.homeserver.guestModule.configuration | object | `{"display_name_suffix":" (Gast)"}` | Configurations for the guest module. https://github.com/nordeck/element-web-modules/tree/main/packages/synapse-guest-module#module-configuration |
 | configuration.homeserver.guestModule.enabled | bool | `false` | Enable the guest module. |
 | configuration.homeserver.guestModule.image.imagePullPolicy | string | `"IfNotPresent"` | Define an ImagePullPolicy.  Ref.: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy  "IfNotPresent" => The image is pulled only if it is not already present locally. "Always" => Every time the kubelet launches a container, the kubelet queries the container image registry to             resolve the name to an image digest. If the kubelet has a container image with that exact digest             cached locally, the kubelet uses its cached image; otherwise, the kubelet pulls the image with the             resolved digest, and uses that image to launch the container. "Never" => The kubelet does not try fetching the image. If the image is somehow already present locally, the            kubelet attempts to start the container; otherwise, startup fails  |

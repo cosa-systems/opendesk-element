@@ -1,3 +1,13 @@
+## [6.1.7](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.6...v6.1.7) (2025-09-23)
+
+
+### Bug Fixes
+
+* Apply new UIFeature settings ([aa60975](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/aa609752138239d1d584810328dd51e70365a824))
+* **element:** Element Web Pro does not use nginx anymore ([aac3e29](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/aac3e299515cedd8f43d1e2b94d51d94a229bb12))
+* **synapse:** Set `default_room_version` to `12` (Synapse default is currently still `10`) ([03fc55f](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/03fc55f9f933d9dda5d7ad6bfe5e8564afb7fc79))
+* **synapse:** Support for templating `defaultRoomVersion` ([ba5fe60](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/ba5fe60390a71d8e188b1c965023ac49b01a4444))
+
 ## [6.1.6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.5...v6.1.6) (2025-09-09)
 
 
