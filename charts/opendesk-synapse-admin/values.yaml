@@ -308,6 +308,10 @@ cron:
   # Ref: https://kubernetes.io/docs/user-guide/node-selection/
   nodeSelector: {}
 
+  # -- Pod Annotations.
+  # Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+  podAnnotations: {}
+
   # Pod Security Context.
   # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
   podSecurityContext:

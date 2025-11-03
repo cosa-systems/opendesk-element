@@ -19,6 +19,9 @@ spec:
   ttlSecondsAfterFinished: {{ .Values.cleanup.deletePodsOnSuccessTimeout }}
   {{- end }}
   template:
+    metadata:
+      annotations:
+        {{- .Values.podAnnotations | toYaml | nindent 8 }}
     spec:
       {{- if or .Values.global.imagePullSecrets .Values.imagePullSecrets }}
       imagePullSecrets:

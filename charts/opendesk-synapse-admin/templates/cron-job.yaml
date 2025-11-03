@@ -40,6 +40,9 @@ spec:
             {{- if .Values.additionalAnnotations }}
             {{- include "common.tplvalues.render" ( dict "value" .Values.additionalAnnotations "context" . ) | nindent 12 }}
             {{- end }}
+            {{- with .Values.cron.podAnnotations }}
+            {{- . | toYaml | nindent 12 }}
+            {{- end }}
         spec:
           {{- if or .Values.cron.imagePullSecrets .Values.global.imagePullSecrets }}
           imagePullSecrets:

@@ -33,6 +33,10 @@ nameOverride: ""
 # -- Provide a name to substitute for the full names of resources.
 fullnameOverride: ""
 
+# -- Pod Annotations.
+# Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
+podAnnotations: {}
+
 # -- Credentials to fetch images from private registry
 # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
 #
