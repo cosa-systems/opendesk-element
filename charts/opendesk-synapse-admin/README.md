@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 6.1.7 opendesk-element/opendesk-synapse-admin
+helm install my-release --version 6.1.8 opendesk-element/opendesk-synapse-admin
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 6.1.7 opendesk-element/opendesk-synapse-admin
+helm install my-release --version 6.1.8 opendesk-element/opendesk-synapse-admin
 ```
 
 ## Requirements
@@ -106,6 +106,7 @@ helm install my-release --version 6.1.7 opendesk-element/opendesk-synapse-admin
 | cron.imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | cron.lifecycleHooks | object | `{}` | Lifecycle to automate configuration before or after startup |
 | cron.nodeSelector | object | `{}` | Node labels for pod assignment. Ref: https://kubernetes.io/docs/user-guide/node-selection/ |
+| cron.podAnnotations | object | `{}` | Pod Annotations. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/ |
 | cron.podSecurityContext.enabled | bool | `true` | Enable security context. |
 | cron.podSecurityContext.fsGroup | int | `65532` | If specified, all processes of the container are also part of the supplementary group. |
 | cron.podSecurityContext.fsGroupChangePolicy | string | `"Always"` | Change ownership and permission of the volume before being exposed inside a Pod. |

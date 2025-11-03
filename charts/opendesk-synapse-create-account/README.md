@@ -55,6 +55,7 @@ helm install my-release opendesk-element/opendesk-synapse-create-account
 | image.tag | string | `"1.27.4"` | Overrides the image tag whose default is the chart appVersion. Has no effect if digest is used! |
 | imagePullSecrets | list | `[]` | Credentials to fetch images from private registry Ref: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/  imagePullSecrets:   - "docker-registry"  |
 | nameOverride | string | `""` | String to partially override release name. |
+| podAnnotations | object | `{}` | Pod Annotations. Ref: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/ |
 | resources.limits.cpu | int | `1` | The max amount of CPUs to consume. |
 | resources.limits.memory | string | `"1Gi"` | The max amount of RAM to consume. |
 | resources.requests.cpu | string | `"500m"` | The amount of CPUs which has to be available on the scheduled node. |

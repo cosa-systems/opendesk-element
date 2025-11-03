@@ -1,3 +1,10 @@
+## [6.1.8](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.7...v6.1.8) (2025-11-03)
+
+
+### Bug Fixes
+
+* **opendesk-synapse:** Add pod annotation support for all jobs ([8e4b883](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/8e4b8835ce122eb3ffc1ce5914903b8c204ae77d))
+
 ## [6.1.7](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.6...v6.1.7) (2025-09-23)
 
 
