@@ -1,3 +1,10 @@
+## [6.1.9](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.8...v6.1.9) (2025-12-17)
+
+
+### Bug Fixes
+
+* **element-web:** Update mount points for custom resources to match new Element release ([1536ac0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/1536ac0c1997929425a4b5a4eb5108ba98e07003))
+
 ## [6.1.8](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.7...v6.1.8) (2025-11-03)
 
 
