@@ -54,7 +54,7 @@ data:
         },
         "setting_defaults": {
             "UIFeature.feedback": false,
-            "UIFeature.advancedSettings": false,
+            "UIFeature.advancedSettings": true,
             "UIFeature.shareQrCode": false,
             "UIFeature.shareSocial": false,
             "UIFeature.identityServer": false,
