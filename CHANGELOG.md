@@ -1,3 +1,10 @@
+## [6.1.10](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.9...v6.1.10) (2026-03-04)
+
+
+### Bug Fixes
+
+* Set `UIFeature.advancedSettings` to `true` by default ([4fdcb75](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/4fdcb755153b13d2972802ec0b1428942aaaa88d))
+
 ## [6.1.9](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.8...v6.1.9) (2025-12-17)
 
 
