@@ -54,6 +54,12 @@ configuration:
   # -- An optional user ID to show in the custom home page.
   welcomeUserId: ""
 
+  # -- Default text for "Welcome"
+  welcomeText: "Willkommen"
+
+  # -- Default text for "Open meeting planner"
+  welcomeLinktextToPlanner: "Terminplaner öffnen"
+
   # -- Toggle end-to-end encryption support in element, users would still need to enable it on their account.
   # Ensure that is aligned with `configuration.e2ee.forceDisable` of the `opendesk-well-known` deployment.
   endToEndEncryption: true

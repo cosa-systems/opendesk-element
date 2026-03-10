@@ -118,8 +118,8 @@ data:
     {{- if .Values.theme.imagery.logoPortalBackgroundSvg }}
     <img width="300px" src="data:image/svg+xml;base64,{{ .Values.theme.imagery.logoPortalBackgroundSvg | b64enc }}">
     {{- end }}
-    <h1>Willkommen</h1>
-    <a class="mx_AccessibleButton mx_AccessibleButton_hasKind mx_AccessibleButton_kind_primary" href="./#/user/{{ .Values.configuration.welcomeUserId }}?action=chat">Terminplaner öffnen</a>
+    <h1>{{ .Values.configuration.welcomeText }}</h1>
+    <a class="mx_AccessibleButton mx_AccessibleButton_hasKind mx_AccessibleButton_kind_primary" href="./#/user/{{ .Values.configuration.welcomeUserId }}?action=chat">{{ .Values.configuration.welcomeLinktextToPlanner }}</a>
   custom-translations.json: |-
     {
       "power_level|default": {
