@@ -1,3 +1,10 @@
+## [6.1.11](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.10...v6.1.11) (2026-03-10)
+
+
+### Bug Fixes
+
+* Template the welcome text with non breaking defaults ([146fa4c](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/146fa4c5e1379998a9862a28cca813a6287b8c43))
+
 ## [6.1.10](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.9...v6.1.10) (2026-03-04)
 
 

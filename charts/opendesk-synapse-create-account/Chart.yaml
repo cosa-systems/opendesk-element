@@ -13,7 +13,7 @@ dependencies:
 description: "This helm chart contains a bootstrap job for the setup of a technical admin user in a Synapse"
 name: "opendesk-synapse-create-account"
 type: "application"
-version: "6.1.10"
+version: "6.1.11"
 keywords:
   - "matrix"
   - "bootstrap"
