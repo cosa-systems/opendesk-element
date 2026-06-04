@@ -98,11 +98,25 @@ spec:
             - name: "MATRIX_HOSTED_ADMIN_BOT_LOGIN_URL"
               value: {{ printf "https://%s.%s/inject.html" .Values.global.hosts.adminBot .Values.global.domain | quote }}
             - name: "MATRIX_HOSTED_ADMIN_BOT_SECURE_BACKUP_PHRASE"
+              {{- if .Values.configuration.adminBot.backupPhraseExistingSecret.name }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.adminBot.backupPhraseExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.adminBot.backupPhraseExistingSecret.key | quote }}
+              {{- else }}
               value: {{ .Values.configuration.adminBot.backupPhrase | quote }}
+              {{- end }}
             - name: "MATRIX_HOSTED_AUDIT_BOT_USER_ID"
               value: {{ printf "@%s:%s" .Values.configuration.auditBot.name (.Values.configuration.homeserver.serverName | default .Values.global.domain ) | quote }}
             - name: "MATRIX_HOSTED_AUDIT_BOT_SECURE_BACKUP_PHRASE"
+              {{- if .Values.configuration.auditBot.backupPhraseExistingSecret.name }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.auditBot.backupPhraseExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.auditBot.backupPhraseExistingSecret.key | quote }}
+              {{- else }}
               value: {{ .Values.configuration.auditBot.backupPhrase | quote }}
+              {{- end }}
           {{- with .Values.extraEnvVars }}
             {{- . | toYaml | nindent 12 }}
           {{- end }}
