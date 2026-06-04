@@ -17,12 +17,21 @@ metadata:
   {{- end }}
 data:
   config.yaml: |-
+    {{- /*
+      When *ExistingSecret.name is set the credential is emitted as a
+      `__PLACEHOLDER__` token and the init container in the StatefulSet
+      substitutes the real value into the runtime-rendered config.yaml.
+      Otherwise the inline value is baked into this ConfigMap as before.
+    */}}
+    {{- $asTokenLiteral := ternary "__AS_TOKEN__" (.Values.configuration.asToken | quote | toString) (ne .Values.configuration.asTokenExistingSecret.name "") }}
+    {{- $regSharedLiteral := ternary "__REG_SHARED__" (.Values.configuration.registrationSharedSecret | quote | toString) (ne .Values.configuration.registrationSharedSecretExistingSecret.name "") }}
+    {{- $ldapBindLiteral := ternary "__LDAP_BIND_PASS__" (.Values.configuration.ldap.bind_password | quote | toString) (ne .Values.configuration.ldapBindPasswordExistingSecret.name "") }}
     logging:
       format: pretty
       level: info
     matrix:
       appservice:
-        as_token: {{ .Values.configuration.asToken | quote }}
+        as_token: {{ $asTokenLiteral }}
         hs_token: {{ .Values.configuration.hsToken | quote }}
         id: {{ .Values.configuration.id | quote }}
         namespaces:
@@ -37,7 +46,7 @@ data:
         url: {{ printf "http://%s:10010" .Values.configuration.groupSyncService | quote }}
       appservice_bind_address: http://0.0.0.0:10010
       public_baseurl: {{ printf "http://%s:8008" .Values.configuration.synapseWebService | quote }}
-      registration_shared_secret: {{ .Values.configuration.registrationSharedSecret | quote }}
+      registration_shared_secret: {{ $regSharedLiteral }}
       server_name: {{ .Values.configuration.homeserverName | default .Values.global.domain | quote }}
     metrics:
       port: 3131
@@ -52,11 +61,16 @@ data:
       gc:
         enabled: false
       invite_to_public_rooms: {{ .Values.configuration.provisionerInviteToPublicRooms }}
-      registration_shared_secret: {{ .Values.configuration.registrationSharedSecret | quote }}
+      registration_shared_secret: {{ $regSharedLiteral }}
     source:
-      {{- with .Values.configuration.ldap }}
-      {{- toYaml . | nindent 6 }}
-      {{- end }}
+      attributes:
+        {{- toYaml .Values.configuration.ldap.attributes | nindent 8 }}
+      base: {{ .Values.configuration.ldap.base | quote }}
+      bind_dn: {{ .Values.configuration.ldap.bind_dn | quote }}
+      bind_password: {{ $ldapBindLiteral }}
+      check_interval_seconds: {{ .Values.configuration.ldap.check_interval_seconds }}
+      type: {{ .Values.configuration.ldap.type | quote }}
+      uri: {{ .Values.configuration.ldap.uri | quote }}
     spaces:
       {{- with .Values.configuration.spaces }}
       {{- toYaml . | nindent 6 }}

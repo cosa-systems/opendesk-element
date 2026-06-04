@@ -38,8 +38,18 @@ commonLabels: {}
 # Synapse specific configuration
 configuration:
 
-  # -- Application Service Token for groupsync
+  # -- Application Service Token for groupsync. Inline value; used only
+  # when `asTokenExistingSecret.name` is empty.
   asToken: ""
+  # -- Inject the AS token from an existing Kubernetes Secret. When `name`
+  # is set, the config.yaml ConfigMap renders a `__AS_TOKEN__` placeholder
+  # and the init container substitutes the real value into the rendered
+  # config in an emptyDir. Operators wiring against a downstream shared
+  # Secret typically override `key` to follow that Secret's
+  # `<CONSUMER>_<CREDENTIAL>` UPPER_SNAKE_CASE convention.
+  asTokenExistingSecret:
+    name: ""
+    key: "asToken"
   # -- Appservice Homeserver Token for groupsync
   hsToken: ""
 
@@ -52,9 +62,15 @@ configuration:
   # -- Name of homeserver
   homeserverName: ""
 
-  # -- Registration Shared Secret value.
+  # -- Registration Shared Secret value. Inline value; used only when
+  # `registrationSharedSecretExistingSecret.name` is empty.
   # Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html
   registrationSharedSecret: ""
+  # -- Inject the registration shared secret from an existing Kubernetes
+  # Secret. Same envsubst-via-init pattern as `asTokenExistingSecret`.
+  registrationSharedSecretExistingSecret:
+    name: ""
+    key: "registrationSharedSecret"
 
   # -- Secret used by synapse for registered components
   registrationSecret: "opendesk-synapse"
@@ -68,7 +84,11 @@ configuration:
   # -- matrix username of groupsyncbot
   username: "groupsyncbot"
 
-  # -- LDAP config
+  # -- LDAP config (rendered into the `source` block of config.yaml via
+  # toYaml). To externalise the LDAP bind password, set
+  # `ldapBindPasswordExistingSecret.name` at the configuration root
+  # (sibling of `ldap`) rather than inside this block — fields here
+  # are emitted verbatim into the group-sync config.
   ldap:
     attributes:
       # -- Use LDAP description as name.
@@ -79,7 +99,9 @@ configuration:
     base: "dc=example,dc=localhost"
     # -- LDAP DN.
     bind_dn: "cn=readonly,dc=example,dc=localhost"
-    # -- LDAP password.
+    # -- LDAP bind password. Inline value; used only when
+    # `ldapBindPasswordExistingSecret.name` (at the configuration root)
+    # is empty.
     bind_password: ""
     # -- In which intervals to check LDAP.
     check_interval_seconds: 60
@@ -87,6 +109,15 @@ configuration:
     type: "mapped-ldap"
     # -- LDAP URI.
     uri: "ldaps://ldap.example.localhost:636"
+
+  # -- Inject the LDAP bind password from an existing Kubernetes Secret.
+  # When `name` is set, `ldap.bind_password` is replaced with a
+  # `__LDAP_BIND_PASS__` placeholder in the rendered ConfigMap, and the
+  # init container substitutes the real value into the emptyDir-mounted
+  # config.yaml the group-sync binary reads.
+  ldapBindPasswordExistingSecret:
+    name: ""
+    key: "bindPassword"
 
   # -- Space mapping
   # Ref.: https://ems-docs.element.io/books/element-on-premise-documentation-lts-2310/page/setting-up-group-sync-with-the-installer
