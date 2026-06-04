@@ -51,8 +51,15 @@ configuration:
 
   # Adminbot related configuration
   adminBot:
-    # -- Backup Passphrase for adminbot
+    # -- Backup Passphrase for adminbot (inline value; ignored when
+    # `backupPhraseExistingSecret.name` is set).
     backupPhrase: ""
+    # -- Inject the adminbot backup passphrase from an existing
+    # Kubernetes Secret. When `name` is set the env var is sourced via
+    # `valueFrom.secretKeyRef` instead of the inline `backupPhrase`.
+    backupPhraseExistingSecret:
+      name: ""
+      key: "backupPhrase"
     # -- Name of adminbot user
     name: "adminbot"
     # -- Secret name where adminbot access token is stored
@@ -61,7 +68,14 @@ configuration:
     secretKey: "access_token"
 
   auditBot:
+    # -- Backup Passphrase for auditbot (inline value; ignored when
+    # `backupPhraseExistingSecret.name` is set).
     backupPhrase: ""
+    # -- Inject the auditbot backup passphrase from an existing
+    # Kubernetes Secret. Same shape as adminBot.backupPhraseExistingSecret.
+    backupPhraseExistingSecret:
+      name: ""
+      key: "backupPhrase"
     # -- Name of auditbot user
     name: "auditbot"
 
@@ -161,8 +175,15 @@ configuration:
     base: "dc=example,dc=localhost"
     # -- LDAP DN.
     bind_dn: "cn=readonly,dc=example,dc=localhost"
-    # -- LDAP password.
+    # -- LDAP password (inline value; ignored when
+    # `bindPasswordExistingSecret.name` is set).
     bind_password: ""
+    # -- Inject the LDAP bind password from an existing Kubernetes
+    # Secret. When `name` is set the env var is sourced via
+    # `valueFrom.secretKeyRef` instead of the inline `bind_password`.
+    bindPasswordExistingSecret:
+      name: ""
+      key: "bindPassword"
     # -- LDAP filter to find all admins
     filter: "(memberOf=cn=managed-by-attribute-LivecollaborationAdmin,cn=groups,dc=swp-ldap,dc=internal)"
     # -- LDAP URI.
