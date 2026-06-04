@@ -54,15 +54,29 @@ configuration:
 
     # External database password.
     password:
-      # -- External database password key as plain value.
+      # -- External database password key as plain value. When set (and
+      # `existingSecret.name` is empty), the chart renders a Secret
+      # containing the formatted `pgpass.conf` line and mounts it into
+      # the Synapse container.
       value: ""
 
-      # Credential from existing secret (higher precedence than plain value).
+      # Credential from an existing Kubernetes Secret. When `name` is
+      # set, it takes precedence over `value`: the chart skips emitting
+      # the password Secret and instead adds an initContainer that reads
+      # the bare password from `existingSecret.name`/`existingSecret.key`
+      # and constructs the formatted `pgpass.conf` (host:port:db:user:password)
+      # in an emptyDir which the Synapse container then reads. This keeps
+      # the bare password out of the rendered Helm output entirely; the
+      # operator manages the Secret lifecycle (sops, ExternalSecrets,
+      # sealed-secrets, etc.) without the chart needing the plaintext at
+      # render time.
       existingSecret:
-        # -- Secret name containing password (higher precedence than plain value).
+        # -- Name of an existing Secret containing the bare DB password
+        # (one key, value = the password string with no formatting).
+        # Higher precedence than `value` when set.
         name: ""
 
-        # -- Key in secret containing the password.
+        # -- Key in `existingSecret` containing the bare password.
         key: ""
 
     # -- External database port.
@@ -120,7 +134,26 @@ configuration:
 
   # Settings regarding homeserver.
   homeserver:
-    # -- A list of app service registration files that should be enabled in the homeserver
+    # -- A list of app service registration files that should be enabled
+    # in the homeserver. Each entry is rendered as a separate YAML file
+    # and consumed by Synapse via `app_service_config_files`.
+    #
+    # To externalise `as_token` / `hs_token` for any entry, add a
+    # `tokenExistingSecret` block on it:
+    #
+    #     - id: intercom-service
+    #       sender_localpart: intercom-service
+    #       namespaces: ...
+    #       tokenExistingSecret:
+    #         name: opendesk-internal-credentials
+    #         asTokenKey: INTERCOM_SYNAPSE_AS_TOKEN
+    #         hsTokenKey: INTERCOM_SYNAPSE_AS_TOKEN
+    #
+    # When `tokenExistingSecret.name` is set, the chart-emitted Secret
+    # uses `__AS_TOKEN_<index>__` / `__HS_TOKEN_<index>__` placeholders
+    # instead of inline values, an init container substitutes the real
+    # tokens (read from the referenced Secret/keys) into the YAML files
+    # in an emptyDir, and Synapse reads from the emptyDir.
     # Ref.: https://matrix-org.github.io/synapse/latest/application_services.html
     appServiceConfigs: []
 
@@ -136,8 +169,18 @@ configuration:
       # -- OAUTH2 client id to use.
       clientId: "matrix"
 
-      # -- OAUTH2 client secret to use.
+      # -- OAUTH2 client secret as plain value. Used only when
+      # `clientSecretExistingSecret.name` is empty.
       clientSecret: ""
+
+      # -- Inject the OIDC client secret from an existing Kubernetes
+      # Secret. When `name` is set, `client_secret` is omitted from the
+      # homeserver.yaml ConfigMap and Synapse loads it from
+      # `client_secret_path` (a file projected into the pod from the
+      # referenced Secret/key).
+      clientSecretExistingSecret:
+        name: ""
+        key: "OIDC_CLIENT_SECRET"
 
       # -- Enable keycloak OIDC client.
       enabled: true
@@ -165,9 +208,19 @@ configuration:
     # Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html
     macaroonSecretKey: ""
 
-    # -- Registration Shared Secret.
+    # -- Registration Shared Secret as plain value. Used only when
+    # `registrationSharedSecretExistingSecret.name` is empty.
     # Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html
     registrationSharedSecret: ""
+
+    # -- Inject the registration shared secret from an existing
+    # Kubernetes Secret. When `name` is set, `registration_shared_secret`
+    # is omitted from the ConfigMap and Synapse loads the value from
+    # `registration_shared_secret_path` (a file projected into the pod
+    # from the referenced Secret/key).
+    registrationSharedSecretExistingSecret:
+      name: ""
+      key: "SYNAPSE_REGISTRATION_SHARED_SECRET"
 
     # SMTP setting for notifications. STARTTLS is required.
     smtp:
@@ -187,8 +240,27 @@ configuration:
       starttls: true
       # -- The username for SMTP authentication at the relay host.
       username: ""
-      # -- The password for SMTP authentication at the relay host.
+      # -- The password for SMTP authentication at the relay host. Inline
+      # value only; when set, baked into the homeserver.yaml ConfigMap
+      # together with `username`. Leave empty and use `passwordExistingSecret`
+      # to keep the password off the rendered ConfigMap.
       password: ""
+      # -- Inject the SMTP password from an existing Kubernetes Secret.
+      # When `name` is set, `smtp_pass` is *not* baked into the homeserver
+      # ConfigMap. Instead an initContainer reads the password from the
+      # referenced Secret and writes a small `smtp-override.yaml` into
+      # the rendered-config emptyDir, which is appended to Synapse's
+      # `--config-path` argument list. `username` continues to come from
+      # the plaintext `username` field above (it isn't sensitive).
+      # Operators wiring this chart against a downstream shared Secret
+      # typically override `key` to follow that Secret's
+      # `<CONSUMER>_<CREDENTIAL>` UPPER_SNAKE_CASE convention (e.g.
+      # `POSTFIX_OPENDESK_SYSTEM_PASSWORD`).
+      passwordExistingSecret:
+        # -- Name of the Kubernetes Secret holding the SMTP password.
+        name: ""
+        # -- Key inside that Secret holding the SMTP password.
+        key: "SMTP_PASSWORD"
 
     # -- Name of synapse server. As default the name of synapse will be used.
     serverName: ""
@@ -212,8 +284,19 @@ configuration:
       # -- Enable custom turn server.
       enabled: true
 
-      # -- The shared secret used to compute passwords for the TURN server.
+      # -- The shared secret used to compute passwords for the TURN
+      # server. Inline value; used only when
+      # `sharedSecretExistingSecret.name` is empty.
       sharedSecret: ""
+
+      # -- Inject the TURN shared secret from an existing Kubernetes
+      # Secret. When `name` is set, `turn_shared_secret` is omitted from
+      # the ConfigMap and Synapse loads the value from
+      # `turn_shared_secret_path` (a file projected into the pod from
+      # the referenced Secret/key).
+      sharedSecretExistingSecret:
+        name: ""
+        key: "TURN_SHARED_SECRET"
 
       # -- The public URIs of the TURN server to give to clients
       servers:

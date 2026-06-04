@@ -64,8 +64,142 @@ spec:
       {{- if .Values.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
-      {{- if .Values.configuration.homeserver.guestModule.enabled }}
+      {{- $appserviceInit := false }}
+      {{- range .Values.configuration.homeserver.appServiceConfigs }}{{- if and .tokenExistingSecret .tokenExistingSecret.name }}{{- $appserviceInit = true }}{{- end }}{{- end }}
+      {{- if or .Values.configuration.homeserver.guestModule.enabled .Values.configuration.database.password.existingSecret.name .Values.configuration.homeserver.smtp.passwordExistingSecret.name $appserviceInit }}
       initContainers:
+        {{- if .Values.configuration.homeserver.smtp.passwordExistingSecret.name }}
+        - name: "build-smtp-override"
+          # Write a tiny `smtp-override.yaml` into the rendered-config
+          # emptyDir using the SMTP password from an existing Secret.
+          # Synapse merges multiple --config-path files, so this overrides
+          # the (intentionally absent) `email.smtp_pass` field in
+          # homeserver.yaml without putting the password in a ConfigMap.
+          image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.resources }}
+          resources: {{- include "common.tplvalues.render" (dict "value" .Values.resources "context" $) | nindent 12 }}
+          {{- end }}
+          command:
+            - "bash"
+            - "-c"
+            - |
+              umask 077
+              # Escape any embedded double quotes for safe YAML emission.
+              esc_pw=${SMTP_PASSWORD//\"/\\\"}
+              printf 'email:\n  smtp_pass: "%s"\n' "$esc_pw" > /rendered/smtp-override.yaml
+          env:
+            - name: "SMTP_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.homeserver.smtp.passwordExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.homeserver.smtp.passwordExistingSecret.key | quote }}
+          volumeMounts:
+            - name: "rendered-config"
+              mountPath: "/rendered"
+        {{- end }}
+        {{- if .Values.configuration.database.password.existingSecret.name }}
+        - name: "build-pgpass"
+          # Construct pgpass.conf from a bare DB password held in
+          # `existingSecret`. Writes the formatted libpq pgpass line
+          # (host:port:db:user:password) into an emptyDir that the
+          # main container then reads at /secret/pgpass.conf — same
+          # path it'd read a chart-emitted pgpass.conf Secret from
+          # in the default-behaviour codepath. Keeps the bare
+          # password out of the rendered Helm output entirely.
+          image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.resources }}
+          resources: {{- include "common.tplvalues.render" (dict "value" .Values.resources "context" $) | nindent 12 }}
+          {{- end }}
+          command:
+            - "bash"
+            - "-c"
+            - |
+              umask 077
+              # Backslash-escape colons in the password per libpq pgpass(5).
+              esc_pw=${DB_PASSWORD//:/\\:}
+              printf '%s:%s:%s:%s:%s\n' \
+                "$DB_HOST" "$DB_PORT" "$DB_NAME" "$DB_USER" "$esc_pw" \
+                > /pgpass/pgpass.conf
+          env:
+            - name: "DB_HOST"
+              value: {{ .Values.configuration.database.host | quote }}
+            - name: "DB_PORT"
+              value: {{ .Values.configuration.database.port | quote }}
+            - name: "DB_NAME"
+              value: {{ .Values.configuration.database.name | quote }}
+            - name: "DB_USER"
+              value: {{ .Values.configuration.database.user | quote }}
+            - name: "DB_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.database.password.existingSecret.name | quote }}
+                  key: {{ .Values.configuration.database.password.existingSecret.key | quote }}
+          volumeMounts:
+            - name: "database-password"
+              mountPath: "/pgpass"
+        {{- end }}
+        {{- if $appserviceInit }}
+        - name: "build-appservice-files"
+          # For each appservice with `tokenExistingSecret.name` set, sed
+          # the `__AS_TOKEN_<index>__` / `__HS_TOKEN_<index>__`
+          # placeholders out of the chart-emitted YAML file and write
+          # the substituted result to /out/. Files for appservices
+          # without `tokenExistingSecret` are copied through unchanged.
+          # Synapse reads from /appservices/ at runtime.
+          image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.resources }}
+          resources: {{- include "common.tplvalues.render" (dict "value" .Values.resources "context" $) | nindent 12 }}
+          {{- end }}
+          command:
+            - "bash"
+            - "-c"
+            - |
+              set -eu
+              umask 077
+              cp /raw-appservices/app-service-*.yaml /out/
+              {{- range $index, $value := .Values.configuration.homeserver.appServiceConfigs }}
+              {{- if and $value.tokenExistingSecret $value.tokenExistingSecret.name }}
+              as_var="APPSERVICE_AS_TOKEN_{{ $index }}"
+              hs_var="APPSERVICE_HS_TOKEN_{{ $index }}"
+              sed -i "s|__AS_TOKEN_{{ $index }}__|${!as_var}|g" /out/app-service-{{ $value.id | default $index }}.yaml
+              sed -i "s|__HS_TOKEN_{{ $index }}__|${!hs_var}|g" /out/app-service-{{ $value.id | default $index }}.yaml
+              {{- end }}
+              {{- end }}
+          env:
+            {{- range $index, $value := .Values.configuration.homeserver.appServiceConfigs }}
+            {{- if and $value.tokenExistingSecret $value.tokenExistingSecret.name }}
+            - name: "APPSERVICE_AS_TOKEN_{{ $index }}"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $value.tokenExistingSecret.name | quote }}
+                  key: {{ $value.tokenExistingSecret.asTokenKey | quote }}
+            - name: "APPSERVICE_HS_TOKEN_{{ $index }}"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $value.tokenExistingSecret.name | quote }}
+                  key: {{ $value.tokenExistingSecret.hsTokenKey | quote }}
+            {{- end }}
+            {{- end }}
+          volumeMounts:
+            - name: "external-secrets"
+              mountPath: "/raw-appservices"
+              readOnly: true
+            - name: "appservice-files"
+              mountPath: "/out"
+        {{- end }}
+        {{- if .Values.configuration.homeserver.guestModule.enabled }}
         - name: "install-guest-module"
           image: "{{ coalesce .Values.configuration.homeserver.guestModule.image.registry .Values.global.registry }}/{{ .Values.configuration.homeserver.guestModule.image.repository }}:{{ .Values.configuration.homeserver.guestModule.image.tag }}"
           imagePullPolicy: {{ .Values.configuration.homeserver.guestModule.image.imagePullPolicy }}
@@ -78,6 +212,7 @@ spec:
           volumeMounts:
             - name: "synapse-modules"
               mountPath: "/modules"
+        {{- end }}
       {{- end }}
       containers:
         - name: "synapse"
@@ -94,7 +229,7 @@ spec:
               cp /secret/pgpass.conf /config/rendered/pgpass.conf
               chmod 0400 /config/rendered/pgpass.conf
               sed "s/REPLACE_HOSTNAME/$(hostname -s)/g" /config/instance_template.yaml > /config/rendered/instance.yaml
-              /start.py run --config-path=/config/homeserver.yaml --config-path=/config/rendered/instance.yaml
+              /start.py run --config-path=/config/homeserver.yaml --config-path=/config/rendered/instance.yaml{{ if .Values.configuration.homeserver.smtp.passwordExistingSecret.name }} --config-path=/config/rendered/smtp-override.yaml{{ end }}
           env:
             - name: "SYNAPSE_WORKER"
               value: "synapse.app.homeserver"
@@ -155,6 +290,19 @@ spec:
             - mountPath: "/secrets/"
               name: "external-secrets"
               readOnly: true
+            {{- if $appserviceInit }}
+            - mountPath: "/appservices"
+              name: "appservice-files"
+              readOnly: true
+            {{- end }}
+            {{- $regSharedExt := .Values.configuration.homeserver.registrationSharedSecretExistingSecret.name }}
+            {{- $oidcSecretExt := .Values.configuration.homeserver.oidc.clientSecretExistingSecret.name }}
+            {{- $turnSharedExt := .Values.configuration.homeserver.turn.sharedSecretExistingSecret.name }}
+            {{- if or $regSharedExt $oidcSecretExt $turnSharedExt }}
+            - mountPath: "/external-secrets"
+              name: "external-homeserver-secrets"
+              readOnly: true
+            {{- end }}
             - mountPath: "/secret/pgpass.conf"
               name: "database-password"
               readOnly: true
@@ -177,10 +325,60 @@ spec:
           secret:
             secretName: {{ include "common.names.fullname" . | quote }}
             defaultMode: 420
+        {{- if $appserviceInit }}
+        - name: "appservice-files"
+          emptyDir:
+            medium: "Memory"
+        {{- end }}
+        {{- if or .Values.configuration.homeserver.registrationSharedSecretExistingSecret.name .Values.configuration.homeserver.oidc.clientSecretExistingSecret.name .Values.configuration.homeserver.turn.sharedSecretExistingSecret.name }}
+        - name: "external-homeserver-secrets"
+          # Projected volume that surfaces operator-provided Secret keys
+          # at predictable paths under /external-secrets, which the
+          # homeserver.yaml `*_path` config fields point at.
+          projected:
+            defaultMode: 420
+            sources:
+              {{- with .Values.configuration.homeserver.registrationSharedSecretExistingSecret }}
+              {{- if .name }}
+              - secret:
+                  name: {{ .name | quote }}
+                  items:
+                    - key: {{ .key | quote }}
+                      path: "registration-shared-secret"
+              {{- end }}
+              {{- end }}
+              {{- with .Values.configuration.homeserver.oidc.clientSecretExistingSecret }}
+              {{- if .name }}
+              - secret:
+                  name: {{ .name | quote }}
+                  items:
+                    - key: {{ .key | quote }}
+                      path: "oidc-client-secret"
+              {{- end }}
+              {{- end }}
+              {{- with .Values.configuration.homeserver.turn.sharedSecretExistingSecret }}
+              {{- if .name }}
+              - secret:
+                  name: {{ .name | quote }}
+                  items:
+                    - key: {{ .key | quote }}
+                      path: "turn-shared-secret"
+              {{- end }}
+              {{- end }}
+        {{- end }}
         - name: "database-password"
+          {{- if .Values.configuration.database.password.existingSecret.name }}
+          # When existingSecret is set, the volume is an emptyDir populated
+          # by the build-pgpass init container above — it reads the bare
+          # password from the operator-provided Secret and formats
+          # pgpass.conf into this volume. Main container is unchanged.
+          emptyDir:
+            medium: "Memory"
+          {{- else }}
           secret:
             secretName: {{ printf "%s-%s" (include "common.names.fullname" .) "database-password" | quote }}
             defaultMode: 420
+          {{- end }}
         - name: "shared-config"
           configMap:
             name: "{{ include "common.names.fullname" . }}-shared"

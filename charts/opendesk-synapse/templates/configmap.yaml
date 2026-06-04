@@ -85,9 +85,12 @@ data:
       notif_from: {{ .Values.configuration.homeserver.smtp.senderAddress | quote }}
       smtp_host: {{ .Values.configuration.homeserver.smtp.host | quote }}
       smtp_port: {{ .Values.configuration.homeserver.smtp.port | quote }}
-      {{- if and .Values.configuration.homeserver.smtp.username .Values.configuration.homeserver.smtp.password }}
+      {{- $smtpFromSecret := .Values.configuration.homeserver.smtp.passwordExistingSecret.name }}
+      {{- if and .Values.configuration.homeserver.smtp.username (or .Values.configuration.homeserver.smtp.password $smtpFromSecret) }}
       smtp_user: {{ .Values.configuration.homeserver.smtp.username | quote }}
+      {{- if not $smtpFromSecret }}
       smtp_pass: {{ .Values.configuration.homeserver.smtp.password | quote }}
+      {{- end }}
       {{- end }}
 
     ip_range_blacklist:
@@ -154,7 +157,9 @@ data:
 
     enable_metrics: true
 
-    {{- if .Values.configuration.homeserver.registrationSharedSecret }}
+    {{- if .Values.configuration.homeserver.registrationSharedSecretExistingSecret.name }}
+    registration_shared_secret_path: "/external-secrets/registration-shared-secret"
+    {{- else if .Values.configuration.homeserver.registrationSharedSecret }}
     registration_shared_secret: {{ .Values.configuration.homeserver.registrationSharedSecret | quote }}
     {{- else }}
     registration_shared_secret_path: "/media/generatedSecrets/sharedSecret"
@@ -192,7 +197,11 @@ data:
         idp_name: OIDC
         issuer: {{ .Values.configuration.homeserver.oidc.issuer }}
         client_id: {{ .Values.configuration.homeserver.oidc.clientId }}
+        {{- if .Values.configuration.homeserver.oidc.clientSecretExistingSecret.name }}
+        client_secret_path: "/external-secrets/oidc-client-secret"
+        {{- else }}
         client_secret: {{ .Values.configuration.homeserver.oidc.clientSecret | quote }}
+        {{- end }}
         scopes:
           {{ range .Values.configuration.homeserver.oidc.scopes }}
           - {{ . }}
@@ -217,7 +226,9 @@ data:
       {{- range .Values.configuration.homeserver.turn.servers }}
       - {{ printf "turn:%s:%v?transport=%s" .server .port .transport }}
       {{- end }}
-    {{- if .Values.configuration.homeserver.turn.sharedSecret }}
+    {{- if .Values.configuration.homeserver.turn.sharedSecretExistingSecret.name }}
+    turn_shared_secret_path: "/external-secrets/turn-shared-secret"
+    {{- else if .Values.configuration.homeserver.turn.sharedSecret }}
     turn_shared_secret: {{ .Values.configuration.homeserver.turn.sharedSecret | quote }}
     {{- end }}
     {{- if .Values.configuration.homeserver.turn.credentials }}
@@ -250,9 +261,15 @@ data:
     start_pushers: True
 
     {{- if gt (len .Values.configuration.homeserver.appServiceConfigs) 0 }}
+    {{- $useAppserviceInit := false }}
+    {{- range .Values.configuration.homeserver.appServiceConfigs }}{{- if and .tokenExistingSecret .tokenExistingSecret.name }}{{- $useAppserviceInit = true }}{{- end }}{{- end }}
     app_service_config_files:
     {{- range $index, $value := .Values.configuration.homeserver.appServiceConfigs }}
+      {{- if $useAppserviceInit }}
+      - /appservices/app-service-{{ $value.id | default $index }}.yaml
+      {{- else }}
       - /secrets/app-service-{{ $value.id | default $index }}.yaml
+      {{- end }}
     {{- end }}
     {{- end }}
 
