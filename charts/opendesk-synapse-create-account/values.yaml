@@ -102,8 +102,23 @@ serviceAccount:
 configuration:
   # -- name of the user that should be created
   username: ""
-  # -- password of the user that should be created
+  # -- Plaintext password of the user that should be created. Used only
+  # when `passwordExistingSecret.name` is empty; in that case the chart
+  # bakes this value into its own Secret and the Job reads it from there.
+  # When `passwordExistingSecret.name` is set, this field is ignored and
+  # the chart skips emitting its own Secret entirely.
   password: ""
+  # -- Inject the Matrix user password from an existing Kubernetes Secret.
+  # When `name` is set, the Job's MATRIX_PASSWORD env var sources from
+  # that Secret instead of the chart-emitted one. Operators wiring this
+  # chart against a downstream shared Secret typically override `key`
+  # to follow that Secret's `<CONSUMER>_<CREDENTIAL>` UPPER_SNAKE_CASE
+  # convention (e.g. `MATRIX_ADMIN_BOT_PASSWORD`).
+  passwordExistingSecret:
+    # -- Name of the Kubernetes Secret holding the bot password.
+    name: ""
+    # -- Key inside that Secret holding the bot password.
+    key: "password"
   # -- device id of the session that should be used
   deviceId: "DEFAULT"
   # -- name of the pod where the synapse is running
@@ -119,14 +134,31 @@ configuration:
     type: "admin"
     # -- name of the secret that will be created for the pipe config
     secretName: ""
-    # -- application service token
+    # -- Application service token (plaintext). Used only when
+    # `asTokenExistingSecret.name` is empty.
     asToken: ""
-    # -- homeserver token
+    # -- Inject the AS token from an existing Kubernetes Secret. When
+    # `name` is set, the value above is ignored and the Job's
+    # PC_AS_TOKEN env var sources from this Secret.
+    asTokenExistingSecret:
+      name: ""
+      key: "asToken"
+    # -- Homeserver token (plaintext). Used only when
+    # `hsTokenExistingSecret.name` is empty.
     hsToken: ""
+    # -- Inject the HS token from an existing Kubernetes Secret.
+    hsTokenExistingSecret:
+      name: ""
+      key: "hsToken"
     # -- service url
     serviceUrl: ""
-    # -- backup passphrase
+    # -- Backup passphrase (plaintext). Used only when
+    # `backupPassphraseExistingSecret.name` is empty.
     backupPassphrase: ""
+    # -- Inject the backup passphrase from an existing Kubernetes Secret.
+    backupPassphraseExistingSecret:
+      name: ""
+      key: "backupPassphrase"
     # -- Name of synapse server. As default the name of synapse will be used.
     homeserverName: ""
 ...

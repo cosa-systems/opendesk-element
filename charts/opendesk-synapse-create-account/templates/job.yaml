@@ -53,8 +53,8 @@ spec:
             - name: "MATRIX_PASSWORD"
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "common.names.fullname" . | quote }}
-                  key: "password"
+                  name: {{ .Values.configuration.passwordExistingSecret.name | default (include "common.names.fullname" .) | quote }}
+                  key: {{ .Values.configuration.passwordExistingSecret.key | default "password" | quote }}
             - name: "DEVICE_ID"
               value: {{ .Values.configuration.deviceId | quote }}
             - name: "SECRET_NAME"
@@ -65,13 +65,34 @@ spec:
             - name: "PC_TYPE"
               value: {{ .Values.configuration.pipeConfig.type | quote }}
             - name: "PC_AS_TOKEN"
+              {{- if .Values.configuration.pipeConfig.asTokenExistingSecret.name }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.pipeConfig.asTokenExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.pipeConfig.asTokenExistingSecret.key | quote }}
+              {{- else }}
               value: {{ .Values.configuration.pipeConfig.asToken | quote }}
+              {{- end }}
             - name: "PC_HS_TOKEN"
+              {{- if .Values.configuration.pipeConfig.hsTokenExistingSecret.name }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.pipeConfig.hsTokenExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.pipeConfig.hsTokenExistingSecret.key | quote }}
+              {{- else }}
               value: {{ .Values.configuration.pipeConfig.hsToken | quote }}
+              {{- end }}
             - name: "PC_SERVICE_URL"
               value: {{ .Values.configuration.pipeConfig.serviceUrl | quote }}
             - name: "PC_BACKUP_PASSPHRASE"
+              {{- if .Values.configuration.pipeConfig.backupPassphraseExistingSecret.name }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.pipeConfig.backupPassphraseExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.pipeConfig.backupPassphraseExistingSecret.key | quote }}
+              {{- else }}
               value: {{ .Values.configuration.pipeConfig.backupPassphrase | quote }}
+              {{- end }}
             {{- end }}
           command:
             - "/bin/bash"
