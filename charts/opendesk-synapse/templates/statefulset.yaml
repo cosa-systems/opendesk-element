@@ -90,7 +90,22 @@ spec:
               umask 077
               # Escape any embedded double quotes for safe YAML emission.
               esc_pw=${SMTP_PASSWORD//\"/\\\"}
-              printf 'email:\n  smtp_pass: "%s"\n' "$esc_pw" > /rendered/smtp-override.yaml
+              # Emit the COMPLETE email block (mirror of configmap.yaml). Synapse
+              # shallow-merges its --config-path files, so a partial email block
+              # here would replace the homeserver.yaml one and drop notif_from,
+              # which makes Synapse refuse to start.
+              cat > /rendered/smtp-override.yaml <<EOF
+              email:
+                enable_notifs: {{ .Values.configuration.homeserver.smtp.enabled }}
+                enable_tls: {{ or .Values.configuration.homeserver.smtp.tls .Values.configuration.homeserver.smtp.starttls }}
+                force_tls: {{ .Values.configuration.homeserver.smtp.tls }}
+                require_transport_security: {{ .Values.configuration.homeserver.smtp.starttls }}
+                notif_from: {{ .Values.configuration.homeserver.smtp.senderAddress | quote }}
+                smtp_host: {{ .Values.configuration.homeserver.smtp.host | quote }}
+                smtp_port: {{ .Values.configuration.homeserver.smtp.port | quote }}
+                smtp_user: {{ .Values.configuration.homeserver.smtp.username | quote }}
+                smtp_pass: "${esc_pw}"
+              EOF
           env:
             - name: "SMTP_PASSWORD"
               valueFrom:
