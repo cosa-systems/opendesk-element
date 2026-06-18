@@ -250,6 +250,14 @@ spec:
             - mountPath: "/secrets/"
               name: "external-secrets"
               readOnly: true
+            {{- $regSharedExt := .Values.configuration.homeserver.registrationSharedSecretExistingSecret.name }}
+            {{- $oidcSecretExt := .Values.configuration.homeserver.oidc.clientSecretExistingSecret.name }}
+            {{- $turnSharedExt := .Values.configuration.homeserver.turn.sharedSecretExistingSecret.name }}
+            {{- if or $regSharedExt $oidcSecretExt $turnSharedExt }}
+            - mountPath: "/external-secrets"
+              name: "external-homeserver-secrets"
+              readOnly: true
+            {{- end }}
             - mountPath: "/secret/pgpass.conf"
               name: "database-password"
               readOnly: true
@@ -272,6 +280,42 @@ spec:
           secret:
             secretName: {{ include "common.names.fullname" . | quote }}
             defaultMode: 420
+        {{- if or .Values.configuration.homeserver.registrationSharedSecretExistingSecret.name .Values.configuration.homeserver.oidc.clientSecretExistingSecret.name .Values.configuration.homeserver.turn.sharedSecretExistingSecret.name }}
+        - name: "external-homeserver-secrets"
+          # Projected volume that surfaces operator-provided Secret keys
+          # at predictable paths under /external-secrets, which the
+          # homeserver.yaml `*_path` config fields point at.
+          projected:
+            defaultMode: 420
+            sources:
+              {{- with .Values.configuration.homeserver.registrationSharedSecretExistingSecret }}
+              {{- if .name }}
+              - secret:
+                  name: {{ .name | quote }}
+                  items:
+                    - key: {{ .key | quote }}
+                      path: "registration-shared-secret"
+              {{- end }}
+              {{- end }}
+              {{- with .Values.configuration.homeserver.oidc.clientSecretExistingSecret }}
+              {{- if .name }}
+              - secret:
+                  name: {{ .name | quote }}
+                  items:
+                    - key: {{ .key | quote }}
+                      path: "oidc-client-secret"
+              {{- end }}
+              {{- end }}
+              {{- with .Values.configuration.homeserver.turn.sharedSecretExistingSecret }}
+              {{- if .name }}
+              - secret:
+                  name: {{ .name | quote }}
+                  items:
+                    - key: {{ .key | quote }}
+                      path: "turn-shared-secret"
+              {{- end }}
+              {{- end }}
+        {{- end }}
         - name: "database-password"
           {{- if .Values.configuration.database.password.existingSecret.name }}
           # When existingSecret is set, the volume is an emptyDir populated

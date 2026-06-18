@@ -150,8 +150,18 @@ configuration:
       # -- OAUTH2 client id to use.
       clientId: "matrix"
 
-      # -- OAUTH2 client secret to use.
+      # -- OAUTH2 client secret as plain value. Used only when
+      # `clientSecretExistingSecret.name` is empty.
       clientSecret: ""
+
+      # -- Inject the OIDC client secret from an existing Kubernetes
+      # Secret. When `name` is set, `client_secret` is omitted from the
+      # homeserver.yaml ConfigMap and Synapse loads it from
+      # `client_secret_path` (a file projected into the pod from the
+      # referenced Secret/key).
+      clientSecretExistingSecret:
+        name: ""
+        key: "OIDC_CLIENT_SECRET"
 
       # -- Enable keycloak OIDC client.
       enabled: true
@@ -183,9 +193,19 @@ configuration:
     # Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html
     macaroonSecretKey: ""
 
-    # -- Registration Shared Secret.
+    # -- Registration Shared Secret as plain value. Used only when
+    # `registrationSharedSecretExistingSecret.name` is empty.
     # Ref.: https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html
     registrationSharedSecret: ""
+
+    # -- Inject the registration shared secret from an existing
+    # Kubernetes Secret. When `name` is set, `registration_shared_secret`
+    # is omitted from the ConfigMap and Synapse loads the value from
+    # `registration_shared_secret_path` (a file projected into the pod
+    # from the referenced Secret/key).
+    registrationSharedSecretExistingSecret:
+      name: ""
+      key: "SYNAPSE_REGISTRATION_SHARED_SECRET"
 
     # SMTP setting for notifications. STARTTLS is required.
     smtp:
@@ -249,8 +269,19 @@ configuration:
       # -- Enable custom turn server.
       enabled: true
 
-      # -- The shared secret used to compute passwords for the TURN server.
+      # -- The shared secret used to compute passwords for the TURN
+      # server. Inline value; used only when
+      # `sharedSecretExistingSecret.name` is empty.
       sharedSecret: ""
+
+      # -- Inject the TURN shared secret from an existing Kubernetes
+      # Secret. When `name` is set, `turn_shared_secret` is omitted from
+      # the ConfigMap and Synapse loads the value from
+      # `turn_shared_secret_path` (a file projected into the pod from
+      # the referenced Secret/key).
+      sharedSecretExistingSecret:
+        name: ""
+        key: "TURN_SHARED_SECRET"
 
       # -- The public URIs of the TURN server to give to clients
       servers:
