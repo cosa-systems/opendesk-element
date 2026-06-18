@@ -134,7 +134,26 @@ configuration:
 
   # Settings regarding homeserver.
   homeserver:
-    # -- A list of app service registration files that should be enabled in the homeserver
+    # -- A list of app service registration files that should be enabled
+    # in the homeserver. Each entry is rendered as a separate YAML file
+    # and consumed by Synapse via `app_service_config_files`.
+    #
+    # To externalise `as_token` / `hs_token` for any entry, add a
+    # `tokenExistingSecret` block on it:
+    #
+    #     - id: intercom-service
+    #       sender_localpart: intercom-service
+    #       namespaces: ...
+    #       tokenExistingSecret:
+    #         name: opendesk-internal-credentials
+    #         asTokenKey: INTERCOM_SYNAPSE_AS_TOKEN
+    #         hsTokenKey: INTERCOM_SYNAPSE_AS_TOKEN
+    #
+    # When `tokenExistingSecret.name` is set, the chart-emitted Secret
+    # uses `__AS_TOKEN_<index>__` / `__HS_TOKEN_<index>__` placeholders
+    # instead of inline values, an init container substitutes the real
+    # tokens (read from the referenced Secret/keys) into the YAML files
+    # in an emptyDir, and Synapse reads from the emptyDir.
     # Ref.: https://matrix-org.github.io/synapse/latest/application_services.html
     appServiceConfigs: []
 

@@ -261,9 +261,15 @@ data:
     start_pushers: True
 
     {{- if gt (len .Values.configuration.homeserver.appServiceConfigs) 0 }}
+    {{- $useAppserviceInit := false }}
+    {{- range .Values.configuration.homeserver.appServiceConfigs }}{{- if and .tokenExistingSecret .tokenExistingSecret.name }}{{- $useAppserviceInit = true }}{{- end }}{{- end }}
     app_service_config_files:
     {{- range $index, $value := .Values.configuration.homeserver.appServiceConfigs }}
+      {{- if $useAppserviceInit }}
+      - /appservices/app-service-{{ $value.id | default $index }}.yaml
+      {{- else }}
       - /secrets/app-service-{{ $value.id | default $index }}.yaml
+      {{- end }}
     {{- end }}
     {{- end }}
 
