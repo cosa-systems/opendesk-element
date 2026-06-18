@@ -64,8 +64,54 @@ spec:
       {{- if .Values.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
-      {{- if .Values.configuration.homeserver.guestModule.enabled }}
+      {{- if or .Values.configuration.homeserver.guestModule.enabled .Values.configuration.database.password.existingSecret.name }}
       initContainers:
+        {{- if .Values.configuration.database.password.existingSecret.name }}
+        - name: "build-pgpass"
+          # Construct pgpass.conf from a bare DB password held in
+          # `existingSecret`. Writes the formatted libpq pgpass line
+          # (host:port:db:user:password) into an emptyDir that the
+          # main container then reads at /secret/pgpass.conf — same
+          # path it'd read a chart-emitted pgpass.conf Secret from
+          # in the default-behaviour codepath. Keeps the bare
+          # password out of the rendered Helm output entirely.
+          image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.resources }}
+          resources: {{- include "common.tplvalues.render" (dict "value" .Values.resources "context" $) | nindent 12 }}
+          {{- end }}
+          command:
+            - "bash"
+            - "-c"
+            - |
+              umask 077
+              # Backslash-escape colons in the password per libpq pgpass(5).
+              esc_pw=${DB_PASSWORD//:/\\:}
+              printf '%s:%s:%s:%s:%s\n' \
+                "$DB_HOST" "$DB_PORT" "$DB_NAME" "$DB_USER" "$esc_pw" \
+                > /pgpass/pgpass.conf
+          env:
+            - name: "DB_HOST"
+              value: {{ .Values.configuration.database.host | quote }}
+            - name: "DB_PORT"
+              value: {{ .Values.configuration.database.port | quote }}
+            - name: "DB_NAME"
+              value: {{ .Values.configuration.database.name | quote }}
+            - name: "DB_USER"
+              value: {{ .Values.configuration.database.user | quote }}
+            - name: "DB_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.database.password.existingSecret.name | quote }}
+                  key: {{ .Values.configuration.database.password.existingSecret.key | quote }}
+          volumeMounts:
+            - name: "database-password"
+              mountPath: "/pgpass"
+        {{- end }}
+        {{- if .Values.configuration.homeserver.guestModule.enabled }}
         - name: "install-guest-module"
           image: "{{ coalesce .Values.configuration.homeserver.guestModule.image.registry .Values.global.registry }}/{{ .Values.configuration.homeserver.guestModule.image.repository }}:{{ .Values.configuration.homeserver.guestModule.image.tag }}"
           imagePullPolicy: {{ .Values.configuration.homeserver.guestModule.image.imagePullPolicy }}
@@ -78,6 +124,7 @@ spec:
           volumeMounts:
             - name: "synapse-modules"
               mountPath: "/modules"
+        {{- end }}
       {{- end }}
       containers:
         - name: "synapse"
@@ -178,9 +225,18 @@ spec:
             secretName: {{ include "common.names.fullname" . | quote }}
             defaultMode: 420
         - name: "database-password"
+          {{- if .Values.configuration.database.password.existingSecret.name }}
+          # When existingSecret is set, the volume is an emptyDir populated
+          # by the build-pgpass init container above — it reads the bare
+          # password from the operator-provided Secret and formats
+          # pgpass.conf into this volume. Main container is unchanged.
+          emptyDir:
+            medium: "Memory"
+          {{- else }}
           secret:
             secretName: {{ printf "%s-%s" (include "common.names.fullname" .) "database-password" | quote }}
             defaultMode: 420
+          {{- end }}
         - name: "shared-config"
           configMap:
             name: "{{ include "common.names.fullname" . }}-shared"
