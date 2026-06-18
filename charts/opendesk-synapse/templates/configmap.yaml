@@ -85,9 +85,12 @@ data:
       notif_from: {{ .Values.configuration.homeserver.smtp.senderAddress | quote }}
       smtp_host: {{ .Values.configuration.homeserver.smtp.host | quote }}
       smtp_port: {{ .Values.configuration.homeserver.smtp.port | quote }}
-      {{- if and .Values.configuration.homeserver.smtp.username .Values.configuration.homeserver.smtp.password }}
+      {{- $smtpFromSecret := .Values.configuration.homeserver.smtp.passwordExistingSecret.name }}
+      {{- if and .Values.configuration.homeserver.smtp.username (or .Values.configuration.homeserver.smtp.password $smtpFromSecret) }}
       smtp_user: {{ .Values.configuration.homeserver.smtp.username | quote }}
+      {{- if not $smtpFromSecret }}
       smtp_pass: {{ .Values.configuration.homeserver.smtp.password | quote }}
+      {{- end }}
       {{- end }}
 
     ip_range_blacklist:

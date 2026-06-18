@@ -64,8 +64,56 @@ spec:
       {{- if .Values.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
-      {{- if or .Values.configuration.homeserver.guestModule.enabled .Values.configuration.database.password.existingSecret.name }}
+      {{- if or .Values.configuration.homeserver.guestModule.enabled .Values.configuration.database.password.existingSecret.name .Values.configuration.homeserver.smtp.passwordExistingSecret.name }}
       initContainers:
+        {{- if .Values.configuration.homeserver.smtp.passwordExistingSecret.name }}
+        - name: "build-smtp-override"
+          # Write a tiny `smtp-override.yaml` into the rendered-config
+          # emptyDir using the SMTP password from an existing Secret.
+          # Synapse merges multiple --config-path files, so this overrides
+          # the (intentionally absent) `email.smtp_pass` field in
+          # homeserver.yaml without putting the password in a ConfigMap.
+          image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.resources }}
+          resources: {{- include "common.tplvalues.render" (dict "value" .Values.resources "context" $) | nindent 12 }}
+          {{- end }}
+          command:
+            - "bash"
+            - "-c"
+            - |
+              umask 077
+              # Escape any embedded double quotes for safe YAML emission.
+              esc_pw=${SMTP_PASSWORD//\"/\\\"}
+              # Emit the COMPLETE email block (mirror of configmap.yaml). Synapse
+              # shallow-merges its --config-path files, so a partial email block
+              # here would replace the homeserver.yaml one and drop notif_from,
+              # which makes Synapse refuse to start.
+              cat > /rendered/smtp-override.yaml <<EOF
+              email:
+                enable_notifs: {{ .Values.configuration.homeserver.smtp.enabled }}
+                enable_tls: {{ or .Values.configuration.homeserver.smtp.tls .Values.configuration.homeserver.smtp.starttls }}
+                force_tls: {{ .Values.configuration.homeserver.smtp.tls }}
+                require_transport_security: {{ .Values.configuration.homeserver.smtp.starttls }}
+                notif_from: {{ .Values.configuration.homeserver.smtp.senderAddress | quote }}
+                smtp_host: {{ .Values.configuration.homeserver.smtp.host | quote }}
+                smtp_port: {{ .Values.configuration.homeserver.smtp.port | quote }}
+                smtp_user: {{ .Values.configuration.homeserver.smtp.username | quote }}
+                smtp_pass: "${esc_pw}"
+              EOF
+          env:
+            - name: "SMTP_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.homeserver.smtp.passwordExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.homeserver.smtp.passwordExistingSecret.key | quote }}
+          volumeMounts:
+            - name: "rendered-config"
+              mountPath: "/rendered"
+        {{- end }}
         {{- if .Values.configuration.database.password.existingSecret.name }}
         - name: "build-pgpass"
           # Construct pgpass.conf from a bare DB password held in
@@ -141,7 +189,7 @@ spec:
               cp /secret/pgpass.conf /config/rendered/pgpass.conf
               chmod 0400 /config/rendered/pgpass.conf
               sed "s/REPLACE_HOSTNAME/$(hostname -s)/g" /config/instance_template.yaml > /config/rendered/instance.yaml
-              /start.py run --config-path=/config/homeserver.yaml --config-path=/config/rendered/instance.yaml
+              /start.py run --config-path=/config/homeserver.yaml --config-path=/config/rendered/instance.yaml{{ if .Values.configuration.homeserver.smtp.passwordExistingSecret.name }} --config-path=/config/rendered/smtp-override.yaml{{ end }}
           env:
             - name: "SYNAPSE_WORKER"
               value: "synapse.app.homeserver"

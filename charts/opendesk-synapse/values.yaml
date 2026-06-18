@@ -205,8 +205,27 @@ configuration:
       starttls: true
       # -- The username for SMTP authentication at the relay host.
       username: ""
-      # -- The password for SMTP authentication at the relay host.
+      # -- The password for SMTP authentication at the relay host. Inline
+      # value only; when set, baked into the homeserver.yaml ConfigMap
+      # together with `username`. Leave empty and use `passwordExistingSecret`
+      # to keep the password off the rendered ConfigMap.
       password: ""
+      # -- Inject the SMTP password from an existing Kubernetes Secret.
+      # When `name` is set, `smtp_pass` is *not* baked into the homeserver
+      # ConfigMap. Instead an initContainer reads the password from the
+      # referenced Secret and writes a small `smtp-override.yaml` into
+      # the rendered-config emptyDir, which is appended to Synapse's
+      # `--config-path` argument list. `username` continues to come from
+      # the plaintext `username` field above (it isn't sensitive).
+      # Operators wiring this chart against a downstream shared Secret
+      # typically override `key` to follow that Secret's
+      # `<CONSUMER>_<CREDENTIAL>` UPPER_SNAKE_CASE convention (e.g.
+      # `POSTFIX_OPENDESK_SYSTEM_PASSWORD`).
+      passwordExistingSecret:
+        # -- Name of the Kubernetes Secret holding the SMTP password.
+        name: ""
+        # -- Key inside that Secret holding the SMTP password.
+        key: "SMTP_PASSWORD"
 
     # -- Name of synapse server. As default the name of synapse will be used.
     serverName: ""
