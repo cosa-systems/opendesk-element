@@ -90,7 +90,14 @@ spec:
                 - name: "LDAP_BIND"
                   value: {{ .Values.configuration.ldap.bind_dn | quote }}
                 - name: "LDAP_PASSWORD"
+                  {{- if .Values.configuration.ldap.bindPasswordExistingSecret.name }}
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.configuration.ldap.bindPasswordExistingSecret.name | quote }}
+                      key: {{ .Values.configuration.ldap.bindPasswordExistingSecret.key | quote }}
+                  {{- else }}
                   value: {{ .Values.configuration.ldap.bind_password | quote }}
+                  {{- end }}
                 - name: "LDAP_BASEDN"
                   value: {{ .Values.configuration.ldap.base | quote }}
                 - name: "LDAP_FILTER"
