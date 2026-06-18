@@ -126,14 +126,31 @@ configuration:
     type: "admin"
     # -- name of the secret that will be created for the pipe config
     secretName: ""
-    # -- application service token
+    # -- Application service token (plaintext). Used only when
+    # `asTokenExistingSecret.name` is empty.
     asToken: ""
-    # -- homeserver token
+    # -- Inject the AS token from an existing Kubernetes Secret. When
+    # `name` is set, the value above is ignored and the Job's
+    # PC_AS_TOKEN env var sources from this Secret.
+    asTokenExistingSecret:
+      name: ""
+      key: "asToken"
+    # -- Homeserver token (plaintext). Used only when
+    # `hsTokenExistingSecret.name` is empty.
     hsToken: ""
+    # -- Inject the HS token from an existing Kubernetes Secret.
+    hsTokenExistingSecret:
+      name: ""
+      key: "hsToken"
     # -- service url
     serviceUrl: ""
-    # -- backup passphrase
+    # -- Backup passphrase (plaintext). Used only when
+    # `backupPassphraseExistingSecret.name` is empty.
     backupPassphrase: ""
+    # -- Inject the backup passphrase from an existing Kubernetes Secret.
+    backupPassphraseExistingSecret:
+      name: ""
+      key: "backupPassphrase"
     # -- Name of synapse server. As default the name of synapse will be used.
     homeserverName: ""
 ...

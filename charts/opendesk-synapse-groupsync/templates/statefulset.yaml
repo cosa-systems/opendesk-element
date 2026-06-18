@@ -63,6 +63,70 @@ spec:
       {{- if .Values.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
+      {{- $useInit := or .Values.configuration.asTokenExistingSecret.name .Values.configuration.registrationSharedSecretExistingSecret.name .Values.configuration.ldapBindPasswordExistingSecret.name }}
+      {{- if $useInit }}
+      initContainers:
+        - name: "render-config"
+          # Substitute the `__AS_TOKEN__`, `__REG_SHARED__`,
+          # `__LDAP_BIND_PASS__` placeholders left in the chart-emitted
+          # ConfigMap with the actual credential values from the
+          # operator-provided Secrets. Writes the final config.yaml into
+          # an emptyDir which the main container then reads — the raw
+          # ConfigMap stays placeholder-only so no secrets land in
+          # `kubectl get cm -o yaml`.
+          image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.imagePullPolicy }}
+          {{- if .Values.containerSecurityContext.enabled }}
+          securityContext: {{- omit .Values.containerSecurityContext "enabled" | toYaml | nindent 12 }}
+          {{- end }}
+          {{- if .Values.resources }}
+          resources: {{- include "common.tplvalues.render" (dict "value" .Values.resources "context" $) | nindent 12 }}
+          {{- end }}
+          command:
+            - "sh"
+            - "-c"
+            - |
+              set -e
+              umask 077
+              cp /raw-config/config.yaml /rendered/config.yaml
+              {{- if .Values.configuration.asTokenExistingSecret.name }}
+              sed -i "s|__AS_TOKEN__|\"${AS_TOKEN}\"|g" /rendered/config.yaml
+              {{- end }}
+              {{- if .Values.configuration.registrationSharedSecretExistingSecret.name }}
+              sed -i "s|__REG_SHARED__|\"${REG_SHARED}\"|g" /rendered/config.yaml
+              {{- end }}
+              {{- if .Values.configuration.ldapBindPasswordExistingSecret.name }}
+              sed -i "s|__LDAP_BIND_PASS__|\"${LDAP_BIND_PASS}\"|g" /rendered/config.yaml
+              {{- end }}
+          env:
+            {{- if .Values.configuration.asTokenExistingSecret.name }}
+            - name: "AS_TOKEN"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.asTokenExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.asTokenExistingSecret.key | quote }}
+            {{- end }}
+            {{- if .Values.configuration.registrationSharedSecretExistingSecret.name }}
+            - name: "REG_SHARED"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.registrationSharedSecretExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.registrationSharedSecretExistingSecret.key | quote }}
+            {{- end }}
+            {{- if .Values.configuration.ldapBindPasswordExistingSecret.name }}
+            - name: "LDAP_BIND_PASS"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.ldapBindPasswordExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.ldapBindPasswordExistingSecret.key | quote }}
+            {{- end }}
+          volumeMounts:
+            - name: "{{ include "common.names.fullname" . }}-raw-config"
+              mountPath: "/raw-config"
+              readOnly: true
+            - name: "{{ include "common.names.fullname" . }}-rendered-config"
+              mountPath: "/rendered"
+      {{- end }}
       containers:
         - name: groupsync
           {{- if .Values.containerSecurityContext.enabled }}
@@ -103,10 +167,17 @@ spec:
           lifecycle: {{- include "common.tplvalues.render" (dict "value" .Values.lifecycleHooks "context" $) | nindent 12 }}
           {{- end }}
           volumeMounts:
-            - name: "{{ include "common.names.fullname" . }}-config"
+            {{- if $useInit }}
+            - name: "{{ include "common.names.fullname" . }}-rendered-config"
               readOnly: true
               mountPath: "/data/config.yaml"
               subPath: "config.yaml"
+            {{- else }}
+            - name: "{{ include "common.names.fullname" . }}-raw-config"
+              readOnly: true
+              mountPath: "/data/config.yaml"
+              subPath: "config.yaml"
+            {{- end }}
             - name: "{{ include "common.names.fullname" . }}-registration"
               readOnly: true
               mountPath: "/data/registration.yaml"
@@ -115,10 +186,15 @@ spec:
               readOnly: true
               mountPath: "/secrets"
       volumes:
-        - name: "{{ include "common.names.fullname" . }}-config"
+        - name: "{{ include "common.names.fullname" . }}-raw-config"
           configMap:
             name: {{ include "common.names.fullname" . | quote }}
             defaultMode: 420
+        {{- if $useInit }}
+        - name: "{{ include "common.names.fullname" . }}-rendered-config"
+          emptyDir:
+            medium: "Memory"
+        {{- end }}
         - name: "{{ include "common.names.fullname" . }}-registration"
           secret:
             secretName: {{ .Values.configuration.registrationSecret | quote }}
