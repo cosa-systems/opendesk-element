@@ -152,9 +152,13 @@ configuration:
         - "email"
 
       # -- Which OIDC `user` claim to use as localpart for the MatrixIDs. The localpart is only set on account creation.
-      # Afterwards the user is identified by the `subject_template` which the LDAP entryUUID is used for. So changes
+      # Afterwards the user is identified by the `subject_template` (see `matrixIdSubject`). So changes
       # to the username will not affect the account, as the localpart of the MatrixID stays as it is (or was).
       matrixIdLocalpart: "opendesk_useruuid"
+
+      # -- Which OIDC `user` claim to use as the stable subject that identifies the account across logins
+      # (Synapse `subject_template`).
+      matrixIdSubject: "opendesk_objectid"
 
     # User profile related settings.
     profile:

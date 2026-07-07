@@ -200,7 +200,7 @@ data:
         allow_existing_users: true
         user_mapping_provider:
           config:
-            subject_template: "{{`{{ user.opendesk_useruuid }}`}}"
+            subject_template: "{{`{{`}} user.{{ .Values.configuration.homeserver.oidc.matrixIdSubject }} {{`}}`}}"
             display_name_template: "{{`{{ user.name }}`}}"
             localpart_template: "{{`{{`}} user.{{ .Values.configuration.homeserver.oidc.matrixIdLocalpart }} {{`}}`}}"
             email_template: "{{`{{ user.email }}`}}"
