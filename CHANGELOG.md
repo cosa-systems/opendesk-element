@@ -1,3 +1,10 @@
+# [6.2.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.11...v6.2.0) (2026-07-08)
+
+
+### Features
+
+* **synapse:** Support for templating of the user OIDC claim used for `subject` ([c016c36](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/c016c36d53b1a424fb659e87ee64cb35c7ff336b))
+
 ## [6.1.11](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.10...v6.1.11) (2026-03-10)
 
 

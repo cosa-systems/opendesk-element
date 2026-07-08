@@ -17,5 +17,5 @@ keywords:
   - "networking"
 name: "opendesk-synapse"
 type: "application"
-version: "6.1.11"
+version: "6.2.0"
 ...

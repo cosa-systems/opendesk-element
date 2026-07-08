@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 6.1.11 opendesk-element/opendesk-element-umbrella
+helm install my-release --version 6.2.0 opendesk-element/opendesk-element-umbrella
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 6.1.11 opendesk-element/opendesk-element-umbrella
+helm install my-release --version 6.2.0 opendesk-element/opendesk-element-umbrella
 ```
 
 ## Requirements
@@ -319,7 +319,8 @@ helm install my-release --version 6.1.11 opendesk-element/opendesk-element-umbre
 | opendesk-synapse.configuration.homeserver.oidc.clientSecret | string | `""` | OAUTH2 client secret to use. |
 | opendesk-synapse.configuration.homeserver.oidc.enabled | bool | `true` | Enable keycloak OIDC client. |
 | opendesk-synapse.configuration.homeserver.oidc.issuer | string | `""` | The OIDC issuer. Used to validate tokens and (if discovery is enabled) to discover the provider's endpoints. |
-| opendesk-synapse.configuration.homeserver.oidc.matrixIdLocalpart | string | `"opendesk_useruuid"` | Which OIDC `user` claim to use as localpart for the MatrixIDs. The localpart is only set on account creation. Afterwards the user is identified by the `subject_template` which the LDAP entryUUID is used for. So changes to the username will not affect the account, as the localpart of the MatrixID stays as it is (or was). |
+| opendesk-synapse.configuration.homeserver.oidc.matrixIdLocalpart | string | `"opendesk_useruuid"` | Which OIDC `user` claim to use as localpart for the MatrixIDs. The localpart is only set on account creation. Afterwards the user is identified by the `subject_template` (see `matrixIdSubject`). So changes to the username will not affect the account, as the localpart of the MatrixID stays as it is (or was). |
+| opendesk-synapse.configuration.homeserver.oidc.matrixIdSubject | string | `"opendesk_objectid"` | Which OIDC `user` claim to use as the stable subject that identifies the account across logins (Synapse `subject_template`). |
 | opendesk-synapse.configuration.homeserver.oidc.scopes | list | `["openid","profile","email"]` | List of scopes to request. This should normally include the "openid" scope. |
 | opendesk-synapse.configuration.homeserver.presence.enabled | bool | `false` |  |
 | opendesk-synapse.configuration.homeserver.profile.allowUsersToUpdateDisplayname | bool | `false` | Set to true if you want to allow users to update their own display name. |
