@@ -102,8 +102,15 @@ serviceAccount:
 configuration:
   # -- name of the user that should be created
   username: ""
-  # -- password of the user that should be created
+  # -- password of the user that should be created. Ignored when
+  # `passwordExistingSecret.name` is set.
   password: ""
+  # -- source the account password from an existing Secret instead of `password`.
+  # When `name` is set the chart does not create its own password Secret; the job
+  # reads MATRIX_PASSWORD from this Secret/key.
+  passwordExistingSecret:
+    name: ""
+    key: "password"
   # -- device id of the session that should be used
   deviceId: "DEFAULT"
   # -- name of the pod where the synapse is running

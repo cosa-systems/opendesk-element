@@ -53,8 +53,8 @@ spec:
             - name: "MATRIX_PASSWORD"
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "common.names.fullname" . | quote }}
-                  key: "password"
+                  name: {{ .Values.configuration.passwordExistingSecret.name | default (include "common.names.fullname" .) | quote }}
+                  key: {{ .Values.configuration.passwordExistingSecret.key | default "password" | quote }}
             - name: "DEVICE_ID"
               value: {{ .Values.configuration.deviceId | quote }}
             - name: "SECRET_NAME"
