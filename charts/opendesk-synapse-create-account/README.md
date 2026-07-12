@@ -29,7 +29,8 @@ helm install my-release opendesk-element/opendesk-synapse-create-account
 | cleanup.deletePodsOnSuccess | bool | `true` | Keep Pods/Job logs after successful run. |
 | cleanup.deletePodsOnSuccessTimeout | int | `3600` | When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds. |
 | configuration.deviceId | string | `"DEFAULT"` | device id of the session that should be used |
-| configuration.password | string | `""` | password of the user that should be created |
+| configuration.password | string | `""` | password of the user that should be created. Ignored when `passwordExistingSecret.name` is set. |
+| configuration.passwordExistingSecret | object | `{"key":"password","name":""}` | source the account password from an existing Secret instead of `password`. When `name` is set the chart does not create its own password Secret; the job reads MATRIX_PASSWORD from this Secret/key. |
 | configuration.pipeConfig.asToken | string | `""` | application service token |
 | configuration.pipeConfig.backupPassphrase | string | `""` | backup passphrase |
 | configuration.pipeConfig.enabled | bool | `false` | wether to create a secret for the adminbot/auditbot pipconfig |

@@ -16,5 +16,5 @@ keywords:
   - "networking"
 name: "opendesk-synapse-pipe"
 type: "application"
-version: "6.2.0"
+version: "6.2.1"
 ...

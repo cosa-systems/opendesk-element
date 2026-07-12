@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 6.2.0 opendesk-element/opendesk-element-umbrella
+helm install my-release --version 6.2.1 opendesk-element/opendesk-element-umbrella
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 6.2.0 opendesk-element/opendesk-element-umbrella
+helm install my-release --version 6.2.1 opendesk-element/opendesk-element-umbrella
 ```
 
 ## Requirements
@@ -72,7 +72,8 @@ helm install my-release --version 6.2.0 opendesk-element/opendesk-element-umbrel
 | matrix-neodatefix-bot-bootstrap.cleanup.deletePodsOnSuccess | bool | `true` | Keep Pods/Job logs after successful run. |
 | matrix-neodatefix-bot-bootstrap.cleanup.deletePodsOnSuccessTimeout | int | `3600` | When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds. |
 | matrix-neodatefix-bot-bootstrap.configuration.deviceId | string | `"DEFAULT"` | device id of the session that should be used |
-| matrix-neodatefix-bot-bootstrap.configuration.password | string | `""` | password of the user that should be created |
+| matrix-neodatefix-bot-bootstrap.configuration.password | string | `""` | password of the user that should be created. Ignored when `passwordExistingSecret.name` is set. |
+| matrix-neodatefix-bot-bootstrap.configuration.passwordExistingSecret | object | `{"key":"password","name":""}` | source the account password from an existing Secret instead of `password`. When `name` is set the chart does not create its own password Secret; the job reads MATRIX_PASSWORD from this Secret/key. |
 | matrix-neodatefix-bot-bootstrap.configuration.pipeConfig.asToken | string | `""` | application service token |
 | matrix-neodatefix-bot-bootstrap.configuration.pipeConfig.backupPassphrase | string | `""` | backup passphrase |
 | matrix-neodatefix-bot-bootstrap.configuration.pipeConfig.enabled | bool | `false` | wether to create a secret for the adminbot/auditbot pipconfig |
@@ -253,7 +254,8 @@ helm install my-release --version 6.2.0 opendesk-element/opendesk-element-umbrel
 | opendesk-matrix-user-verification-service-bootstrap.cleanup.deletePodsOnSuccess | bool | `true` | Keep Pods/Job logs after successful run. |
 | opendesk-matrix-user-verification-service-bootstrap.cleanup.deletePodsOnSuccessTimeout | int | `3600` | When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds. |
 | opendesk-matrix-user-verification-service-bootstrap.configuration.deviceId | string | `"DEFAULT"` | device id of the session that should be used |
-| opendesk-matrix-user-verification-service-bootstrap.configuration.password | string | `""` | password of the user that should be created |
+| opendesk-matrix-user-verification-service-bootstrap.configuration.password | string | `""` | password of the user that should be created. Ignored when `passwordExistingSecret.name` is set. |
+| opendesk-matrix-user-verification-service-bootstrap.configuration.passwordExistingSecret | object | `{"key":"password","name":""}` | source the account password from an existing Secret instead of `password`. When `name` is set the chart does not create its own password Secret; the job reads MATRIX_PASSWORD from this Secret/key. |
 | opendesk-matrix-user-verification-service-bootstrap.configuration.pipeConfig.asToken | string | `""` | application service token |
 | opendesk-matrix-user-verification-service-bootstrap.configuration.pipeConfig.backupPassphrase | string | `""` | backup passphrase |
 | opendesk-matrix-user-verification-service-bootstrap.configuration.pipeConfig.enabled | bool | `false` | wether to create a secret for the adminbot/auditbot pipconfig |
@@ -591,7 +593,8 @@ helm install my-release --version 6.2.0 opendesk-element/opendesk-element-umbrel
 | opendesk-synapse-adminbot-bootstrap.cleanup.deletePodsOnSuccess | bool | `true` | Keep Pods/Job logs after successful run. |
 | opendesk-synapse-adminbot-bootstrap.cleanup.deletePodsOnSuccessTimeout | int | `3600` | When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds. |
 | opendesk-synapse-adminbot-bootstrap.configuration.deviceId | string | `"DEFAULT"` | device id of the session that should be used |
-| opendesk-synapse-adminbot-bootstrap.configuration.password | string | `""` | password of the user that should be created |
+| opendesk-synapse-adminbot-bootstrap.configuration.password | string | `""` | password of the user that should be created. Ignored when `passwordExistingSecret.name` is set. |
+| opendesk-synapse-adminbot-bootstrap.configuration.passwordExistingSecret | object | `{"key":"password","name":""}` | source the account password from an existing Secret instead of `password`. When `name` is set the chart does not create its own password Secret; the job reads MATRIX_PASSWORD from this Secret/key. |
 | opendesk-synapse-adminbot-bootstrap.configuration.pipeConfig.asToken | string | `""` | application service token |
 | opendesk-synapse-adminbot-bootstrap.configuration.pipeConfig.backupPassphrase | string | `""` | backup passphrase |
 | opendesk-synapse-adminbot-bootstrap.configuration.pipeConfig.enabled | bool | `false` | wether to create a secret for the adminbot/auditbot pipconfig |
@@ -778,7 +781,8 @@ helm install my-release --version 6.2.0 opendesk-element/opendesk-element-umbrel
 | opendesk-synapse-auditbot-bootstrap.cleanup.deletePodsOnSuccess | bool | `true` | Keep Pods/Job logs after successful run. |
 | opendesk-synapse-auditbot-bootstrap.cleanup.deletePodsOnSuccessTimeout | int | `3600` | When deletePodsOnSuccess is enabled, the pod will be deleted after configured seconds. |
 | opendesk-synapse-auditbot-bootstrap.configuration.deviceId | string | `"DEFAULT"` | device id of the session that should be used |
-| opendesk-synapse-auditbot-bootstrap.configuration.password | string | `""` | password of the user that should be created |
+| opendesk-synapse-auditbot-bootstrap.configuration.password | string | `""` | password of the user that should be created. Ignored when `passwordExistingSecret.name` is set. |
+| opendesk-synapse-auditbot-bootstrap.configuration.passwordExistingSecret | object | `{"key":"password","name":""}` | source the account password from an existing Secret instead of `password`. When `name` is set the chart does not create its own password Secret; the job reads MATRIX_PASSWORD from this Secret/key. |
 | opendesk-synapse-auditbot-bootstrap.configuration.pipeConfig.asToken | string | `""` | application service token |
 | opendesk-synapse-auditbot-bootstrap.configuration.pipeConfig.backupPassphrase | string | `""` | backup passphrase |
 | opendesk-synapse-auditbot-bootstrap.configuration.pipeConfig.enabled | bool | `false` | wether to create a secret for the adminbot/auditbot pipconfig |

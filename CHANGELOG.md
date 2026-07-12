@@ -1,3 +1,10 @@
+## [6.2.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.2.0...v6.2.1) (2026-07-12)
+
+
+### Bug Fixes
+
+* Add existing secret support to create-account ([52de3c6](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/52de3c645acaf7eaf75dc1e89f0ed9827f729321))
+
 # [6.2.0](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.1.11...v6.2.0) (2026-07-08)
 
 
