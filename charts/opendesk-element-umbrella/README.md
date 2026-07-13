@@ -13,13 +13,13 @@ To install the chart with the release name `my-release`, you have two options:
 ### Install via Repository
 ```console
 helm repo add opendesk-element https://gitlab.opencode.de/api/v4/projects/2291/packages/helm/stable
-helm install my-release --version 6.2.1 opendesk-element/opendesk-element-umbrella
+helm install my-release --version 6.2.2 opendesk-element/opendesk-element-umbrella
 ```
 
 ### Install via OCI Registry
 ```console
 helm repo add opendesk-element oci://registry.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element
-helm install my-release --version 6.2.1 opendesk-element/opendesk-element-umbrella
+helm install my-release --version 6.2.2 opendesk-element/opendesk-element-umbrella
 ```
 
 ## Requirements

@@ -1,3 +1,10 @@
+## [6.2.2](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.2.1...v6.2.2) (2026-07-13)
+
+
+### Bug Fixes
+
+* **secret.yaml:** Move the YAML end marker inside the if-condition ([ce34645](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/commit/ce3464578acb74e96a7fc32711de0dcba4a72d15))
+
 ## [6.2.1](https://gitlab.opencode.de/bmi/opendesk/components/platform-development/charts/opendesk-element/compare/v6.2.0...v6.2.1) (2026-07-12)
 
 
