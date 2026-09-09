@@ -63,11 +63,11 @@ spec:
       {{- if .Values.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
-      {{- $useInit := or .Values.configuration.asTokenExistingSecret.name .Values.configuration.registrationSharedSecretExistingSecret.name .Values.configuration.ldapBindPasswordExistingSecret.name }}
+      {{- $useInit := or .Values.configuration.asTokenExistingSecret.name .Values.configuration.hsTokenExistingSecret.name .Values.configuration.registrationSharedSecretExistingSecret.name .Values.configuration.ldapBindPasswordExistingSecret.name }}
       {{- if $useInit }}
       initContainers:
         - name: "render-config"
-          # Substitute the `__AS_TOKEN__`, `__REG_SHARED__`,
+          # Substitute the `__AS_TOKEN__`, `__HS_TOKEN__`, `__REG_SHARED__`,
           # `__LDAP_BIND_PASS__` placeholders left in the chart-emitted
           # ConfigMap with the actual credential values from the
           # operator-provided Secrets. Writes the final config.yaml into
@@ -92,6 +92,9 @@ spec:
               {{- if .Values.configuration.asTokenExistingSecret.name }}
               sed -i "s|__AS_TOKEN__|\"${AS_TOKEN}\"|g" /rendered/config.yaml
               {{- end }}
+              {{- if .Values.configuration.hsTokenExistingSecret.name }}
+              sed -i "s|__HS_TOKEN__|\"${HS_TOKEN}\"|g" /rendered/config.yaml
+              {{- end }}
               {{- if .Values.configuration.registrationSharedSecretExistingSecret.name }}
               sed -i "s|__REG_SHARED__|\"${REG_SHARED}\"|g" /rendered/config.yaml
               {{- end }}
@@ -105,6 +108,13 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.configuration.asTokenExistingSecret.name | quote }}
                   key: {{ .Values.configuration.asTokenExistingSecret.key | quote }}
+            {{- end }}
+            {{- if .Values.configuration.hsTokenExistingSecret.name }}
+            - name: "HS_TOKEN"
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.configuration.hsTokenExistingSecret.name | quote }}
+                  key: {{ .Values.configuration.hsTokenExistingSecret.key | quote }}
             {{- end }}
             {{- if .Values.configuration.registrationSharedSecretExistingSecret.name }}
             - name: "REG_SHARED"

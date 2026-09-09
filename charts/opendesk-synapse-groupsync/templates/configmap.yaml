@@ -24,6 +24,7 @@ data:
       Otherwise the inline value is baked into this ConfigMap as before.
     */}}
     {{- $asTokenLiteral := ternary "__AS_TOKEN__" (.Values.configuration.asToken | quote | toString) (ne .Values.configuration.asTokenExistingSecret.name "") }}
+    {{- $hsTokenLiteral := ternary "__HS_TOKEN__" (.Values.configuration.hsToken | quote | toString) (ne .Values.configuration.hsTokenExistingSecret.name "") }}
     {{- $regSharedLiteral := ternary "__REG_SHARED__" (.Values.configuration.registrationSharedSecret | quote | toString) (ne .Values.configuration.registrationSharedSecretExistingSecret.name "") }}
     {{- $ldapBindLiteral := ternary "__LDAP_BIND_PASS__" (.Values.configuration.ldap.bind_password | quote | toString) (ne .Values.configuration.ldapBindPasswordExistingSecret.name "") }}
     logging:
@@ -32,7 +33,7 @@ data:
     matrix:
       appservice:
         as_token: {{ $asTokenLiteral }}
-        hs_token: {{ .Values.configuration.hsToken | quote }}
+        hs_token: {{ $hsTokenLiteral }}
         id: {{ .Values.configuration.id | quote }}
         namespaces:
           rooms:

@@ -50,8 +50,16 @@ configuration:
   asTokenExistingSecret:
     name: ""
     key: "asToken"
-  # -- Appservice Homeserver Token for groupsync
+  # -- Appservice Homeserver Token for groupsync. Inline value; used only
+  # when `hsTokenExistingSecret.name` is empty.
   hsToken: ""
+  # -- Inject the HS token from an existing Kubernetes Secret. Same
+  # placeholder-plus-init-container pattern as `asTokenExistingSecret`
+  # (`__HS_TOKEN__`). Point it at the same Secret/key as the AS token when
+  # the two are identical, as they usually are.
+  hsTokenExistingSecret:
+    name: ""
+    key: "hsToken"
 
   # -- Set to true to only show what would be done instead of actually changing the database
   dryRun: false
