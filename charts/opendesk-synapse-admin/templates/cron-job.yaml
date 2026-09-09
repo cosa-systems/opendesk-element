@@ -104,8 +104,19 @@ spec:
                   value: {{ .Values.configuration.ldap.filter | quote }}
                 - name: "DATABASE_URL"
                   value: {{ printf "postgres://%s@%s:%s/%s" .Values.configuration.database.user .Values.configuration.database.host (.Values.configuration.database.port | toString) .Values.configuration.database.name | quote }}
+                {{- if .Values.configuration.database.password.existingSecret.name }}
+                # The bare password from the operator-provided Secret. pgx reads
+                # PGPASSWORD like libpq does, so no pgpass.conf is needed and the
+                # chart neither renders nor mounts one (see secret.yaml).
+                - name: "PGPASSWORD"
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.configuration.database.password.existingSecret.name | quote }}
+                      key: {{ .Values.configuration.database.password.existingSecret.key | quote }}
+                {{- else }}
                 - name: "PGPASSFILE"
                   value: "/secret/pgpass.conf"
+                {{- end }}
                 - name: "PGCONNECT_TIMEOUT"
                   value: {{ .Values.configuration.database.connectTimeout | quote }}
                 - name: "PGSSLMODE"
@@ -120,18 +131,22 @@ spec:
               lifecycle: {{- include "common.tplvalues.render" (dict "value" .Values.cron.lifecycleHooks "context" .) | nindent 16 }}
               {{- end }}
               volumeMounts:
+                {{- if not .Values.configuration.database.password.existingSecret.name }}
                 - mountPath: "/secret/pgpass.conf"
                   name: "database-password"
                   readOnly: true
                   subPath: "pgpass.conf"
+                {{- end }}
                 {{- if .Values.cron.extraVolumeMounts }}
                 {{- include "common.tplvalues.render" (dict "value" .Values.cron.extraVolumeMounts "context" .) | nindent 16 }}
                 {{- end }}
           volumes:
+            {{- if not .Values.configuration.database.password.existingSecret.name }}
             - name: "database-password"
               secret:
                 secretName: {{ printf "%s-%s" (include "common.names.fullname" .) "database-password" | quote }}
                 defaultMode: 420
+            {{- end }}
             {{- if .Values.cron.extraVolumes }}
             {{- include "common.tplvalues.render" (dict "value" .Values.cron.extraVolumes  "context" .) | nindent 12 }}
             {{- end }}

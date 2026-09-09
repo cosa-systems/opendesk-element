@@ -95,12 +95,17 @@ configuration:
       # -- External database password key as plain value.
       value: ""
 
-      # Credential from existing secret (higher precedence than plain value).
+      # Credential from an existing Kubernetes Secret. When `name` is set, it
+      # takes precedence over `value`: the chart skips its own `pgpass.conf`
+      # Secret and the cron Job reads the bare password as `PGPASSWORD` from
+      # the referenced Secret/key instead. The password never appears in the
+      # rendered Helm output.
       existingSecret:
-        # -- Secret name containing password (higher precedence than plain value).
+        # -- Name of an existing Secret containing the bare DB password
+        # (one key, value = the password string with no formatting).
         name: ""
 
-        # -- Key in secret containing the password.
+        # -- Key in `existingSecret` containing the bare password.
         key: ""
 
     # -- External database port.
