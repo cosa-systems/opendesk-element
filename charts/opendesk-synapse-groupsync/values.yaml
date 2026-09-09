@@ -80,10 +80,17 @@ configuration:
     name: ""
     key: "registrationSharedSecret"
 
-  # -- Secret used by synapse for registered components
-  registrationSecret: "opendesk-synapse"
+  # -- Name of a Secret holding a ready-made appservice registration file to
+  # mount at /data/registration.yaml (`registrationSecretKey` selects the key).
+  # Leave empty and the chart renders the registration itself from the same
+  # `configuration` values that feed config.yaml, so the two cannot drift and
+  # the `*ExistingSecret` options apply to both files. Mounting the Synapse
+  # chart's Secret here (the former default) stops working once Synapse reads
+  # its appservice tokens from a Secret: that file then carries placeholders.
+  registrationSecret: ""
 
-  # -- Key where Group Sync registration is stored
+  # -- Key in `registrationSecret` holding the registration file. Only used
+  # when `registrationSecret` is set.
   registrationSecretKey: "app-service-gps.yaml"
 
   # -- Set to true to only run once (e.g. for debugging)

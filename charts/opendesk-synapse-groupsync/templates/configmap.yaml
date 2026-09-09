@@ -15,18 +15,40 @@ metadata:
   {{- if .Values.commonAnnotations }}
   annotations: {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
   {{- end }}
+{{- /*
+  When *ExistingSecret.name is set the credential is emitted as a
+  `__PLACEHOLDER__` token and the init container in the StatefulSet
+  substitutes the real value into the runtime-rendered config.yaml and
+  registration.yaml. Otherwise the inline value is baked into this
+  ConfigMap as before.
+*/}}
+{{- $asTokenLiteral := ternary "__AS_TOKEN__" (.Values.configuration.asToken | quote | toString) (ne .Values.configuration.asTokenExistingSecret.name "") }}
+{{- $hsTokenLiteral := ternary "__HS_TOKEN__" (.Values.configuration.hsToken | quote | toString) (ne .Values.configuration.hsTokenExistingSecret.name "") }}
+{{- $regSharedLiteral := ternary "__REG_SHARED__" (.Values.configuration.registrationSharedSecret | quote | toString) (ne .Values.configuration.registrationSharedSecretExistingSecret.name "") }}
+{{- $ldapBindLiteral := ternary "__LDAP_BIND_PASS__" (.Values.configuration.ldap.bind_password | quote | toString) (ne .Values.configuration.ldapBindPasswordExistingSecret.name "") }}
+{{- $homeserverName := .Values.configuration.homeserverName | default .Values.global.domain }}
 data:
+  {{- if not .Values.configuration.registrationSecret }}
+  # The appservice registration group-sync is started with (`-r`). Rendered from
+  # the same values as the `matrix.appservice` block below, so the two agree by
+  # construction, and carrying the same placeholders when the tokens come from a
+  # Secret.
+  registration.yaml: |-
+    id: {{ .Values.configuration.id | quote }}
+    url: {{ printf "http://%s:10010" .Values.configuration.groupSyncService | quote }}
+    as_token: {{ $asTokenLiteral }}
+    hs_token: {{ $hsTokenLiteral }}
+    sender_localpart: {{ .Values.configuration.username | quote }}
+    rate_limited: false
+    namespaces:
+      rooms:
+      - exclusive: false
+        regex: {{ printf "!.*:%s" $homeserverName | quote }}
+      users:
+      - exclusive: false
+        regex: {{ printf "@.*:%s" $homeserverName | quote }}
+  {{- end }}
   config.yaml: |-
-    {{- /*
-      When *ExistingSecret.name is set the credential is emitted as a
-      `__PLACEHOLDER__` token and the init container in the StatefulSet
-      substitutes the real value into the runtime-rendered config.yaml.
-      Otherwise the inline value is baked into this ConfigMap as before.
-    */}}
-    {{- $asTokenLiteral := ternary "__AS_TOKEN__" (.Values.configuration.asToken | quote | toString) (ne .Values.configuration.asTokenExistingSecret.name "") }}
-    {{- $hsTokenLiteral := ternary "__HS_TOKEN__" (.Values.configuration.hsToken | quote | toString) (ne .Values.configuration.hsTokenExistingSecret.name "") }}
-    {{- $regSharedLiteral := ternary "__REG_SHARED__" (.Values.configuration.registrationSharedSecret | quote | toString) (ne .Values.configuration.registrationSharedSecretExistingSecret.name "") }}
-    {{- $ldapBindLiteral := ternary "__LDAP_BIND_PASS__" (.Values.configuration.ldap.bind_password | quote | toString) (ne .Values.configuration.ldapBindPasswordExistingSecret.name "") }}
     logging:
       format: pretty
       level: info

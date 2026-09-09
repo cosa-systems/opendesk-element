@@ -64,16 +64,18 @@ spec:
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- end }}
       {{- $useInit := or .Values.configuration.asTokenExistingSecret.name .Values.configuration.hsTokenExistingSecret.name .Values.configuration.registrationSharedSecretExistingSecret.name .Values.configuration.ldapBindPasswordExistingSecret.name }}
+      {{- $chartRegistration := not .Values.configuration.registrationSecret }}
+      {{- $ownSecret := or (not .Values.configuration.asTokenExistingSecret.name) (not .Values.configuration.hsTokenExistingSecret.name) (not .Values.configuration.ldapBindPasswordExistingSecret.name) }}
       {{- if $useInit }}
       initContainers:
         - name: "render-config"
           # Substitute the `__AS_TOKEN__`, `__HS_TOKEN__`, `__REG_SHARED__`,
           # `__LDAP_BIND_PASS__` placeholders left in the chart-emitted
           # ConfigMap with the actual credential values from the
-          # operator-provided Secrets. Writes the final config.yaml into
-          # an emptyDir which the main container then reads — the raw
-          # ConfigMap stays placeholder-only so no secrets land in
-          # `kubectl get cm -o yaml`.
+          # operator-provided Secrets. Writes the final config.yaml (and
+          # registration.yaml, when the chart renders it) into an emptyDir
+          # which the main container then reads — the raw ConfigMap stays
+          # placeholder-only so no secrets land in `kubectl get cm -o yaml`.
           image: "{{ coalesce .Values.image.registry .Values.global.registry }}/{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.imagePullPolicy }}
           {{- if .Values.containerSecurityContext.enabled }}
@@ -89,11 +91,14 @@ spec:
               set -e
               umask 077
               cp /raw-config/config.yaml /rendered/config.yaml
+              {{- if $chartRegistration }}
+              cp /raw-config/registration.yaml /rendered/registration.yaml
+              {{- end }}
               {{- if .Values.configuration.asTokenExistingSecret.name }}
-              sed -i "s|__AS_TOKEN__|\"${AS_TOKEN}\"|g" /rendered/config.yaml
+              sed -i "s|__AS_TOKEN__|\"${AS_TOKEN}\"|g" /rendered/*.yaml
               {{- end }}
               {{- if .Values.configuration.hsTokenExistingSecret.name }}
-              sed -i "s|__HS_TOKEN__|\"${HS_TOKEN}\"|g" /rendered/config.yaml
+              sed -i "s|__HS_TOKEN__|\"${HS_TOKEN}\"|g" /rendered/*.yaml
               {{- end }}
               {{- if .Values.configuration.registrationSharedSecretExistingSecret.name }}
               sed -i "s|__REG_SHARED__|\"${REG_SHARED}\"|g" /rendered/config.yaml
@@ -188,13 +193,27 @@ spec:
               mountPath: "/data/config.yaml"
               subPath: "config.yaml"
             {{- end }}
+            {{- if not $chartRegistration }}
             - name: "{{ include "common.names.fullname" . }}-registration"
               readOnly: true
               mountPath: "/data/registration.yaml"
               subPath: {{ .Values.configuration.registrationSecretKey | quote }}
+            {{- else if $useInit }}
+            - name: "{{ include "common.names.fullname" . }}-rendered-config"
+              readOnly: true
+              mountPath: "/data/registration.yaml"
+              subPath: "registration.yaml"
+            {{- else }}
+            - name: "{{ include "common.names.fullname" . }}-raw-config"
+              readOnly: true
+              mountPath: "/data/registration.yaml"
+              subPath: "registration.yaml"
+            {{- end }}
+            {{- if $ownSecret }}
             - name: "{{ include "common.names.fullname" . }}-secrets"
               readOnly: true
               mountPath: "/secrets"
+            {{- end }}
       volumes:
         - name: "{{ include "common.names.fullname" . }}-raw-config"
           configMap:
@@ -205,14 +224,18 @@ spec:
           emptyDir:
             medium: "Memory"
         {{- end }}
+        {{- if not $chartRegistration }}
         - name: "{{ include "common.names.fullname" . }}-registration"
           secret:
             secretName: {{ .Values.configuration.registrationSecret | quote }}
             defaultMode: 420
+        {{- end }}
+        {{- if $ownSecret }}
         - name: "{{ include "common.names.fullname" . }}-secrets"
           secret:
             secretName: {{ include "common.names.fullname" . | quote }}
             defaultMode: 420
+        {{- end }}
         {{- if .Values.extraVolumes }}
         {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumes  "context" $) | nindent 8 }}
         {{- end }}
