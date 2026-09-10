@@ -16,5 +16,5 @@ keywords:
   - "networking"
 name: "opendesk-synapse-groupsync"
 type: "application"
-version: "6.2.2"
+version: "6.2.2-cosa.2"
 ...
